@@ -1,0 +1,395 @@
+POSSÍVEIS PERGUNTAS DA BANCA E RESPOSTAS SUGERIDAS
+===================================================
+
+Este material é um roteiro de estudo. As respostas não devem ser decoradas sem compreensão. Durante a banca, responda apenas o que os experimentos realmente demonstraram.
+
+
+1. Qual é o objetivo principal do trabalho?
+------------------------------------------------
+Resposta sugerida:
+
+O objetivo foi desenvolver e avaliar um agente autônomo baseado em uma rede neural recorrente, utilizando o algoritmo NEAT para evoluir os pesos e a topologia da rede, com a finalidade de navegar pelo ambiente do jogo Super Mario Bros. e concluir a fase experimental Mundo 1-1.
+
+
+2. Qual foi o problema investigado?
+-------------------------------------
+Resposta sugerida:
+
+O problema investigado foi verificar se uma rede neural evoluída por neuroevolução poderia transformar informações sensoriais do ambiente em ações de controle capazes de conduzir o personagem por uma fase de plataforma e fazê-lo alcançar o final do cenário.
+
+
+3. O objetivo geral foi atingido?
+----------------------------------
+Resposta sugerida:
+
+Sim, dentro do escopo definido. No EXP-012, o melhor indivíduo alcançou fitness igual a 13.121, que corresponde a 13.121 na notação brasileira, e concluiu a fase experimental. Esse resultado demonstra a viabilidade do protótipo nas condições avaliadas, mas não comprova generalização para outras fases ou consistência em múltiplas execuções.
+
+
+4. Por que foi escolhida a fase Mundo 1-1?
+--------------------------------------------
+Resposta sugerida:
+
+O Mundo 1-1 foi escolhido por possuir objetivo de conclusão claro e por reunir elementos adequados para a avaliação do agente, como deslocamento horizontal, obstáculos, buracos, inimigos e necessidade de selecionar ações ao longo da progressão. A escolha também delimita o problema e torna o experimento mais controlável.
+
+
+5. Por que foi utilizado o Super Mario Bros.?
+-----------------------------------------------
+Resposta sugerida:
+
+O jogo oferece um ambiente controlado, com regras definidas, objetivo mensurável e interação contínua entre percepção, decisão e ação. Essas características permitem avaliar o desempenho do agente por meio do progresso alcançado e da conclusão da fase.
+
+
+6. O que é neuroevolução?
+--------------------------
+Resposta sugerida:
+
+Neuroevolução é a utilização de algoritmos evolutivos para otimizar redes neurais. Em vez de ajustar os parâmetros exclusivamente por retropropagação do erro, diferentes redes são avaliadas pelo desempenho em uma tarefa, e os indivíduos mais adequados contribuem para a formação das gerações seguintes.
+
+
+7. O que é o NEAT?
+-------------------
+Resposta sugerida:
+
+NEAT significa NeuroEvolution of Augmenting Topologies. É um algoritmo de neuroevolução que evolui simultaneamente os pesos das conexões e a topologia das redes neurais. Ele utiliza mecanismos como especiação, números históricos de inovação e complexificação incremental para preservar e explorar diferentes estruturas de rede.
+
+
+8. Qual é a diferença entre um algoritmo genético comum e o NEAT?
+-------------------------------------------------------------------
+Resposta sugerida:
+
+Um algoritmo genético pode evoluir uma representação fixa de solução. O NEAT foi desenvolvido especificamente para redes neurais e, além de evoluir pesos, permite alterar a estrutura da rede com a inclusão de nós e conexões. Também utiliza especiação e rastreamento histórico para lidar com genomas de topologias diferentes.
+
+
+9. O que exatamente o NEAT evolui no seu trabalho?
+---------------------------------------------------
+Resposta sugerida:
+
+O NEAT evolui os parâmetros das conexões, incluindo seus pesos, e a estrutura da rede, representada pelos nós e conexões do genoma. A rede resultante é avaliada no ambiente, e o valor de fitness orienta seleção, reprodução e mutações.
+
+
+10. Você utilizou Perceptron, MLP ou rede recorrente?
+------------------------------------------------------
+Resposta sugerida:
+
+O Perceptron e as redes multicamadas foram apresentados como fundamentos teóricos. A arquitetura utilizada no agente final foi uma rede neural recorrente. No código, isso é indicado pela configuração feed_forward = False e pela criação da rede com RecurrentNetwork.create. O NEAT foi responsável por evoluir os pesos e a topologia dessa rede.
+
+
+11. Por que explicar o Perceptron e a MLP se eles não foram utilizados diretamente?
+-----------------------------------------------------------------------------------
+Resposta sugerida:
+
+Eles são fundamentos históricos e conceituais das redes neurais utilizadas no trabalho. A explicação ajuda a apresentar neurônios, pesos, viés, funções de ativação e propagação de informações antes de diferenciar as redes feed-forward da arquitetura recorrente efetivamente utilizada.
+
+
+12. O que diferencia uma rede recorrente de uma rede feed-forward?
+-------------------------------------------------------------------
+Resposta sugerida:
+
+Na rede feed-forward, a informação percorre a rede das entradas para as saídas sem retornar a estados anteriores. Na rede recorrente, existe um estado interno que pode carregar informações de instantes anteriores. Assim, a decisão atual pode considerar não apenas a entrada atual, mas também parte do histórico recente.
+
+
+13. Como a recorrência pode ajudar no jogo?
+--------------------------------------------
+Resposta sugerida:
+
+Ela pode ajudar quando uma decisão depende da sequência recente de observações e ações. No jogo, a informação sobre o histórico pode contribuir para decisões relacionadas à aproximação de obstáculos, temporização de saltos e continuidade do movimento. No entanto, o trabalho não isolou experimentalmente o ganho causado exclusivamente pela recorrência.
+
+
+14. Qual referência fundamenta a rede recorrente?
+-------------------------------------------------
+Resposta sugerida:
+
+O conceito foi fundamentado principalmente no trabalho de Jeffrey Elman, Finding Structure in Time, de 1990, que apresenta redes recorrentes simples para processamento de informações sequenciais. A explicação também é relacionada à configuração efetivamente utilizada no protótipo.
+
+
+15. Quantas entradas a rede recebe?
+-----------------------------------
+Resposta sugerida:
+
+Na configuração final, a rede recebe 169 entradas, correspondentes a uma matriz espacial de 13 por 13 posições convertida em um vetor.
+
+
+16. O que representam os valores da matriz sensorial?
+------------------------------------------------------
+Resposta sugerida:
+
+O valor 0 representa espaço vazio, o valor 1 representa elemento sólido do cenário e o valor -1 representa inimigo. A matriz é obtida a partir do estado interno do ambiente e não diretamente dos pixels da tela.
+
+
+17. Por que você não utilizou diretamente as imagens do jogo?
+---------------------------------------------------------------
+Resposta sugerida:
+
+O uso da representação espacial reduz a dimensionalidade do problema e permite concentrar o experimento na relação entre percepção, decisão e neuroevolução. O objetivo não era investigar visão computacional, mas avaliar um agente de controle baseado em informações estruturadas do ambiente.
+
+
+18. Quantas ações a rede pode escolher?
+----------------------------------------
+Resposta sugerida:
+
+A rede produz sete saídas, e cada saída corresponde a uma ação disponível no conjunto discreto utilizado pelo ambiente. A ação selecionada é aquela associada à saída de maior ativação.
+
+
+19. Por que a ação é repetida por cinco frames?
+------------------------------------------------
+Resposta sugerida:
+
+A repetição por cinco frames reduz a frequência de decisões e permite que cada ação tenha efeito perceptível no ambiente. Isso também reduz o custo computacional da avaliação. Essa escolha é uma decisão de implementação e poderia ser investigada em trabalhos futuros.
+
+
+20. Como o agente escolhe a ação?
+---------------------------------
+Resposta sugerida:
+
+A rede recebe o vetor sensorial, ativa sua estrutura recorrente e produz sete valores de saída. O protótipo aplica argmax sobre esses valores e seleciona a ação associada à maior ativação.
+
+
+21. Como o fitness é calculado?
+-------------------------------
+Resposta sugerida:
+
+O componente principal é o progresso horizontal máximo alcançado. Quando o agente conclui a fase, recebe um bônus de 10.000. A morte e a estagnação recebem penalizações de 100, e, no caso de conclusão, existe uma pequena penalização relacionada à quantidade de saltos. Portanto, a conclusão da fase torna o indivíduo claramente superior aos que apenas avançam parcialmente.
+
+
+22. Por que usar um bônus tão alto para concluir a fase?
+---------------------------------------------------------
+Resposta sugerida:
+
+O bônus estabelece uma prioridade clara para a conclusão. Sem esse bônus, um agente poderia obter fitness elevado apenas avançando bastante, mesmo sem cumprir o objetivo final. O bônus faz com que alcançar a bandeira seja mais importante do que apenas maximizar uma progressão parcial.
+
+
+23. O fitness 13.121 significa 13,121 ou 13.121?
+--------------------------------------------------
+Resposta sugerida:
+
+No texto em português, 13.121 representa treze mil cento e vinte e um, conforme a convenção brasileira para separação de milhares. No Abstract em inglês, o valor deve aparecer como 13,121 para evitar a interpretação como número decimal.
+
+
+24. Por que o fitness dos experimentos não pode ser comparado diretamente em todos os casos?
+-------------------------------------------------------------------------------------------
+Resposta sugerida:
+
+Porque algumas configurações utilizaram formulações diferentes da função de fitness. Quando a escala e as penalizações mudam, o valor absoluto deixa de representar exatamente a mesma medida. Por isso, a análise também considerou indicadores comuns, como progresso, morte, comportamento e conclusão da fase.
+
+
+25. Por que foram analisadas espécies, nós e conexões?
+-------------------------------------------------------
+Resposta sugerida:
+
+Essas métricas permitem acompanhar características do processo NEAT. A quantidade de espécies indica a organização da população por similaridade genética, enquanto nós e conexões ajudam a observar mudanças estruturais nos melhores genomas ao longo das gerações.
+
+
+26. O que aconteceu nos EXP-009, EXP-010 e EXP-011?
+------------------------------------------------------
+Resposta sugerida:
+
+Eles foram experimentos exploratórios adicionais. O EXP-009 apresentou um salto antecipado antes de uma queda em um buraco. O EXP-010 investigou alteração relacionada à função de fitness e ainda apresentou limitações. O EXP-011 investigou o uso da ação anterior como informação adicional. Nenhum concluiu a fase, mas os resultados ajudaram a orientar a configuração consolidada do EXP-012.
+
+
+27. Por que o EXP-012 teve resultado melhor?
+----------------------------------------------
+Resposta sugerida:
+
+O EXP-012 combinou uma representação espacial mais abrangente, com matriz 13 por 13, população de 300 indivíduos e um treinamento mais extenso. O resultado não pode ser atribuído isoladamente a apenas um desses fatores, porque eles foram modificados conjuntamente.
+
+
+28. O aumento do número de gerações foi o responsável pelo sucesso?
+---------------------------------------------------------------------
+Resposta sugerida:
+
+Não é possível afirmar isso isoladamente. O EXP-012 também alterou outras características, como a representação espacial e a população. Os experimentos sugerem que o treinamento prolongado foi importante, mas não permitem separar estatisticamente a contribuição de cada componente.
+
+
+29. Por que você afirma que o agente aprendeu?
+-----------------------------------------------
+Resposta sugerida:
+
+O termo mais preciso é dizer que a população evoluiu uma solução ou política de controle adequada ao cenário. Como o método utilizado foi neuroevolução e não aprendizado supervisionado convencional, prefiro afirmar que o processo evolutivo produziu um indivíduo capaz de realizar a tarefa nas condições avaliadas.
+
+
+30. O agente realmente aprendeu uma estratégia geral?
+------------------------------------------------------
+Resposta sugerida:
+
+O trabalho não permite afirmar isso. O melhor indivíduo concluiu a fase experimental, mas não foram realizados testes suficientes em outras fases ou com múltiplas execuções independentes. Portanto, o resultado demonstra solução para o cenário avaliado, não generalização geral.
+
+
+31. Quantas execuções independentes foram realizadas?
+------------------------------------------------------
+Resposta sugerida:
+
+Os experimentos apresentados não estabelecem uma avaliação estatística com múltiplas sementes independentes para medir taxa média de sucesso, média ou desvio padrão de conclusão. Essa é uma limitação reconhecida e uma das principais propostas de trabalhos futuros.
+
+
+32. A avaliação visual é uma prova estatística?
+-----------------------------------------------
+Resposta sugerida:
+
+Não. A execução visual é uma verificação qualitativa do comportamento de um indivíduo. Ela permite observar progressão, obstáculos, inimigos e conclusão da fase, mas não permite calcular uma taxa de sucesso ou afirmar consistência estatística.
+
+
+33. Qual foi a principal limitação do trabalho?
+------------------------------------------------
+Resposta sugerida:
+
+A principal limitação foi a avaliação concentrada em uma única fase e em uma configuração final que combinou várias alterações. Isso limita a generalização e impede identificar com precisão qual componente individual foi responsável pelo resultado final.
+
+
+34. O hardware influenciou o resultado?
+----------------------------------------
+Resposta sugerida:
+
+O hardware define as condições e o tempo de processamento dos experimentos, mas não constitui a contribuição principal do trabalho. O treinamento foi realizado em um AMD Ryzen 5 5600X, com 16 GB de RAM e Windows 11. Informar essa configuração melhora a reprodutibilidade.
+
+
+35. Por que não foi utilizada uma GPU?
+---------------------------------------
+Resposta sugerida:
+
+O protótipo não utilizou uma abordagem de treinamento baseada em operações matriciais profundas que exigisse GPU. A avaliação foi realizada por evolução de genomas no ambiente do jogo e o processamento utilizado foi suficiente para os experimentos. Caso a banca pergunte especificamente, deve-se responder conforme a configuração realmente utilizada.
+
+
+36. Por que não houve comparação com outro algoritmo?
+-------------------------------------------------------
+Resposta sugerida:
+
+O foco do trabalho foi desenvolver e avaliar um protótipo baseado no NEAT, e não realizar um benchmark entre algoritmos. Uma comparação com redes treinadas por backpropagation, aprendizado por reforço ou outro método evolutivo exigiria protocolo adicional, condições equivalentes e múltiplas execuções. Essa comparação foi indicada como trabalho futuro.
+
+
+37. O trabalho é quantitativo ou qualitativo?
+----------------------------------------------
+Resposta sugerida:
+
+É predominantemente quantitativo, pois registra fitness, média, desvio padrão, espécies, nós, conexões e tempo de processamento. A observação visual foi utilizada de forma complementar, como avaliação qualitativa do comportamento do melhor indivíduo.
+
+
+38. Como você garante que o resultado é reproduzível?
+------------------------------------------------------
+Resposta sugerida:
+
+O trabalho registra a configuração do NEAT, a representação sensorial, o espaço de ações, o ambiente, as métricas e as condições de execução. O código também utiliza uma semente definida como 42. Entretanto, a reprodução completa do resultado ainda deve ser entendida como dependente do ambiente e da execução, e múltiplas sementes seriam necessárias para avaliar sua estabilidade.
+
+
+39. Qual é a contribuição prática do trabalho?
+-----------------------------------------------
+Resposta sugerida:
+
+A contribuição prática é a implementação de um protótipo completo que integra ambiente de jogo, percepção estruturada, rede neural recorrente, neuroevolução com NEAT, avaliação por fitness, persistência e registro de métricas. Além disso, o trabalho documenta uma sequência de experimentos e as limitações observadas até a obtenção de uma solução capaz de concluir a fase.
+
+
+40. Qual é a contribuição científica do trabalho?
+--------------------------------------------------
+Resposta sugerida:
+
+A contribuição científica é limitada e deve ser apresentada com cautela. O trabalho não propõe um novo algoritmo, mas investiga experimentalmente a aplicação do NEAT a um agente autônomo em uma fase de jogo de plataforma. A contribuição está na implementação, na análise experimental e na identificação de fatores e limitações relevantes para esse cenário.
+
+
+41. O que você faria diferente se tivesse mais tempo?
+-------------------------------------------------------
+Resposta sugerida:
+
+Eu realizaria múltiplas execuções independentes com diferentes sementes, testaria outras fases, separaria experimentalmente o efeito da matriz sensorial, da população e do número de gerações, e compararia o NEAT com outras abordagens sob condições equivalentes.
+
+
+42. Quais são os principais trabalhos futuros?
+-----------------------------------------------
+Resposta sugerida:
+
+Os principais trabalhos futuros são avaliar outras fases, utilizar múltiplas sementes, calcular frequência de conclusão, média e desvio padrão, investigar os componentes da configuração final de forma isolada, melhorar a percepção do ambiente, reduzir o custo computacional e comparar o NEAT com outros métodos.
+
+
+43. Por que as referências foram escolhidas?
+---------------------------------------------
+Resposta sugerida:
+
+As referências foram escolhidas de acordo com os fundamentos utilizados: NEAT e neuroevolução, redes neurais, redes recorrentes, inteligência artificial em jogos, metodologia científica e o ambiente experimental. A referência de Stanley e Miikkulainen fundamenta o NEAT; Elman fundamenta redes recorrentes; Yannakakis e Togelius fundamentam IA em jogos; e as fontes metodológicas fundamentam a classificação da pesquisa.
+
+
+44. Onde você viu que deveria usar exatamente uma matriz 13 por 13, 300 indivíduos ou sete ações?
+------------------------------------------------------------------------------------------------
+Resposta sugerida:
+
+Esses valores específicos não foram retirados de uma regra única da literatura. A literatura fundamentou os conceitos e o algoritmo utilizado. As dimensões da matriz, o tamanho da população e os parâmetros finais foram decisões experimentais do protótipo, escolhidas a partir das limitações observadas nos experimentos anteriores e dos recursos disponíveis.
+
+
+45. Você fez o trabalho sozinho?
+-------------------------------
+Resposta sugerida:
+
+O desenvolvimento, a execução dos experimentos e a análise final são de responsabilidade do autor. Ferramentas de inteligência artificial podem ter sido utilizadas como apoio à organização, revisão e esclarecimento de conceitos, mas não substituem a compreensão do autor nem a verificação das fontes, do código e dos resultados.
+
+
+46. Como você responde se perguntarem sobre o uso de inteligência artificial?
+-------------------------------------------------------------------------------
+Resposta sugerida:
+
+Deve-se responder de forma verdadeira e de acordo com as regras da instituição. A inteligência artificial pode ser declarada como ferramenta de apoio à organização, revisão linguística e esclarecimento conceitual, mas todas as referências, decisões técnicas, resultados e interpretações precisam ser conferidos pelo autor. Não se deve afirmar que a ferramenta não ajudou na redação caso isso não corresponda ao que realmente ocorreu.
+
+
+47. Qual resposta você daria se não soubesse uma pergunta?
+------------------------------------------------------------
+Resposta sugerida:
+
+Eu não afirmaria algo sem segurança. Diria: “Essa análise não foi realizada diretamente no escopo deste trabalho. O que posso afirmar com base nos experimentos apresentados é...” e então explicaria a evidência disponível. É melhor reconhecer uma limitação do que inventar uma resposta.
+
+
+PERGUNTAS ADICIONAIS IDENTIFICADAS NO PARECER
+==============================================
+
+48. Qual foi a função de fitness utilizada e qual era o valor do bônus de conclusão?
+----------------------------------------------------------------------------------
+Resposta sugerida:
+
+Na configuração final, o componente principal foi o progresso horizontal máximo alcançado pelo agente, calculado a partir da diferença entre a maior posição horizontal observada e a posição inicial. Quando a fase era concluída, era acrescentado um bônus de 10.000 pontos. Também eram aplicadas penalizações de 100 pontos para morte e de 100 pontos para estagnação, quando essas condições ocorriam. No caso de conclusão, era descontado 1 ponto por salto realizado. Algumas versões exploratórias modificaram a função de fitness; por isso, seus valores absolutos não foram tratados como diretamente comparáveis. A formulação detalhada apresentada no trabalho corresponde à configuração final utilizada no resultado principal.
+
+
+49. Por que os gráficos do EXP-012 começam aproximadamente na geração 360?
+-------------------------------------------------------------------------------
+Resposta sugerida:
+
+O EXP-012 foi executado em duas etapas. A execução inicial registrou gerações até aproximadamente 363, e uma continuação foi iniciada a partir de um checkpoint próximo da geração 360, prosseguindo até a geração 893. Os gráficos apresentados no capítulo de resultados enfatizam o trecho final da continuação, aproximadamente entre as gerações 360 e 900, porque esse intervalo mostra a evolução consolidada até a conclusão da fase. Portanto, não se trata de afirmar que as gerações iniciais não existiram, mas de delimitar o recorte gráfico utilizado na análise.
+
+
+50. Quantas vezes o melhor genoma do EXP-012 foi executado?
+---------------------------------------------------------------
+Resposta sugerida:
+
+O melhor genoma foi verificado no cenário experimental utilizado, mas o trabalho não realizou uma campanha estatística com múltiplas sementes independentes para estimar frequência de conclusão, média e desvio padrão. Assim, o resultado deve ser entendido como evidência de que uma execução alcançou a tarefa, e não como uma taxa geral de sucesso. A realização de múltiplas execuções independentes é uma proposta de trabalho futuro.
+
+
+51. Por que não foram contabilizados inimigos derrotados e blocos quebrados?
+----------------------------------------------------------------------------
+Resposta sugerida:
+
+Essas métricas não foram registradas de forma confiável durante os experimentos apresentados. Por isso, não foram incluídos valores estimados no trabalho. A interação com inimigos foi analisada de maneira qualitativa, por meio dos registros e da avaliação visual. A instrumentação do ambiente para contabilizar inimigos derrotados e blocos quebrados é uma melhoria possível para trabalhos futuros.
+
+
+52. O que foi feito com as referências não citadas e com a referência de Cheng e Cai?
+--------------------------------------------------------------------------------------
+Resposta sugerida:
+
+As referências que estavam listadas, mas não eram citadas no texto, foram retiradas da lista principal para manter a correspondência entre citações e referências. A referência de Cheng e Cai não foi mantida porque não foi possível confirmar de maneira confiável seus dados bibliográficos e sua disponibilidade pública. Caso seja obtido posteriormente um artigo ou PDF verificável, ele poderá ser incluído com os dados completos e uma citação no trecho correspondente.
+
+
+RESPOSTA DE ABERTURA DA DEFESA
+==============================
+
+Este trabalho desenvolveu e avaliou um agente autônomo para navegar no Mundo 1-1 de Super Mario Bros. O agente utilizou uma rede neural recorrente, cujos pesos e topologia foram evoluídos pelo algoritmo NEAT. As informações do ambiente foram representadas por uma matriz espacial de 13 por 13, totalizando 169 entradas, e a rede produziu sete ações possíveis. Após uma sequência de experimentos, a configuração final do EXP-012 obteve um indivíduo com fitness 13.121, capaz de concluir a fase. O resultado demonstra a viabilidade do protótipo no cenário avaliado, mas não permite afirmar generalização ou consistência estatística em outras fases e execuções.
+
+
+CONCEITOS QUE O AUTOR PRECISA DOMINAR ANTES DA BANCA
+======================================================
+
+- diferença entre Perceptron, MLP e rede neural recorrente;
+- significado de feed_forward = False;
+- o que o NEAT evolui;
+- função de fitness e bônus de conclusão;
+- significado de genoma, espécie, nó e conexão;
+- entradas 169 e saídas 7;
+- representação 0, 1 e -1 do sensor;
+- motivo da escolha do Mundo 1-1;
+- significado de fitness 13.121;
+- diferença entre verificação visual e validação estatística;
+- limitações da avaliação com uma única fase e sem múltiplas sementes;
+- diferença entre evidência experimental e afirmação de generalização.
+

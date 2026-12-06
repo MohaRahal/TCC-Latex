@@ -1,0 +1,241 @@
+% !TeX encoding = UTF-8
+
+% \chapter{Implementação das técnicas}\label{ch:implementacao}
+
+% Este capítulo tem como finalidade apresentar, com um maior nível de detalhamento as técnicas utilizadas neste trabalho, com o objetivo de se atingir as metas propostas já descritas na \autoref{sec:objetivos}.
+
+% \section{Coleta de dados}
+% Uma característica comentada anteriormente ....
+
+% As primeiras linhas mostradas no \autoref{coleta-script} servem para ...
+
+% \codigoPython
+% \lstinputlisting[language=Python, label=coleta-script, caption=\textit{Script} coletar-hashtags.py]{src/coletar-hashtags.py}
+
+% ...
+
+
+% O comando \textit{stdout} permite redirecionar a saída do código anterior, no caso a execução do \textit{script} coletar-hashtags.py, para um novo arquivo ou um arquivo já existente, conforme ilustrado pela \autoref{exec-coleta}.
+
+% \begin{figure}[h]
+% 	\centering
+% 	\fbox{\includegraphics[width=0.95\textwidth]{execucao-script}}
+% 	\caption{Execução do \textit{script} para coleta de dados}
+% 	\fonte{Autor}
+% 	\label{exec-coleta}
+% \end{figure}
+
+% ...
+
+
+% \section{Análise de dados}
+% Após a coleta dos dados foi gerado, então, um arquivo ....
+
+% Parte do conteúdo está presente no \autoref{ch:anQuestionario2}.
+
+% Parte do conteúdo está presente no \autoref{ch:anQuestionario1}.
+
+% Parte do conteúdo está presente no \refanexo{ch:anQuestionario2}.
+
+% Outra parte do conteúdo está presente no \autoref{ch:apQuestionario1}.
+
+% \section{Exemplos}
+
+% Um exemplo de como criar um quadro, no \autoref{q:quadro}.
+
+% \begin{quadro}[h!]
+% %	\centering
+% 	\caption{Cronograma de execução}
+% 	\label{q:quadro}
+
+% 	{	% ajusta o espaçmento entre colunas da tabela
+% 		\setlength\tabcolsep{3pt} % default value: 6pt
+% 		\begin{tabular}{|b{3cm}|c|c|c|c|c|c|c|c|c|}
+% 			\hline
+% 			\textbf{Mês - Ano} 			& \textbf{08/15} & \textbf{09/15} & \textbf{10/15} & \textbf{11/15}  & \textbf{12/15} & \textbf{02/16} & \textbf{03/16} & \textbf{04/16} & \textbf{05/16} \\ \hline
+% 			Estudo e pesquisa			& X & X & X & X & X & X & X & X &   \\ \hline
+% 			Análise de requisitos		& X & X & X & X & X & X & X & X &   \\ \hline
+% 			Geração do documento		& X & X & X & X & X & X & X & X & X \\ \hline
+% 			Implementação				&   &   &   & X & X & X & X & X & X \\ \hline
+% 			Testes						&   &   &   & X & X & X & X & X & X \\ \hline
+% 			Elaboração de artigos		&   &   & X & X & X &   &   & X & X \\ \hline
+% 			Apresentação de resultados	&   &   &   &   & X &   &   &   & X \\  \hline
+% 		\end{tabular}
+% 	}
+% 	\fonte{Autor}
+
+% \end{quadro}
+
+% Interface Web  Possui sua própria interface web, qual permite que configure seu ambiente de monitoramento centralizado, permitindo que as informações de monitoramento de dispositivos sejam apresentadas em uma única tela. Possui sua própria interface web, a qual não é configurável de forma centralizada, sendo necessário acessar outras telas para consultar informações sobre o monitoramento dos dispositivos de forma individual. Possui sua própria interface web, a qual não é configurável de forma centralizada, é necessário acessar individualmente opções  específicas para visualização dos dispositivos monitorados.
+
+% Um exemplo de como criar um quadro longo, no \autoref{Comp-Funcionalidades1}.
+
+% %\begin{quadro}
+% 	%\caption{Comparação entre Funcionalidades} \label{Comp-Funcionalidades1}
+% 	\captionof{quadro}{Comparação entre Funcionalidades (V1)}\label{Comp-Funcionalidades1} % place the caption
+% 	\begin{longtable}[c]{|p{3cm}|p{3cm}|p{3cm}|p{3cm}|}
+% 		\hline
+% 		ITENS & ZABBIX & NAGIOS CORE & THE DUDE \\ \hline
+% 		\endfirsthead
+% 		%
+% 		\multicolumn{4}{r}{\bfseries  Continuação da pagina anterior.} \\ \hline
+% 		ITENS & ZABBIX & NAGIOS CORE & THE DUDE \\ \hline
+% 		\endhead
+
+% 		\multicolumn{4}{r}{\bfseries  Continuação na próxima pagina.} \\
+% 		\endfoot
+
+% 		\hline
+% 		\endlastfoot
+% 		%
+% 		\emph{Dashboard} e \emph{User Interface} & Possui um \emph{Dashboard} completo para customização, qual oferece uma experiência de usuário clara. & O \emph{Dashboard} disponibiliza informação básica, mas não oferece o mesmo nível de clareza na experiência de usuário. & O \emph{Dashboard} principal apresenta um mapa da rede com informações básicas das máquinas monitoradas, como nome do \emph{hosts} ou IP, podendo ser customizado pelo usuário. \\ \hline
+
+% 		Configuração & Permite que altere às configurações através da interface na web. & Força o usuário a inserir as configurações via terminal nos arquivos de texto. & Permite a alteração tanto pela interface web quanto pelo cliente nas máquinas, através de interface gráfica. \\ \hline
+
+% 		Interface Web & Possui sua própria interface web, qual permite que configure seu ambiente de monitoramento centralizado, permitindo que as informações de monitoramento de dispositivos sejam apresentadas em uma única tela. & Possui sua própria interface web, a qual não é configurável de forma centralizada, sendo necessário acessar outras telas para consultar informações sobre o monitoramento dos dispositivos de forma individual. & Possui sua própria interface web, a qual não é configurável de forma centralizada, é necessário acessar individualmente opções  específicas para visualização dos dispositivos monitorados. \\ \hline
+
+% 		Monitoramento Gráfico & É possível exibir os gráficos de monitoramento de todos os \emph{hosts} em uma única tela, é possível configurar a exibição dos dados coletados por horas, dias, semanas ou mês. Os gráficos de monitoramento são pré-definidos pelos \emph{templates}, podendo ser personalizados. & Os gráficos de monitoramento são exibidos individualmente por dispositivo. Necessário instalação de \emph{plugins} como nagiosgraph e pnp4Nagios, é possível configurar a exibição dos dados coletados por horas, dias, semanas ou mês. Os Addons nagiosgraph e pnp4nagios possuem gráficos pré-configurados, caso o monitoramento que deseje não esteja nessa lista, é necessário criar os parâmetros de monitoramento, e configurar os arquivos para exibição no nagiosgraph ou pnp4nagios, qual é um processo trabalhoso. & É necessário abrir a tela de configuração de cada \emph{hosts} para monitorar o histórico dos dados monitorados, sendo possível também montar visualizações limitadas de vários gráficos pré-definidos. O The Dude não possui opção de incluir novos gráficos como as demais ferramentas Zabbix e Nagios. \\ \hline
+
+% 		Autodescoberta & Possui autodescoberta personalizável, por exemplo, busca por dispositivos através de um alcance de IP. & Possui autodescoberta, porém é necessário a utilização do \emph{plugin} NagiosQL. & Possui autodescoberta personalizável, como a busca de dispositivos por IP, ou DNS. \\ \hline
+
+
+% 		Alertas e Notificações & Alertas customizados através de \textit{e-mail} e SMS, é possível determinar uma corrente de escala para o envio. & Alertas e notificações são oferecidas direto da caixa, é possível receber alertas através de \textit{e-mail}e SMS, porém não possui customização. & Pode ser configurado como alerta sonoro e até notificação por e-mail. \\ \hline
+% 		\emph{Templates} de Monitoramento & Oferece \emph{Templates} de monitoramento para ICMP, FTP, HTTP, HTTPS, IMAP, LDAP, MySQL, NNTP, SMTP, SSH, POP e Telnet. & Não possui. & Não possui. \\ \hline
+% 		\emph{Plugins} e Addons & \emph{Plugins} & Oferece possibilidades extensivas de \emph{plugins} e \emph{addons} adicionais. Desenvolvidos pela comunidade. & Não possui. \\ \hline
+% 	\end{longtable}
+% 	\fonte{Autor}
+
+% % refaz a identação da primeira linha - verificar porque a tabela está alterando a identação
+% \setlength{\parindent}{1.5cm} % Identação da primeira linha do parágrafo
+
+
+% Interface Web  Possui sua própria interface web, qual permite que configure seu ambiente de monitoramento centralizado, permitindo que as informações de monitoramento de dispositivos sejam apresentadas em uma única tela. Possui sua própria interface web, a qual não é configurável de forma centralizada, sendo necessário acessar outras telas para consultar informações sobre o monitoramento dos dispositivos de forma individual. Possui sua própria interface web, a qual não é configurável de forma centralizada, é necessário acessar individualmente opções  específicas para visualização dos dispositivos monitorados.
+
+% Um exemplo de como criar um quadro longo usando páginas em modo horizontal, no \autoref{Comp-Funcionalidades2}.
+
+% \begin{landscape}
+
+% \captionof{quadro}{Comparação entre Funcionalidades (V2)}\label{Comp-Funcionalidades2} % place the caption
+% \begin{longtable}[c]{|p{3cm}|p{5cm}|p{7cm}|p{7cm}|}
+% 	\hline
+% 	ITENS & ZABBIX & NAGIOS CORE & THE DUDE \\ \hline
+% 	\endfirsthead
+% 	%
+% 	\multicolumn{4}{r}{\bfseries  Continuação da pagina anterior.} \\ \hline
+% 	ITENS & ZABBIX & NAGIOS CORE & THE DUDE \\ \hline
+% 	\endhead
+
+% 	\multicolumn{4}{r}{\bfseries  Continuação na próxima pagina.} \\
+% 	\endfoot
+
+% 	\hline
+% 	\endlastfoot
+% 	%
+% 	\emph{Dashboard} e \emph{User Interface} & Possui um \emph{Dashboard} completo para customização, qual oferece uma experiência de usuário clara. & O \emph{Dashboard} disponibiliza informação básica, mas não oferece o mesmo nível de clareza na experiência de usuário. & O \emph{Dashboard} principal apresenta um mapa da rede com informações básicas das máquinas monitoradas, como nome do \emph{hosts} ou IP, podendo ser customizado pelo usuário. \\ \hline
+
+% 	Configuração & Permite que altere às configurações através da interface na web. & Força o usuário a inserir as configurações via terminal nos arquivos de texto. & Permite a alteração tanto pela interface web quanto pelo cliente nas máquinas, através de interface gráfica. \\ \hline
+
+% 	Interface Web & Possui sua própria interface web, qual permite que configure seu ambiente de monitoramento centralizado, permitindo que as informações de monitoramento de dispositivos sejam apresentadas em uma única tela. & Possui sua própria interface web, a qual não é configurável de forma centralizada, sendo necessário acessar outras telas para consultar informações sobre o monitoramento dos dispositivos de forma individual. & Possui sua própria interface web, a qual não é configurável de forma centralizada, é necessário acessar individualmente opções  específicas para visualização dos dispositivos monitorados. \\ \hline
+
+
+
+% 	Monitoramento Gráfico & É possível exibir os gráficos de monitoramento de todos os \emph{hosts} em uma única tela, é possível configurar a exibição dos dados coletados por horas, dias, semanas ou mês. Os gráficos de monitoramento são pré-definidos pelos \emph{templates}, podendo ser personalizados. & Os gráficos de monitoramento são exibidos individualmente por dispositivo. Necessário instalação de \emph{plugins} como nagiosgraph e pnp4Nagios, é possível configurar a exibição dos dados coletados por horas, dias, semanas ou mês. Os Addons nagiosgraph e pnp4nagios possuem gráficos pré-configurados, caso o monitoramento que deseje não esteja nessa lista, é necessário criar os parâmetros de monitoramento, e configurar os arquivos para exibição no nagiosgraph ou pnp4nagios, qual é um processo trabalhoso. & É necessário abrir a tela de configuração de cada \emph{hosts} para monitorar o histórico dos dados monitorados, sendo possível também montar visualizações limitadas de vários gráficos pré-definidos. O The Dude não possui opção de incluir novos gráficos como as demais ferramentas Zabbix e Nagios. \\ \hline
+
+% 	Autodescoberta & Possui autodescoberta personalizável, por exemplo, busca por dispositivos através de um alcance de IP. & Possui autodescoberta, porém é necessário a utilização do \emph{plugin} NagiosQL. & Possui autodescoberta personalizável, como a busca de dispositivos por IP, ou DNS. \\ \hline
+
+
+% 	Alertas e Notificações & Alertas customizados através de \textit{e-mail} e SMS, é possível determinar uma corrente de escala para o envio. & Alertas e notificações são oferecidas direto da caixa, é possível receber alertas através de \textit{e-mail}e SMS, porém não possui customização. & Pode ser configurado como alerta sonoro e até notificação por e-mail. \\ \hline
+% 	\emph{Templates} de Monitoramento & Oferece \emph{Templates} de monitoramento para ICMP, FTP, HTTP, HTTPS, IMAP, LDAP, MySQL, NNTP, SMTP, SSH, POP e Telnet. & Não possui. & Não possui. \\ \hline
+% 	\emph{Plugins} e Addons & \emph{Plugins} & Oferece possibilidades extensivas de \emph{plugins} e \emph{addons} adicionais. Desenvolvidos pela comunidade. & Não possui. \\ \hline
+
+% \end{longtable}
+% \fonte{Autor}
+
+% \end{landscape}
+
+% Interface Web  Possui sua própria interface web, qual permite que configure seu ambiente de monitoramento centralizado, permitindo que as informações de monitoramento de dispositivos sejam apresentadas em uma única tela. Possui sua própria interface web, a qual não é configurável de forma centralizada, sendo necessário acessar outras telas para consultar informações sobre o monitoramento dos dispositivos de forma individual. Possui sua própria interface web, a qual não é configurável de forma centralizada, é necessário acessar individualmente opções  específicas para visualização dos dispositivos monitorados.
+
+
+% \captionof{quadro}{Comparação entre Funcionalidades (V3)}\label{quadroGrande} % place the caption
+% %\tablecaption{Características das ST disponíveis pela \textit{NNGC I}.}
+% \tablefirsthead{\hline
+% 	%\hline
+% 	\multicolumn{1}{|c}{{ \textbf{Id}}} & \multicolumn{1}{|c}{{ \textbf{Base de Dados}}} & \multicolumn{1}{|c}{{ \textbf{Aquisição}}} & \multicolumn{1}{|c}{ {\textbf{Tamanho}}} & \multicolumn{1}{|c}{{ \textbf{Início }}} & \multicolumn{1}{|c|}{{ \textbf{Término}}} \\
+% 	\hline}
+% \tablehead{
+% 	%\multicolumn{6}{c}{{\tablename\ \thetable{ -- Características das ST disponíveis pela \textit{NNGC I}.}}} \\
+% %	\hline
+% %	\hline
+% 	\multicolumn{6}{r}
+% 	{ Continuação da página anterior.}\\
+% 	\hline
+% 	\multicolumn{1}{|c}{{ \textbf{Id}}} & \multicolumn{1}{|c}{{ \textbf{Base de Dados}}} & \multicolumn{1}{|c}{{ \textbf{Aquisição}}} & \multicolumn{1}{|c}{ {\textbf{Tamanho}}} & \multicolumn{1}{|c}{{ \textbf{Início }}} & \multicolumn{1}{|c|}{{ \textbf{Término}}} \\
+% 	}
+% \tabletail{\hline
+% 	\multicolumn{6}{r}
+% 	{ Continua na página seguinte.}\\
+% }
+% \tablelasttail{\hline }%\hline}
+% \xentrystretch{-0.15}
+% 	\begin{xtabular}{|c|c|c|c|c|c|}
+% 		{ 1.B-001} & { 1.B}   & { Quaternal} & { 40}   & { jan-1993} & { abr-2002} \\ \hline
+% 		{ 1.B-002} & { 1.B}   & { Quaternal} & { 31}   & { jan-1990} & { mar-1997} \\ \hline
+% 		{ 1.B-003} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003}\\ \hline
+% 		{ 1.B-004} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-005} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-006} & { 1.B}   & { Quaternal} & { 108}   & { jan-1977} & { abr-2003} \\ \hline
+% 		{ 1.B-007} & { 1.B}   & { Quaternal} & { 108}   & { jan-1977} & { abr-2003} \\ \hline
+% 		{ 1.B-008} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-009} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-010} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-011} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.C-001} & { 1.C}   & { Mensal} & { 48 }   & { jan-1999} & { dez-2002} \\ \hline
+% 		{ 1.C-002} & { 1.C}   & { Mensal} & { 48 }   & { jan-1999} & { dez-2002} \\ \hline
+% 		{ 1.C-003} & { 1.C}   & { Mensal} & { 198}   & { set-1987} & { fev-2004} \\ \hline
+% 		{ 1.C-004} & { 1.C}   & { Mensal} & { 172}   & { jan-1990} & { abr-2004} \\ \hline
+% 		{ 1.C-005} & { 1.C}   & { Mensal} & { 118}   & { out-1993} & { jul-2003} \\ \hline
+% 		{ 1.C-006} & { 1.C}   & { Mensal} & { 118}   & { out-1993} & { jul-2003} \\ \hline
+% 		{ 1.C-007} & { 1.C}   & { Mensal} & { 118}   & { out-1993} & { jul-2003} \\ \hline
+% 		{ 1.C-008} & { 1.C}   & { Mensal} & { 57 }   & { abr-1998} & { dez-2002} \\ \hline
+% 		{ 1.C-009} & { 1.C}   & { Mensal} & { 227}   & { jan-1983} & { nov-2001} \\ \hline
+% 		{ 1.C-010} & { 1.C}   & { Mensal} & { 132}   & { abr-1993} & { mar-2004} \\ \hline
+% 		{ 1.C-011} & { 1.C}   & { Mensal} & { 228}   & { mar-1986} & { fev-2005} \\ \hline
+% 		{ 1.D-001} & { 1.D}   & { Semanal} & { 527 }  & { jan-1995} & { jan-2005} \\ \hline
+% 		{ 1.D-003} & { 1.D}   & { Semanal} & { 437 }  & { jan-1997} & { mai-2005} \\ \hline
+% 		{ 1.C-007} & { 1.C}   & { Mensal} & { 118}   & { out-1993} & { jul-2003} \\ \hline
+% 		{ 1.C-008} & { 1.C}   & { Mensal} & { 57 }   & { abr-1998} & { dez-2002} \\ \hline
+% 		{ 1.C-009} & { 1.C}   & { Mensal} & { 227}   & { jan-1983} & { nov-2001} \\ \hline
+% 		{ 1.C-010} & { 1.C}   & { Mensal} & { 132}   & { abr-1993} & { mar-2004} \\ \hline
+% 		{ 1.C-011} & { 1.C}   & { Mensal} & { 228}   & { mar-1986} & { fev-2005} \\ \hline
+% 		{ 1.D-001} & { 1.D}   & { Semanal} & { 527 }  & { jan-1995} & { jan-2005} \\ \hline
+% 		{ 1.D-003} & { 1.D}   & { Semanal} & { 437 }  & { jan-1997} & { mai-2005} \\ \hline
+% 		{ 1.D-004} & { 1.D}   & { Semanal} & { 549 }  & { nov-1994} & { mai-2005} \\ \hline
+% 		{ 1.D-005} & { 1.D}   & { Semanal} & { 437 }  & { jan-1997} & { mai-2005} \\ \hline
+% 		{ 1.D-006} & { 1.D}   & { Semanal} & { 618 }  & { jul-1993} & { mai-2005} \\ \hline
+% 		{ 1.D-007} & { 1.D}   & { Semanal} & { 618 }  & { jul-1993} & { mai-2005} \\ \hline
+% 		{ 1.D-008} & { 1.D}   & { Semanal} & { 548 }  & { nov-1994} & { mai-2005} \\ \hline
+% 		{ 1.D-009} & { 1.D}   & { Semanal} & { 548 }  & { nov-1994} & { mai-2005} \\ \hline
+% 		{ 1.D-010} & { 1.D}   & { Semanal} & { 593 }  & { jan-1994} & { mai-2005} \\ \hline
+% 		{ 1.D-011} & { 1.D}   & { Semanal} & { 594 }  & { jan-1994} & { mai-2005} \\ \hline
+% 		{ 1.E-001} & { 1.E}   & { Diária} & { 377}   & { jan-2005} & { jan-2006} \\ \hline
+% 		{ 1.E-002} & { 1.E}   & { Diária} & { 377}   & { jan-2005} & { jan-2006} \\ \hline
+% 		{ 1.E-004} & { 1.E}   & { Diária} & { 466}   & { fev-2003} & { mai-2004} \\ \hline
+% 		{ 1.E-005} & { 1.E}   & { Diária} & { 716}   & { jan-2002} & { dez-2003} \\ \hline
+% 		{ 1.E-006} & { 1.E}   & { Diária} & { 502}   & { jan-2002} & { mai-2003} \\ \hline
+% 		{ 1.E-007} & { 1.E}   & { Diária} & { 502}   & { jan-2002} & { mai-2003} \\ \hline
+% 		{ 1.E-008} & { 1.E}   & { Diária} & { 747}   & { nov-2003} & { nov-2005} \\ \hline
+% 		{ 1.E-009} & { 1.E}   & { Diária} & { 747}   & { nov-2003} & { nov-2005} \\ \hline
+% 		{ 1.E-010} & { 1.E}   & { Diária} & { 654}   & { jul-2003} & { abr-2005} \\ \hline
+% 		{ 1.E-011} & { 1.E}   & { Diária} & { 654}   & { jul-2003} & { abr-2005} \\ \hline
+% 		{ 1.F-003} & { 1.F}   & { Horária} & { 1742}  & { jan-2005} & { mar-2005} \\ \hline
+% 		{ 1.F-004} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\ \hline
+% 		{ 1.F-005} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\ \hline
+% 		{ 1.F-006} & { 1.F}   & { Horária} & { 1742}  & { jan-2005} & { mar-2005} \\ \hline
+% 		{ 1.F-007} & { 1.F}   & { Horária} & { 1742}  & { jan-2005} & { mar-2005} \\ \hline
+% 		{ 1.F-008} & { 1.F}   & { Horária} & { 1742}  & { jan-2005} & { mar-2005} \\ \hline
+% 		{ 1.F-009} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\ \hline
+% 		{ 1.F-010} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\ \hline
+% 		{ 1.F-011} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\
+% 	\end{xtabular}
+% \fonte{Autor}
+

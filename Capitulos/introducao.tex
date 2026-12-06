@@ -1,0 +1,160 @@
+% !TeX encoding = UTF-8
+
+% ==============================================================================
+% ORIENTAÇÕES PARA O CAPÍTULO DE INTRODUÇÃO
+% ==============================================================================
+% O capítulo de introdução deve apresentar:
+%
+% 1. CONTEXTUALIZAÇÃO DO PROBLEMA
+%    - Apresentar o tema de forma ampla, partindo do geral para o específico
+%    - Situar o leitor no contexto da área de pesquisa
+%    - Demonstrar a relevância do tema na atualidade
+%    - Identificar lacunas ou necessidades que motivam a pesquisa
+%
+% 2. DEFINIÇÃO DO PROBLEMA DE PESQUISA
+%    - Formular uma pergunta clara e objetiva que o trabalho busca responder
+%    - A questão deve ser específica e factível de ser respondida
+%    - Deve haver conexão direta entre o problema e a área de Ciência da Computação
+%
+% 3. OBJETIVOS
+%    - Objetivo Geral: meta principal do trabalho, alinhada com a questão de pesquisa
+%    - Objetivos Específicos: passos necessários para alcançar o objetivo geral
+%    - Devem ser claros, mensuráveis e atingíveis
+%
+% 4. RELAÇÃO ENTRE TÍTULO, OBJETIVO E QUESTÃO DE PESQUISA
+%    - O TÍTULO sintetiza o tema e escopo do trabalho
+%    - A QUESTÃO DE PESQUISA identifica o problema a ser investigado
+%    - O OBJETIVO GERAL estabelece o que se pretende alcançar para responder a questão
+%    - Exemplo:
+%      * Título: "Mineração de Dados em Redes Sociais: Análise de Sentimentos no Twitter"
+%      * Questão: "Como identificar padrões de sentimentos em dados do Twitter?"
+%      * Objetivo: "Aplicar técnicas de mineração de dados para análise de sentimentos..."
+%
+% 5. JUSTIFICATIVA
+%    - Explicar por que o trabalho é importante
+%    - Apresentar contribuições esperadas (científicas, tecnológicas, sociais)
+%    - Demonstrar viabilidade e relevância
+%
+% 6. ESTRUTURA DO TRABALHO
+%    - Apresentar brevemente o conteúdo de cada capítulo
+%    - Facilitar a navegação do leitor pelo documento
+%    - Deve ser a última seção da introdução
+% ==============================================================================
+
+
+\chapter{Introdução}\label{ch:introducao}
+
+A Inteligência Artificial (IA) possui papel relevante no desenvolvimento de jogos digitais, sendo aplicada tanto à criação de agentes capazes de jogar quanto à geração de conteúdo, modelagem de jogadores e construção de comportamentos autônomos. Além de constituírem produtos de entretenimento, os jogos também oferecem ambientes controlados nos quais diferentes técnicas de IA podem ser desenvolvidas, testadas e comparadas, uma vez que apresentam regras bem definidas, objetivos mensuráveis e interação contínua entre agente e ambiente (YANNAKAKIS; TOGELIUS, 2018).
+
+A utilização de jogos como ambiente para estudos de aprendizado de máquina possui antecedentes históricos importantes. Um dos trabalhos pioneiros foi desenvolvido por Arthur Samuel, em 1959, utilizando o jogo de Damas. Em vez de programar explicitamente todas as jogadas possíveis, Samuel investigou mecanismos pelos quais o sistema pudesse melhorar seu desempenho a partir da experiência, utilizando funções de avaliação e busca para orientar o processo de aprendizagem (SAMUEL, 1959).
+
+Com o avanço da capacidade computacional, diferentes paradigmas passaram a ser empregados no desenvolvimento de agentes autônomos. No Aprendizado por Reforço, por exemplo, um agente interage com o ambiente e busca maximizar a recompensa acumulada ao longo do tempo, ajustando sua política de decisão de acordo com os sinais recebidos durante a interação (SUTTON; BARTO, 2018). Aplicações recentes demonstram a capacidade dessa abordagem em ambientes de jogos complexos, como o sistema \textit{Gran Turismo Sophy}, treinado por meio de Aprendizado por Reforço Profundo para competir com jogadores de alto nível (WURMAN et al., 2022).
+
+Outra abordagem utilizada na otimização de agentes baseados em Redes Neurais Artificiais é a neuroevolução. Nesse paradigma, algoritmos evolutivos são empregados para otimizar parâmetros e, dependendo do método utilizado, também a própria arquitetura das redes neurais. Dessa forma, o processo de aprendizado pode ocorrer por meio da seleção, reprodução e mutação de indivíduos representados por diferentes redes neurais, avaliadas segundo uma função de aptidão (\textit{fitness}) definida para o problema (GALVÁN; MOONEY, 2021).
+
+Entre os métodos de neuroevolução encontra-se o \textit{NeuroEvolution of Augmenting Topologies} (NEAT), proposto por Stanley e Miikkulainen (2002). O algoritmo foi desenvolvido para evoluir simultaneamente os pesos das conexões e a topologia de Redes Neurais Artificiais. O NEAT utiliza mecanismos como especiação, rastreamento histórico de inovações e crescimento incremental das estruturas neurais, permitindo que diferentes soluções sejam exploradas ao longo das gerações sem que novas estruturas promissoras sejam eliminadas prematuramente (STANLEY; MIIKKULAINEN, 2002).
+
+Nesse contexto, jogos de plataforma constituem ambientes adequados para a investigação de agentes autônomos, pois exigem a transformação contínua de informações do cenário em decisões de controle. Obstáculos, inimigos, movimentação e condições de término da fase fornecem elementos que podem ser representados como informações sensoriais e utilizados por uma rede neural para determinar as ações do agente. Neste trabalho, o jogo \textit{Super Mario Bros.} é utilizado como ambiente experimental para o desenvolvimento e a avaliação de um agente autônomo treinado por neuroevolução.
+
+A proposta consiste em utilizar o algoritmo NEAT para evoluir Redes Neurais Artificiais responsáveis por transformar informações sensoriais do ambiente em ações executadas pelo personagem. O desempenho dos indivíduos é avaliado por meio de uma função de \textit{fitness}, permitindo que redes com maior capacidade de progressão contribuam para as gerações seguintes até que seja obtido um agente capaz de concluir a fase utilizada como cenário experimental.
+
+Diante desse cenário, estabelece-se a seguinte questão de pesquisa: de que maneira a neuroevolução de Redes Neurais Artificiais por meio do algoritmo NEAT pode produzir um agente autônomo capaz de aprender estratégias de navegação e concluir uma fase de um jogo de plataforma a partir das informações sensoriais disponíveis no ambiente?
+
+
+
+
+\section{Justificativa}\label{sec:justificativa}
+
+Do ponto de vista acadêmico, este estudo contribui para o campo da Inteligência Artificial aplicada a jogos ao investigar o uso da neuroevolução como mecanismo de aprendizado para um agente autônomo. Jogos digitais constituem ambientes relevantes para pesquisas em Inteligência Artificial por apresentarem regras definidas, objetivos mensuráveis e ciclos contínuos de percepção, decisão e ação, permitindo avaliar diferentes métodos de busca, otimização e aprendizado em condições controladas (YANNAKAKIS; TOGELIUS, 2018).
+
+Dentre as abordagens aplicáveis à otimização de Redes Neurais Artificiais, a neuroevolução utiliza algoritmos evolutivos para modificar os parâmetros das redes e, em determinados métodos, também sua estrutura. Essa característica permite investigar soluções sem que o desenvolvedor precise determinar previamente uma única configuração neural para o problema (GALVÁN; MOONEY, 2021).
+
+Neste trabalho, utiliza-se o algoritmo \textit{NeuroEvolution of Augmenting Topologies} (NEAT), proposto por Stanley e Miikkulainen (2002). O NEAT realiza a evolução simultânea dos pesos das conexões e da topologia das redes neurais, empregando mecanismos de especiação, rastreamento histórico de inovações e crescimento incremental das estruturas ao longo das gerações (STANLEY; MIIKKULAINEN, 2002).
+
+No âmbito experimental, jogos de plataforma oferecem um cenário adequado para avaliar esse tipo de agente, uma vez que a progressão depende da interpretação do estado do ambiente e da seleção contínua de ações. Elementos como obstáculos, inimigos e alterações na estrutura do cenário podem ser representados por informações sensoriais fornecidas à rede neural, enquanto o desempenho do agente pode ser mensurado por critérios objetivos, como progresso alcançado e conclusão da fase.
+
+Diferentemente de uma estratégia baseada em uma sequência de comandos previamente programada, o comportamento do agente desenvolvido neste trabalho emerge do processo evolutivo. Cada rede neural da população é avaliada no ambiente, recebe um valor de aptidão (\textit{fitness}) conforme seu desempenho e participa do processo de seleção evolutiva. Ao longo das gerações, indivíduos com melhor desempenho apresentam maior possibilidade de contribuir geneticamente para as populações seguintes.
+
+Sob a perspectiva prática, o projeto demonstra a possibilidade de integrar técnicas de neuroevolução, Redes Neurais Artificiais e ferramentas de código aberto em um ambiente de simulação controlado. O protótipo permite coletar informações do ambiente, utilizá-las como entradas para a rede neural, executar ações no jogo e registrar métricas quantitativas do processo de treinamento, possibilitando a análise da evolução do comportamento do agente.
+
+Dessa forma, a relevância do trabalho está na implementação e avaliação de um processo completo de neuroevolução aplicado a um problema de navegação em jogos digitais. O estudo permite observar como populações de Redes Neurais Artificiais podem evoluir progressivamente a partir de avaliações de desempenho até produzir estratégias capazes de superar os desafios presentes no ambiente utilizado.
+
+
+\section{Objetivos}\label{sec:objetivos}
+
+\subsection{Objetivo geral}\label{subsec:objetivo_geral}
+
+Desenvolver e avaliar um agente autônomo baseado em uma rede neural recorrente, utilizando o algoritmo \textit{NeuroEvolution of Augmenting Topologies} (NEAT) para evoluir seus pesos e sua topologia, com o objetivo de navegar pelo ambiente do jogo \textit{Super Mario Bros.} e concluir a fase experimental.
+
+\subsection{Objetivos específicos}\label{subsec:objetivos_especificos}
+
+\begin{itemize}
+	
+	\item Integrar o ambiente do jogo \textit{Super Mario Bros.} ao protótipo desenvolvido, estabelecendo o fluxo de interação necessário para obtenção das informações do cenário e execução das ações do agente autônomo.
+	
+	\item Desenvolver um sistema de percepção capaz de representar informações relevantes do ambiente, incluindo elementos do cenário e inimigos, fornecendo essas informações como entradas para a Rede Neural Artificial responsável pela tomada de decisão do agente.
+	
+	\item Implementar o processo de neuroevolução utilizando o algoritmo NEAT, permitindo a evolução dos pesos das conexões e da topologia das Redes Neurais Artificiais com base no desempenho obtido por cada indivíduo no ambiente.
+	
+	\item Avaliar o desempenho do processo evolutivo por meio de métricas quantitativas, incluindo melhor fitness, fitness médio da população, diversidade de espécies, complexidade das redes e progresso do agente no ambiente, verificando a capacidade do melhor indivíduo obtido de concluir a fase utilizada no experimento.
+	
+\end{itemize}
+
+% \section{Cronograma de atividades}\label{subsec:cronograma}
+
+% As atividades a serem executadas no decorrer do projeto visando o êxito do mesmo, estão listados a seguir e especificados em meses na \autoref{crono}:
+
+
+% \begin{table}[htbp]
+%     \centering
+%     \caption{Cronograma}\label{crono}
+%     {
+%         \setlength\tabcolsep{3pt}% Ajusta o espaçamento entre colunas da tabela
+%         \renewcommand{\arraystretch}{1.3}% Aumenta o espaçamento entre linhas
+		
+%         \begin{tabular}{>{\raggedright\arraybackslash}m{3cm}*{9}{c}}
+%             \toprule%\hline % chktex 44
+%             \textbf{Mês -- Ano} & \textbf{08/15} & \textbf{09/15} & \textbf{10/15} & \textbf{11/15} & \textbf{12/15} & \textbf{02/16} & \textbf{03/16} & \textbf{04/16} & \textbf{05/16} \\ 
+%             \midrule%\hline % chktex 44
+%             Estudo e pesquisa           & X & X & X & X & X & X & X & X &   \\
+%             Análise de requisitos       & X & X & X & X & X & X & X & X &   \\
+%             Geração do documento        & X & X & X & X & X & X & X & X & X \\
+%             Implementação               &   &   &   & X & X & X & X & X & X \\
+%             Testes                      &   &   &   & X & X & X & X & X & X \\
+%             Elaboração de artigos       &   &   & X & X & X &   &   & X & X \\
+%             Apresentação de resultados  &   &   &   &   & X &   &   &   & X \\ 
+%             \bottomrule%\hline % chktex 44
+%         \end{tabular}%
+%     }
+%     \fonte{Elaborado pelo Autor}
+% \end{table}
+
+
+
+% \begin{itemize}
+%   \item Estudo e Pesquisa: aquisição dos conhecimentos pertinentes e necessários para o desenvolvimento do projeto;
+%   \item Análise de Requisitos: levantamento dos requisitos do projeto;
+%   \item Geração do Documento: desenvolvimento das documentações para especificação do projeto;
+%   \item Implementação: desenvolvimento dos códigos para a análise de dados;
+%   \item Testes: execução dos testes que irão garantir a qualidade das informações a serem geradas;
+%   \item Elaboração de Artigos: parte do tempo destinado ao projeto será para desenvolver artigos visando a publicação em eventos da área;
+%   \item Apresentação de Resultados: etapas destinadas à apresentação dos resultados parciais e finais.
+% \end{itemize}
+
+
+% \section{Organização do trabalho}\label{sec:organizacao-trabalho}
+
+% Além deste capítulo introdutório, este trabalho está organizado da seguinte forma:
+
+% O Capítulo 2 apresenta a revisão bibliográfica, discutindo trabalhos relacionados que servem como referência para este estudo, destacando as principais contribuições e lacunas identificadas na literatura.
+
+% O Capítulo 3 apresenta a fundamentação teórica necessária para o entendimento do tema proposto, abordando os conceitos de \textit{data mining}, KDD (\textit{Knowledge Discovery in Databases}) e outras bases teóricas essenciais para o desenvolvimento do trabalho.
+
+% O Capítulo 4 descreve os materiais e métodos utilizados, detalhando as ferramentas, tecnologias, bibliotecas e a metodologia adotada para o desenvolvimento da pesquisa.
+
+% O Capítulo 5 apresenta o desenvolvimento e a implementação da solução proposta, descrevendo as fases de execução do projeto, as decisões de design e os aspectos técnicos relevantes.
+
+% O Capítulo 6 expõe os resultados obtidos, incluindo a apresentação de dados, gráficos, análises estatísticas e discussão sobre os achados da pesquisa.
+
+% Por fim, o Capítulo 7 traz as conclusões do trabalho, analisando o alcance dos objetivos propostos, as principais dificuldades encontradas, as contribuições do estudo e sugestões para trabalhos futuros.
+

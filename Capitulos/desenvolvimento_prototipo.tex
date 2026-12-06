@@ -1,0 +1,963 @@
+\chapter{DESENVOLVIMENTO DO PROTÓTIPO}
+
+Este capítulo apresenta o desenvolvimento e a estruturação do protótipo experimental utilizado para o treinamento e a avaliação de um agente autônomo no ambiente do jogo \textit{Super Mario Bros.}. São descritos a arquitetura geral do sistema, os componentes responsáveis pela interação com o ambiente, o sistema de percepção utilizado pelo agente, o processo de neuroevolução baseado no algoritmo NEAT e os mecanismos implementados para o registro e a análise dos resultados experimentais.
+
+Também são apresentados os recursos utilizados para a avaliação paralela dos genomas, o armazenamento de \textit{checkpoints}, a persistência dos melhores genomas obtidos durante os experimentos e o registro automatizado das métricas produzidas ao longo das gerações.
+
+
+
+\section{Visão Geral do Sistema}
+\label{sec:visao_geral_sistema}
+
+O sistema desenvolvido nesta pesquisa consiste em um protótipo experimental
+voltado ao treinamento, à evolução e à avaliação de um agente autônomo capaz
+de interagir com o ambiente do jogo \textit{Super Mario Bros.}.
+
+O funcionamento do protótipo é estruturado em um ciclo contínuo de percepção,
+tomada de decisão, execução de ações e avaliação de desempenho. Durante cada
+episódio, informações referentes à região do cenário ao redor do personagem
+e à presença de inimigos são obtidas a partir do ambiente e transformadas em
+uma representação numérica utilizada como entrada da Rede Neural Artificial.
+
+As informações utilizadas pelo sistema de percepção são obtidas a partir do
+estado interno do ambiente, incluindo os dados armazenados na memória do
+emulador. Portanto, o agente não recebe diretamente os pixels da tela como
+entrada. O sistema interpreta os elementos espaciais do cenário e as posições
+dos inimigos e os transforma em uma representação simbólica utilizada pela
+rede neural.
+
+Na configuração utilizada no experimento final, o sistema de percepção utiliza
+uma matriz espacial de $13 \times 13$ posições. Os elementos do cenário e os
+inimigos detectados são representados numericamente nessa matriz, que é
+posteriormente convertida em um vetor de 169 valores fornecido como entrada
+à rede neural.
+
+Na representação utilizada, o valor $0$ indica uma posição vazia, o valor $1$
+indica a presença de um elemento sólido do cenário e o valor $-1$ indica a
+presença de um inimigo. Após o preenchimento da matriz, suas linhas são
+concatenadas para formar o vetor de entrada da rede neural, mantendo a
+dimensão de $13 \times 13 = 169$ valores.
+
+A Rede Neural Artificial recorrente é responsável pela tomada de decisão do
+agente, produzindo sete valores de saída associados às ações disponíveis no
+ambiente. A ação selecionada corresponde à saída que apresenta o maior valor
+de ativação.
+A estrutura da rede e os parâmetros de suas conexões são evoluídos por meio do
+algoritmo \textit{NeuroEvolution of Augmenting Topologies} (NEAT), de acordo
+com o desempenho obtido por cada genoma durante sua avaliação no jogo
+(STANLEY; MIIKKULAINEN, 2002).
+
+De forma geral, o protótipo é composto pelos seguintes componentes:
+
+\begin{enumerate}
+	
+	\item \textbf{Ambiente de execução do jogo:}
+	responsável por disponibilizar a interface de interação com
+	\textit{Super Mario Bros.}, permitindo iniciar e reiniciar episódios,
+	executar ações e obter informações referentes ao estado do ambiente.
+	
+	\item \textbf{Sistema de percepção:}
+	responsável pela obtenção e organização das informações utilizadas pelo
+	agente. O sistema identifica elementos do cenário e inimigos presentes na
+	região observada e os representa em uma matriz espacial utilizada para
+	formar o vetor de entrada da rede neural.
+	
+	\item \textbf{Rede neural e mecanismo de neuroevolução:}
+	a Rede Neural Artificial recebe a representação sensorial do ambiente e
+	produz valores associados às ações disponíveis. O algoritmo NEAT é
+	responsável pela evolução dos parâmetros das conexões e da topologia das
+	redes avaliadas ao longo das gerações.
+	
+	\item \textbf{Módulo de avaliação:}
+	responsável por executar cada genoma no ambiente e atribuir um valor de
+	aptidão (\textit{fitness}) de acordo com seu desempenho. Esse valor é
+	utilizado pelo processo evolutivo como critério para seleção dos
+	indivíduos.
+	
+	\item \textbf{Módulo de treinamento e persistência:}
+	responsável pelo gerenciamento das gerações, pela avaliação das
+	populações, pelo armazenamento periódico de \textit{checkpoints} e pela
+	persistência dos melhores genomas obtidos durante os experimentos.
+	
+	\item \textbf{Módulo de métricas e análise:}
+	responsável pelo registro automatizado das métricas produzidas durante o
+	processo evolutivo, incluindo melhor \textit{fitness}, \textit{fitness}
+	médio, desvio padrão, quantidade de espécies, número de nós, número de
+	conexões e tempo de processamento por geração. Esses dados são
+	armazenados em arquivos estruturados e posteriormente utilizados para a
+	geração de gráficos e análise dos experimentos.
+	
+\end{enumerate}
+
+Para reduzir o tempo necessário para a avaliação das populações, o protótipo
+utiliza processamento paralelo por meio da classe
+\texttt{ParallelEvaluator}, disponibilizada pela biblioteca
+\textit{neat-python}. Essa classe distribui as avaliações dos genomas entre
+múltiplos processos, permitindo que diferentes indivíduos sejam avaliados
+simultaneamente.
+
+A avaliação paralela não modifica a função de \textit{fitness} atribuída a
+cada genoma nem o objetivo do processo evolutivo. Sua utilização tem como
+finalidade reduzir o tempo computacional necessário para avaliar uma população,
+uma vez que cada indivíduo deve ser executado no ambiente para que seu
+desempenho seja determinado.
+
+\section{Especificação de Requisitos do Sistema}
+\label{sec:especificacao_requisitos}
+
+A especificação de requisitos do protótipo foi elaborada com o objetivo de
+delimitar as funcionalidades necessárias ao treinamento e à avaliação do
+agente autônomo, bem como as restrições relacionadas à execução dos
+experimentos. Os requisitos foram classificados em requisitos funcionais,
+requisitos não funcionais e regras associadas ao processo de treinamento e
+avaliação.
+
+
+\subsection{Requisitos Funcionais (RF)}
+\label{subsec:requisitos_funcionais}
+
+Os requisitos funcionais descrevem as operações que o protótipo deve realizar
+durante os processos de treinamento, evolução e avaliação do agente autônomo.
+
+\begin{itemize}
+	
+	\item \textbf{[RF01] Inicialização do ambiente de simulação:}
+	O sistema deve permitir a inicialização e a reinicialização do ambiente
+	do jogo para a execução dos episódios utilizados durante o treinamento e
+	a avaliação dos agentes.
+	
+	\item \textbf{[RF02] Aquisição das informações do ambiente:}
+	O sistema deve obter as informações necessárias para a percepção do
+	agente, incluindo dados referentes à região do cenário ao redor do
+	personagem e à presença e posição dos inimigos.
+	
+	\item \textbf{[RF03] Construção do vetor de entrada:}
+	O sistema deve transformar as informações obtidas do ambiente em uma
+	representação numérica compatível com a entrada da rede neural. A
+	dimensão do vetor deve permanecer consistente com a configuração sensorial
+	definida para o experimento.
+	
+	\item \textbf{[RF04] Tomada de decisão do agente:}
+	O sistema deve fornecer o vetor de entrada à rede neural associada ao
+	genoma em avaliação e utilizar os valores produzidos em sua saída para
+	determinar uma ação pertencente ao conjunto de ações disponibilizado pelo
+	ambiente.
+	
+	\item \textbf{[RF05] Execução das ações no ambiente:}
+	O sistema deve executar no ambiente a ação selecionada pela rede neural e
+	obter o novo estado resultante da interação, permitindo a continuidade do
+	ciclo de percepção, decisão e ação.
+	
+	\item \textbf{[RF06] Avaliação da aptidão dos indivíduos:}
+	O sistema deve calcular a aptidão (\textit{fitness}) de cada genoma de
+	acordo com os critérios definidos para o experimento, considerando o
+	desempenho apresentado pelo agente durante sua execução no ambiente.
+	
+	\item \textbf{[RF07] Evolução da população:}
+	O sistema deve utilizar o algoritmo NEAT para conduzir o processo
+	evolutivo da população, permitindo a evolução dos pesos, conexões e da
+	topologia das redes neurais com base na aptidão obtida pelos indivíduos.
+	
+	\item \textbf{[RF08] Execução paralela das avaliações:}
+	O sistema deve permitir que diferentes genomas pertencentes a uma mesma
+	população sejam avaliados simultaneamente por meio de múltiplos processos
+	de execução.
+	
+	\item \textbf{[RF09] Persistência de \textit{checkpoints}:}
+	O sistema deve salvar periodicamente o estado do processo evolutivo
+	durante o treinamento, possibilitando a continuidade de um experimento a
+	partir de um \textit{checkpoint} previamente armazenado.
+	
+	\item \textbf{[RF10] Persistência do melhor indivíduo:}
+	O sistema deve armazenar o melhor genoma obtido ao término do treinamento,
+	permitindo sua posterior execução e avaliação no ambiente.
+	
+	\item \textbf{[RF11] Registro de métricas de treinamento:}
+	O sistema deve registrar, para cada geração, métricas relacionadas ao
+	processo evolutivo, incluindo o melhor valor de \textit{fitness},
+	\textit{fitness} médio, desvio padrão dos valores de aptidão, quantidade
+	de espécies, número de nós e conexões do melhor genoma e tempo de
+	processamento da geração.
+	
+	\item \textbf{[RF12] Geração de representações gráficas:}
+	O sistema deve permitir a geração de gráficos a partir das métricas
+	registradas durante os experimentos, possibilitando a análise da evolução
+	do treinamento ao longo das gerações.
+	
+	\item \textbf{[RF13] Avaliação visual do agente treinado:}
+	O sistema deve permitir carregar um genoma previamente treinado e executar
+	o agente com renderização gráfica, possibilitando a observação de seu
+	comportamento no ambiente.
+	
+	\item \textbf{[RF14] Registro das informações do experimento:}
+	O sistema deve armazenar informações referentes à configuração e à
+	execução de cada experimento, permitindo identificar os parâmetros
+	utilizados no treinamento e os resultados associados à execução
+	realizada.
+	
+\end{itemize}
+
+
+\subsection{Requisitos Não Funcionais (RNF)}
+\label{subsec:requisitos_nao_funcionais}
+
+Os requisitos não funcionais estabelecem características, restrições e
+propriedades relacionadas à execução, organização, manutenção e análise
+experimental do protótipo.
+
+\begin{itemize}
+	
+	\item \textbf{[RNF01] Suporte ao processamento paralelo:}
+	O sistema deve possibilitar a utilização de múltiplos núcleos lógicos da
+	CPU durante a avaliação dos genomas, permitindo a execução simultânea de
+	diferentes indivíduos da população.
+	
+	\item \textbf{[RNF02] Execução do treinamento sem renderização:}
+	O sistema deve permitir que os episódios utilizados durante o treinamento
+	sejam executados sem a exibição gráfica do jogo, evitando o processamento
+	adicional associado à renderização durante a avaliação das populações.
+	
+	\item \textbf{[RNF03] Modularidade:}
+	O código-fonte deve ser organizado em módulos com responsabilidades
+	distintas, separando os componentes responsáveis pelo ambiente de
+	execução, sistema de percepção, processo evolutivo, função de aptidão,
+	persistência dos experimentos, coleta de métricas e avaliação dos agentes.
+	
+	\item \textbf{[RNF04] Compatibilidade tecnológica:}
+	O protótipo deve ser implementado em Python e manter compatibilidade com
+	as bibliotecas e dependências utilizadas para execução do ambiente,
+	processamento numérico e aplicação do algoritmo de neuroevolução.
+	
+	\item \textbf{[RNF05] Persistência dos resultados experimentais:}
+	Os dados produzidos durante os treinamentos devem ser armazenados de forma
+	persistente, permitindo sua consulta e análise após o encerramento da
+	execução do experimento.
+	
+	\item \textbf{[RNF06] Rastreabilidade e reprodutibilidade experimental:}
+	O sistema deve armazenar configurações e metadados relevantes associados
+	aos experimentos, permitindo identificar as condições e os parâmetros
+	utilizados durante cada treinamento e facilitando sua posterior
+	reprodução e comparação.
+	
+	\item \textbf{[RNF07] Analisabilidade dos resultados:}
+	As métricas quantitativas produzidas durante o treinamento devem ser
+	armazenadas em formato estruturado, permitindo seu processamento posterior
+	para geração de gráficos, tabelas e análises comparativas.
+	
+\end{itemize}
+
+
+\subsection{Regras do Processo de Treinamento e Avaliação}
+\label{subsec:regras_treinamento}
+
+Por se tratar de um protótipo experimental voltado ao treinamento e à
+avaliação de agentes autônomos, as regras definidas nesta seção estão
+relacionadas ao funcionamento dos episódios, à avaliação dos genomas e ao
+processo de evolução da população.
+
+\begin{itemize}
+	
+	\item \textbf{[RT01] Avaliação individual dos genomas:}
+	Cada genoma deve ser avaliado por meio da execução de um agente no ambiente
+	de simulação, recebendo ao final da avaliação um valor de aptidão
+	(\textit{fitness}) correspondente ao desempenho obtido durante o episódio.
+	
+	\item \textbf{[RT02] Compatibilidade entre percepção e rede neural:}
+	A quantidade de valores produzidos pelo sistema de percepção deve ser
+	compatível com a quantidade de entradas configurada para a rede neural
+	associada ao experimento.
+	
+	\item \textbf{[RT03] Seleção da ação:}
+	A ação executada pelo agente deve ser determinada a partir dos valores de
+	saída produzidos pela rede neural e deve pertencer ao conjunto de ações
+	discretas disponibilizado pelo ambiente de simulação.
+	
+	\item \textbf{[RT04] Encerramento do episódio:}
+	A avaliação de um agente deve ser encerrada quando ocorrer uma condição de
+	término definida pelo ambiente ou pelo experimento, incluindo conclusão da
+	fase, morte do personagem, limite máximo de execução ou condição de
+	estagnação.
+	
+	\item \textbf{[RT05] Limite de execução por episódio:}
+	Cada avaliação deve respeitar um número máximo de passos de simulação,
+	evitando a execução indefinida de um indivíduo quando nenhuma outra
+	condição de término for atingida.
+	
+	\item \textbf{[RT06] Critério de estagnação:}
+	O sistema deve permitir o encerramento antecipado de um episódio quando o
+	agente permanecer por um período configurado sem produzir novo progresso
+	no ambiente.
+	
+	\item \textbf{[RT07] Atribuição da aptidão ao genoma:}
+	O valor de \textit{fitness} calculado durante a avaliação deve ser
+	associado ao genoma correspondente antes da continuidade do processo
+	evolutivo.
+	
+	\item \textbf{[RT08] Preservação dos resultados do treinamento:}
+	Ao término de um treinamento, o melhor genoma encontrado deve ser
+	armazenado juntamente com as métricas e os metadados associados ao
+	experimento.
+	
+\end{itemize}
+
+
+\subsection{Função de Fitness}
+\label{subsec:funcao_fitness}
+
+A função de \textit{fitness} foi utilizada para transformar o desempenho de
+cada indivíduo no ambiente em um valor numérico empregado pelo NEAT durante
+a seleção evolutiva. Na configuração final do agente, o componente principal
+da aptidão corresponde ao progresso horizontal máximo alcançado durante o
+episódio:
+
+\begin{equation}
+ F_{base} = \max(0, x_{max} - x_{inicial})
+\end{equation}
+
+Quando o agente conclui a fase, é acrescentado um bônus de 10\,000 pontos. A
+quantidade de saltos realizados é então utilizada como uma pequena penalização
+de desempate entre indivíduos que concluíram o cenário. Quando a fase não é
+concluída, podem ser aplicadas penalizações de 100 pontos caso ocorra morte ou
+estagnação, conforme as condições registradas durante o episódio. A função
+utilizada na configuração final pode ser resumida da seguinte forma:
+
+\begin{equation}
+F =
+\begin{cases}
+F_{base} + 10\,000 - J, & \text{se a fase for concluída};\\
+F_{base} - 100D - 100S, & \text{caso contrário},
+\end{cases}
+\end{equation}
+
+em que $J$ representa a quantidade de saltos contabilizados, $D$ indica a
+ocorrência de morte e $S$ indica a ocorrência de estagnação. As variáveis $D$
+e $S$ assumem valor 1 quando a condição correspondente ocorre e 0 caso
+contrário. Dessa forma, a conclusão da fase possui prioridade sobre o simples
+avanço horizontal, sem deixar de considerar o progresso obtido pelos
+indivíduos que não alcançaram a bandeira.
+
+As configurações exploratórias anteriores utilizaram variações na forma de
+recompensar o progresso e penalizar comportamentos limitantes. Por esse
+motivo, os valores absolutos de \textit{fitness} dessas configurações não são
+comparados diretamente quando a própria função foi modificada. A análise
+prioriza, nesses casos, indicadores comuns, como progresso horizontal,
+ocorrência de morte, comportamento observado e conclusão da fase.
+
+Para as configurações exploratórias em que a função de aptidão foi alterada,
+as descrições apresentadas nos resultados correspondem às características
+registradas durante cada experimento. A configuração final é apresentada
+com sua formulação numérica completa, pois é a configuração responsável pelo
+resultado principal analisado neste trabalho.
+
+\section{Arquitetura e Modelagem do Sistema}
+\label{sec:arquitetura_modelagem}
+
+A arquitetura do protótipo foi estruturada de forma modular, separando as
+responsabilidades relacionadas ao ambiente de execução, ao sistema de
+percepção, à avaliação dos indivíduos, ao processo de neuroevolução, à
+persistência dos experimentos e ao registro das métricas produzidas durante o
+treinamento. Essa organização permite que cada componente desempenhe uma
+função específica dentro do fluxo de treinamento e avaliação do agente.
+
+De forma geral, o funcionamento do sistema inicia-se com o carregamento da
+configuração do algoritmo NEAT e com a criação de uma nova população ou a
+restauração de uma população previamente armazenada em um
+\textit{checkpoint}. Cada genoma da população representa a estrutura e os
+parâmetros de uma rede neural, que é construída para controlar o agente durante
+sua avaliação no ambiente de simulação.
+
+Na configuração atual do protótipo, são utilizadas redes neurais recorrentes.
+Cada rede recebe como entrada a representação numérica produzida pelo sistema
+de percepção e gera valores de saída associados às ações disponíveis no
+ambiente. A ação executada pelo agente é determinada a partir da saída de maior
+ativação produzida pela rede.
+
+Durante cada avaliação, o sistema de percepção obtém informações referentes à
+região do cenário observada pelo agente e à presença de inimigos. Essas
+informações são convertidas em uma representação numérica estruturada e,
+posteriormente, em um vetor compatível com a quantidade de entradas definida
+para a rede neural.
+
+Após a seleção e a execução de uma ação, o ambiente produz um novo estado,
+permitindo a repetição do ciclo de percepção, decisão e ação. Esse processo
+continua enquanto nenhuma condição de término do episódio for atingida.
+
+A avaliação pode ser encerrada em decorrência de condições estabelecidas pelo
+próprio ambiente ou pelos critérios experimentais definidos no protótipo,
+incluindo a conclusão da fase, a morte do personagem, o limite máximo de
+execução ou a ocorrência de estagnação.
+
+Durante a interação do agente com o ambiente, seu desempenho é acompanhado por
+meio de critérios utilizados no cálculo da aptidão (\textit{fitness}). Ao
+término da avaliação, o valor de aptidão obtido é associado ao genoma
+correspondente.
+
+Após a avaliação dos indivíduos da população, os valores de aptidão são
+utilizados pelo algoritmo NEAT para conduzir o processo de neuroevolução. Esse
+processo envolve mecanismos como especiação, seleção, reprodução e mutação,
+permitindo a evolução dos pesos, conexões e topologias das redes neurais ao
+longo das gerações.
+
+Durante o treinamento, o sistema também registra as métricas experimentais e
+realiza o armazenamento periódico de \textit{checkpoints}, possibilitando a
+continuidade de execuções interrompidas. Ao término do treinamento, o melhor
+genoma encontrado é persistido juntamente com as informações associadas ao
+experimento, permitindo sua posterior execução e avaliação.
+
+Para representar diferentes perspectivas da arquitetura e do funcionamento do
+protótipo, são utilizados diagramas de atividades, classes, sequência e
+componentes. Esses diagramas apresentam, respectivamente, o fluxo geral do
+processo de treinamento, a estrutura dos principais componentes do sistema, a
+interação entre os elementos durante a avaliação de um genoma e a organização
+arquitetural do protótipo.
+
+
+\subsection{Diagrama de Atividades}
+\label{subsec:diagrama_atividades}
+
+O diagrama de atividades apresentado na
+\autoref{fig:diagrama-neat} representa o fluxo geral do processo de
+treinamento neuroevolutivo do agente. O processo inicia-se com o carregamento
+das configurações do algoritmo NEAT. A partir dessas configurações, o sistema
+pode criar uma nova população de genomas ou restaurar o estado de uma
+população previamente armazenada em um \textit{checkpoint}.
+
+Após a inicialização da população, inicia-se o processo de avaliação dos
+indivíduos. Para cada genoma é construída uma rede neural, utilizada para
+controlar o agente durante sua interação com uma instância independente do
+ambiente de simulação.
+
+Durante o episódio, o sistema de percepção obtém as informações necessárias
+sobre a região observada pelo agente e constrói a representação numérica que
+compõe o vetor de entrada da rede neural. A rede processa esses valores e
+produz ativações associadas às ações disponíveis no ambiente, sendo
+selecionada para execução a ação correspondente à maior ativação.
+
+Após a execução da ação, o ambiente produz um novo estado da simulação,
+permitindo atualizar as informações relacionadas ao progresso do agente, à
+aptidão e às condições de estagnação. O ciclo de percepção, decisão e ação é
+repetido enquanto nenhuma condição de encerramento do episódio for atingida.
+
+A avaliação pode ser finalizada pela conclusão da fase, morte do personagem,
+condição de término indicada pelo ambiente, limite máximo de execução ou
+critério de estagnação definido para o experimento. Ao término do episódio, o
+valor final de aptidão (\textit{fitness}) é associado ao genoma avaliado.
+
+As avaliações dos genomas de uma mesma população podem ser executadas
+paralelamente, utilizando o mecanismo disponibilizado pela biblioteca
+\textit{neat-python}. Após a conclusão das avaliações da geração, as métricas
+produzidas são registradas e, quando aplicável, é realizado o armazenamento
+de um \textit{checkpoint} do processo evolutivo.
+
+Os valores de aptidão atribuídos aos genomas são então utilizados pelo
+algoritmo NEAT para conduzir os mecanismos de especiação, seleção, reprodução
+e mutação responsáveis pela formação das gerações subsequentes.
+
+Caso o número de gerações definido para o experimento ainda não tenha sido
+atingido, o processo é repetido com a nova população. Ao término do
+treinamento, o melhor genoma encontrado é armazenado juntamente com as
+métricas e os metadados associados ao experimento, permitindo sua posterior
+execução e análise.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[
+	height=0.82\textheight,
+	keepaspectratio
+	]{Imagens/diagrama-atividades-pt.png}
+	\caption{Diagrama de atividades do processo de treinamento neuroevolutivo do agente.}
+	\fonte{Elaborado pelo autor.}
+	\label{fig:diagrama-neat}
+\end{figure}
+
+\FloatBarrier
+
+
+\subsection{Diagrama de Classes}
+\label{subsec:diagrama_classes}
+
+O diagrama de classes apresenta a estrutura dos principais componentes
+orientados a objetos utilizados no sistema de percepção do agente e no
+registro das métricas produzidas durante o processo de treinamento. A
+modelagem evidencia as responsabilidades atribuídas a cada classe e os
+relacionamentos existentes entre os componentes representados.
+
+A classe \textit{SensorSystem} atua como elemento central do sistema de
+percepção. Sua responsabilidade é coordenar os componentes responsáveis pela
+leitura das informações do ambiente e construir a representação numérica
+utilizada como entrada da rede neural.
+
+Para realizar essa tarefa, a classe \textit{SensorSystem} utiliza a classe
+\textit{SpatialSensor}, responsável pela obtenção da representação espacial
+do cenário ao redor do personagem, e a classe \textit{EnemyTracker},
+responsável pela identificação dos inimigos ativos presentes no ambiente.
+
+A classe \textit{SpatialSensor} realiza a leitura das informações espaciais
+do jogo e organiza os dados observados em uma matriz utilizada pelo sistema
+de percepção. Entre suas responsabilidades estão a obtenção da posição do
+personagem, a identificação dos elementos presentes na região observada e a
+construção da matriz espacial correspondente.
+
+A classe \textit{EnemyTracker}, por sua vez, realiza a leitura das informações
+referentes aos inimigos ativos e produz instâncias da classe
+\textit{EnemyState}. Cada objeto \textit{EnemyState} representa um inimigo
+detectado, armazenando informações referentes ao seu \textit{slot}, tipo e
+coordenadas no ambiente.
+
+As informações obtidas por \textit{SpatialSensor} e
+\textit{EnemyTracker} são integradas pela classe \textit{SensorSystem}. O
+resultado desse processamento é utilizado para formar o vetor de entrada
+fornecido à rede neural durante a avaliação do agente.
+
+Além do subsistema de percepção, o diagrama apresenta a classe
+\textit{MetricsReporter}, pertencente ao componente de monitoramento dos
+experimentos. Essa classe é responsável pelo registro das métricas produzidas
+durante as gerações do processo evolutivo, incluindo o melhor valor de
+\textit{fitness}, o \textit{fitness} médio, o desvio padrão dos valores de
+aptidão, a quantidade de espécies, o número de nós e conexões do melhor genoma
+e o tempo de processamento da geração.
+
+A \autoref{fig:diagrama-classes} apresenta os relacionamentos entre essas
+classes e suas principais responsabilidades dentro dos componentes
+representados do protótipo.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[
+	width=0.85\textwidth,
+	keepaspectratio
+	]{Imagens/diagrama-classes-pt.png}
+	\caption{Diagrama de classes dos componentes de percepção e registro de métricas do protótipo.}
+	\fonte{Elaborado pelo autor.}
+	\label{fig:diagrama-classes}
+\end{figure}
+
+\FloatBarrier
+
+
+\subsection{Diagrama de Sequência}
+\label{subsec:diagrama_sequencia}
+
+O diagrama de sequência apresentado na
+\autoref{fig:diagrama-sequencia} representa a interação entre os principais
+componentes envolvidos durante a avaliação de um genoma. O processo é
+iniciado pelo módulo de treinamento, que utiliza a classe
+\textit{ParallelEvaluator}, disponibilizada pela biblioteca
+\textit{neat-python}, para distribuir a avaliação dos indivíduos da
+população entre diferentes processos de execução.
+
+Para cada genoma, é chamada a função responsável por sua avaliação.
+Inicialmente, uma nova instância do ambiente de simulação é criada e
+reiniciada. Em seguida, o sistema de percepção é instanciado e preparado para
+a obtenção das informações utilizadas pelo agente.
+
+Antes do início do episódio, a configuração da rede neural é validada para
+garantir a compatibilidade entre a quantidade de entradas produzidas pelo
+sistema de percepção, o número de saídas esperado e o tipo de arquitetura
+neural configurado para o experimento. Após essa validação, é criada uma rede
+neural recorrente a partir do genoma em avaliação.
+
+Durante o episódio, ocorre um ciclo contínuo de percepção, decisão e ação.
+O avaliador solicita ao \textit{SensorSystem} a construção do vetor de entrada
+correspondente ao estado atual do ambiente. Esse vetor é fornecido à rede
+neural, que produz os valores de ativação associados às ações disponíveis.
+
+A ação correspondente à maior ativação é selecionada e executada no ambiente.
+Na configuração atual do protótipo, a decisão produzida pela rede é mantida
+por até cinco quadros consecutivos, permitindo que a mesma ação seja aplicada
+durante um pequeno intervalo antes de uma nova decisão ser tomada.
+
+Após cada execução, o ambiente retorna um novo estado, utilizado para atualizar
+o progresso horizontal do agente e o contador de estagnação. Também são
+verificadas as condições de encerramento do episódio, incluindo conclusão da
+fase, morte do personagem, término ou truncamento indicado pelo ambiente,
+estagnação e atingimento do limite máximo de quadros.
+
+Quando o episódio é encerrado, as informações acumuladas durante a avaliação
+são fornecidas à função de aptidão, que calcula o valor final de
+\textit{fitness}. Esse valor é retornado ao mecanismo de avaliação paralela e
+posteriormente associado ao genoma correspondente pelo processo de treinamento.
+
+Ao final da avaliação, a instância do ambiente é encerrada, liberando os
+recursos utilizados durante a execução.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[
+	width=\textwidth,
+	keepaspectratio
+	]{Imagens/diagrama-sequencial-pt.png}
+	\caption{Diagrama de sequência da avaliação de um genoma durante o treinamento.}
+	\fonte{Elaborado pelo autor.}
+	\label{fig:diagrama-sequencia}
+\end{figure}
+
+\FloatBarrier
+
+
+\section{Implementação do Sistema}
+\label{sec:implementacao_sistema}
+
+Esta seção apresenta os aspectos relacionados à implementação efetiva do
+protótipo, descrevendo as tecnologias utilizadas, a arquitetura de software
+adotada, a organização dos módulos e as principais funcionalidades
+desenvolvidas. Diferentemente dos procedimentos apresentados no capítulo de
+Materiais e Métodos, esta seção descreve a estrutura computacional resultante
+do processo de desenvolvimento.
+
+
+\subsection{Tecnologias Utilizadas}
+\label{subsec:tecnologias_utilizadas}
+
+O protótipo foi desenvolvido predominantemente na linguagem Python, utilizada
+na implementação dos módulos responsáveis pelo ambiente de simulação, sistema
+de percepção, processo neuroevolutivo, avaliação dos agentes e análise dos
+resultados experimentais.
+
+O ambiente de simulação é disponibilizado pela biblioteca
+\textit{gym-super-mario-bros}, utilizada em conjunto com as bibliotecas
+Gymnasium e \textit{nes-py}. Essa integração permite criar e reinicializar
+episódios do jogo \textit{Super Mario Bros.}, executar ações discretas e obter
+informações relacionadas ao estado da simulação. O conjunto de ações do
+personagem é delimitado por meio da classe \textit{JoypadSpace}, utilizando a
+configuração \textit{SIMPLE\_MOVEMENT} disponibilizada pela biblioteca.
+
+Para implementação do processo neuroevolutivo foi utilizada a biblioteca
+\textit{neat-python}, responsável pelo gerenciamento das populações de
+genomas e pelos mecanismos evolutivos do algoritmo NEAT. Entre os recursos
+utilizados estão os processos de especiação, seleção, reprodução e mutação,
+além do armazenamento e restauração de \textit{checkpoints}.
+
+A mesma biblioteca é utilizada para construir as redes neurais correspondentes
+aos genomas avaliados. Na configuração atual do protótipo, são utilizadas
+redes neurais recorrentes, permitindo que conexões recorrentes façam parte das
+topologias evoluídas pelo algoritmo NEAT.
+
+A biblioteca NumPy é empregada na manipulação das representações numéricas
+produzidas pelo sistema de percepção e no processamento das saídas da rede
+neural. Durante a avaliação de cada genoma, os valores de ativação produzidos
+pela rede são comparados, sendo selecionado o índice correspondente ao maior
+valor de ativação para determinar a ação executada pelo agente.
+
+Para o registro e posterior processamento dos resultados experimentais, as
+métricas produzidas durante o treinamento são armazenadas em arquivos
+estruturados no formato CSV. A biblioteca Pandas é utilizada para leitura e
+manipulação desses dados, enquanto a biblioteca Matplotlib é empregada na
+geração de gráficos relacionados à evolução do \textit{fitness}, à quantidade
+de espécies e à complexidade estrutural das redes neurais ao longo das
+gerações.
+
+O protótipo utiliza ainda avaliação paralela dos indivíduos por meio da classe
+\textit{ParallelEvaluator}, disponibilizada pela biblioteca
+\textit{neat-python}. Esse recurso permite que diferentes genomas sejam
+avaliados simultaneamente em processos independentes, com cada processo
+executando sua própria instância do ambiente de simulação. A quantidade de
+processos utilizados pode ser definida durante a execução do treinamento e,
+quando não informada explicitamente, é calculada de acordo com a quantidade
+de processadores lógicos disponíveis no sistema.
+
+Os resultados produzidos durante os experimentos são persistidos localmente
+em uma estrutura de diretórios específica para cada execução. Entre os
+artefatos armazenados encontram-se arquivos CSV contendo métricas de
+treinamento, \textit{checkpoints} da população, cópias da configuração do
+NEAT, gráficos produzidos durante a análise, metadados do experimento e o
+melhor genoma obtido no treinamento. Essa organização permite acompanhar as
+condições de execução de cada experimento, retomar treinamentos interrompidos
+e executar posteriormente os agentes selecionados.
+
+\begin{table}[H]
+	\centering
+	\caption{Principais tecnologias utilizadas na implementação do protótipo.}
+	\label{tab:tecnologias}
+	
+	\begin{tabular}{|p{4cm}|p{9cm}|}
+		\hline
+		\textbf{Tecnologia} & \textbf{Aplicação no protótipo} \\
+		\hline
+		
+		Python &
+		Linguagem utilizada para implementação dos módulos do protótipo. \\
+		\hline
+		
+		\textit{gym-super-mario-bros} &
+		Ambiente utilizado para disponibilizar o jogo
+		\textit{Super Mario Bros.} para interação programática. \\
+		\hline
+		
+		Gymnasium &
+		Interface utilizada para criação, reinicialização e interação com o
+		ambiente de simulação. \\
+		\hline
+		
+		\textit{nes-py} &
+		Suporte à emulação do jogo e utilização da classe
+		\textit{JoypadSpace} para definição do espaço de ações. \\
+		\hline
+		
+		\textit{neat-python} &
+		Implementação do algoritmo NEAT, gerenciamento das populações,
+		construção das redes neurais recorrentes, avaliação paralela e
+		persistência de \textit{checkpoints}. \\
+		\hline
+		
+		NumPy &
+		Manipulação das representações numéricas do sistema de percepção e
+		processamento das saídas da rede neural. \\
+		\hline
+		
+		Pandas &
+		Leitura e processamento dos arquivos de métricas dos experimentos. \\
+		\hline
+		
+		Matplotlib &
+		Geração dos gráficos utilizados na análise dos treinamentos. \\
+		\hline
+		
+	\end{tabular}
+	
+	\fonte{Elaborado pelo autor.}
+\end{table}
+
+
+\subsection{Arquitetura de Software}
+\label{subsec:arquitetura_software}
+
+A implementação do protótipo foi organizada segundo uma arquitetura modular,
+na qual as diferentes responsabilidades do sistema foram separadas em
+componentes específicos. Essa organização permite que o treinamento
+neuroevolutivo, a interação com o ambiente, a percepção sensorial, a avaliação
+dos indivíduos, o cálculo da aptidão e o registro das métricas sejam tratados
+por módulos distintos do código.
+
+O módulo de treinamento é responsável por coordenar o processo evolutivo,
+incluindo a criação de uma nova população ou a restauração de uma população a
+partir de um \textit{checkpoint}, a execução das gerações e a integração com
+os mecanismos disponibilizados pela biblioteca \textit{neat-python}. Durante
+o treinamento, a avaliação dos genomas é delegada ao módulo de avaliação, que
+executa cada indivíduo no ambiente de simulação e retorna o valor de aptidão
+obtido ao término da execução.
+
+A criação das instâncias do jogo é centralizada no módulo de ambiente. Esse
+componente é responsável pela configuração do ambiente de
+\textit{Super Mario Bros.}, incluindo a definição do conjunto de ações
+disponibilizado ao agente. Dessa forma, os demais módulos utilizam uma
+interface comum para inicialização das instâncias empregadas durante o
+treinamento e a avaliação.
+
+O sistema de percepção é composto principalmente pelas classes
+\textit{SensorSystem}, \textit{SpatialSensor} e \textit{EnemyTracker}. A
+classe \textit{SpatialSensor} realiza a obtenção das informações referentes à
+região espacial ao redor do personagem, enquanto a classe
+\textit{EnemyTracker} identifica os inimigos ativos e suas respectivas
+posições. Essas informações são integradas pela classe
+\textit{SensorSystem}, responsável por construir a representação numérica
+utilizada como entrada da rede neural.
+
+Na configuração atual do protótipo, a percepção do ambiente é representada
+por uma matriz espacial de $13 \times 13$ posições. Essa matriz é convertida
+em um vetor contendo 169 valores, compatível com a quantidade de entradas
+configurada para a rede neural utilizada no experimento.
+
+Para cada genoma avaliado, é construída uma rede neural recorrente a partir da
+configuração do algoritmo NEAT. Durante a execução do episódio, o módulo de
+avaliação solicita ao sistema de percepção o vetor correspondente ao estado
+atual do ambiente e o fornece à rede neural. A rede produz os valores de
+ativação associados às ações disponíveis, sendo selecionada a ação
+correspondente à maior ativação.
+
+A ação selecionada é então executada no ambiente e um novo estado é obtido.
+Esse processo forma um ciclo contínuo de percepção, decisão e ação, repetido
+enquanto nenhuma condição de encerramento da avaliação for atingida. Na
+configuração atual, uma mesma decisão da rede pode ser mantida por até cinco
+quadros consecutivos antes da realização de uma nova inferência.
+
+Durante a execução, são acompanhadas informações relacionadas ao progresso do
+agente e às condições de término do episódio. Quando a avaliação é encerrada,
+o módulo responsável pela função de aptidão calcula o valor final de
+\textit{fitness} com base nos resultados obtidos durante a interação do agente
+com o ambiente. Esse valor é associado ao genoma avaliado e posteriormente
+utilizado pelo algoritmo NEAT no processo de evolução da população.
+
+A arquitetura também possui um componente específico para registro das
+métricas produzidas durante o treinamento. A classe
+\textit{MetricsReporter}, integrada ao mecanismo de relatórios da biblioteca
+\textit{neat-python}, registra em arquivos CSV informações relacionadas ao
+desempenho das gerações, incluindo valores de aptidão, quantidade de espécies,
+complexidade estrutural do melhor genoma e tempo de processamento.
+
+Além do fluxo de treinamento, o protótipo possui uma rotina destinada à
+execução posterior dos agentes selecionados. Essa funcionalidade permite
+carregar o melhor genoma armazenado em um experimento, reconstruir a rede
+neural correspondente e executar o agente no ambiente com renderização
+gráfica, possibilitando a observação qualitativa do comportamento desenvolvido
+durante o processo neuroevolutivo.
+
+
+\subsection{Estrutura dos Módulos}
+\label{subsec:estrutura_modulos}
+
+A implementação do protótipo foi organizada em módulos com responsabilidades
+específicas, concentrados principalmente no diretório \textit{src}. Essa
+separação permite distinguir os componentes responsáveis pela interação com o
+ambiente, percepção sensorial, processo neuroevolutivo, avaliação dos agentes
+e análise dos resultados experimentais.
+
+O arquivo \textit{main.py}, localizado no diretório \textit{src}, constitui o
+ponto de entrada utilizado para iniciar o treinamento. A partir dele é chamada
+a rotina principal responsável pela criação e execução de um experimento
+neuroevolutivo.
+
+O módulo \textit{environment} contém o arquivo
+\textit{mario\_env.py}, responsável pela criação e configuração das instâncias
+do ambiente de \textit{Super Mario Bros.}. Esse módulo centraliza a definição
+do ambiente utilizado pelo protótipo e a configuração do espaço discreto de
+ações disponibilizado ao agente.
+
+O módulo \textit{sensors} concentra os componentes relacionados à percepção do
+ambiente. Na arquitetura atualmente utilizada pelo agente, os principais
+arquivos são \textit{spatial\_sensor.py},
+\textit{enemy\_tracker.py} e \textit{sensor\_system.py}.
+
+O arquivo \textit{spatial\_sensor.py} implementa a leitura da região espacial
+ao redor do personagem e produz a representação dos elementos sólidos do
+cenário. O arquivo \textit{enemy\_tracker.py} é responsável pela identificação
+dos inimigos ativos e de suas respectivas posições. Por sua vez,
+\textit{sensor\_system.py} integra as informações produzidas por esses
+componentes, inserindo os inimigos na representação espacial e convertendo a
+matriz resultante no vetor utilizado como entrada da rede neural.
+
+O diretório \textit{sensors} também contém componentes que não participam do
+fluxo sensorial empregado na configuração atual do protótipo, como
+\textit{mario\_state.py} e \textit{environment\_sensors.py}. Esses arquivos
+foram mantidos no projeto durante o processo de desenvolvimento, mas não são
+utilizados pela arquitetura sensorial descrita nesta seção.
+
+O módulo \textit{evolution} concentra os componentes diretamente relacionados
+ao processo neuroevolutivo. O arquivo \textit{trainer.py} coordena a criação ou
+restauração das populações, gerencia a execução das gerações, configura a
+avaliação paralela, registra informações dos experimentos e persiste os
+resultados produzidos durante o treinamento.
+
+O arquivo \textit{evaluator.py} implementa a avaliação de cada genoma no
+ambiente de simulação. Nesse módulo são realizadas a criação da rede neural
+recorrente, a obtenção das entradas sensoriais, a seleção e execução das ações,
+o acompanhamento do progresso e da estagnação e a verificação das condições de
+encerramento dos episódios.
+
+O arquivo \textit{fitness.py} contém a função utilizada para determinar o
+valor de aptidão atribuído a cada genoma após sua avaliação. Já o arquivo
+\textit{metrics.py} implementa a classe \textit{MetricsReporter}, responsável
+pelo registro das métricas produzidas a cada geração do processo evolutivo.
+
+O módulo \textit{evaluation} contém o arquivo
+\textit{watch\_agent.py}, utilizado para carregar um genoma previamente
+treinado e executá-lo novamente no ambiente com renderização gráfica. Essa
+rotina permite observar o comportamento desenvolvido pelo agente e comparar a
+execução visual com os resultados quantitativos registrados durante o
+treinamento.
+
+O módulo \textit{analysis} contém rotinas destinadas ao processamento dos
+resultados experimentais. O arquivo \textit{plots.py} realiza a leitura das
+métricas armazenadas e gera gráficos relacionados à evolução do
+\textit{fitness}, à complexidade estrutural das redes e à quantidade de
+espécies ao longo das gerações.
+
+Além dos módulos presentes em \textit{src}, o projeto possui diretórios
+auxiliares destinados às configurações do NEAT, dados experimentais,
+documentação, modelos treinados, rotinas de investigação do ambiente e testes.
+Essa organização mantém separados o código utilizado no fluxo principal do
+protótipo e os artefatos empregados durante o desenvolvimento e a análise
+experimental.
+
+
+\subsection{Funcionalidades Implementadas}
+\label{subsec:funcionalidades_implementadas}
+
+O protótipo desenvolvido implementa o conjunto de funcionalidades necessário
+para treinamento, avaliação, persistência e análise de agentes autônomos por
+meio de neuroevolução. As funcionalidades foram organizadas de forma integrada,
+permitindo a execução de experimentos com diferentes configurações e a
+posterior análise dos resultados obtidos.
+
+Uma das funcionalidades implementadas é a criação automatizada do ambiente de
+simulação do \textit{Super Mario Bros.}. O protótipo utiliza uma rotina
+centralizada para criar as instâncias do jogo e configurar o conjunto discreto
+de ações disponibilizado ao agente. Durante o treinamento, o ambiente é
+executado sem renderização gráfica, enquanto a rotina de avaliação visual
+permite sua execução com geração de imagens para acompanhamento do agente.
+
+Foi implementado um sistema de percepção baseado em uma representação espacial
+da região ao redor do personagem. Na configuração atual, o
+\textit{SpatialSensor} constrói uma matriz de $13 \times 13$ posições,
+representando elementos sólidos e espaços vazios do cenário. As posições dos
+inimigos identificados pelo \textit{EnemyTracker} são posteriormente
+incorporadas a essa mesma matriz pelo \textit{SensorSystem}.
+
+A representação final utiliza valores discretos para distinguir os elementos
+observados: $-1$ para inimigos, $0$ para espaços vazios e $1$ para elementos
+sólidos do cenário. A matriz é convertida em um vetor de 169 valores numéricos,
+utilizado diretamente como entrada da rede neural.
+
+O sistema também implementa a avaliação automática dos genomas. Para cada
+indivíduo é construída uma rede neural recorrente a partir de sua representação
+genética e da configuração do algoritmo NEAT. Durante a execução do episódio,
+o vetor produzido pelo sistema de percepção é fornecido à rede neural, que gera
+sete valores de saída associados às ações disponíveis no ambiente.
+
+A ação executada pelo agente é determinada pelo índice correspondente à maior
+ativação produzida pela rede neural. Na configuração atual, uma mesma decisão é
+mantida por até cinco quadros consecutivos antes que uma nova observação seja
+processada e uma nova ação seja selecionada.
+
+Durante cada avaliação, o sistema acompanha o progresso horizontal máximo
+atingido pelo personagem, o número de quadros executados e o período de
+estagnação. O episódio é encerrado quando ocorre a conclusão da fase, a morte
+do personagem, uma condição de término ou truncamento indicada pelo ambiente,
+a estagnação do agente ou o atingimento do limite máximo de execução.
+
+Para mensurar o desempenho dos indivíduos, foi implementada uma função de
+aptidão (\textit{fitness}). O valor base da aptidão corresponde ao progresso
+horizontal obtido pelo agente em relação à posição inicial. Ao resultado podem
+ser acrescentados bônus ou penalidades de acordo com as condições observadas
+ao término do episódio, como conclusão da fase, morte ou estagnação.
+
+O treinamento neuroevolutivo permite criar uma nova população ou restaurar uma
+população previamente armazenada em um \textit{checkpoint}. Antes da execução,
+o sistema verifica a compatibilidade entre a configuração do NEAT e a
+arquitetura atualmente utilizada pelo protótipo, considerando a quantidade de
+entradas, saídas, tamanho da população e tipo de rede neural.
+
+A avaliação dos indivíduos é realizada de forma paralela por meio da classe
+\textit{ParallelEvaluator}, disponibilizada pela biblioteca
+\textit{neat-python}. Dessa forma, diferentes genomas podem ser avaliados
+simultaneamente em processos independentes, cada um executando sua própria
+instância do ambiente de simulação.
+
+Durante o treinamento, o sistema realiza o armazenamento periódico de
+\textit{checkpoints}, permitindo que experimentos interrompidos sejam
+retomados posteriormente. Ao final da execução, o melhor genoma encontrado é
+armazenado para posterior utilização.
+
+Para cada experimento, o protótipo também cria uma estrutura própria de
+diretórios destinada à persistência dos artefatos produzidos. Nessa estrutura
+são armazenados arquivos de configuração, \textit{checkpoints}, métricas,
+gráficos, modelos e um arquivo de metadados contendo informações sobre a
+execução realizada.
+
+As métricas de treinamento são registradas automaticamente em arquivo CSV a
+cada geração. Entre os valores armazenados encontram-se o melhor
+\textit{fitness}, o \textit{fitness} médio, o desvio padrão dos valores de
+aptidão, a quantidade de espécies, o número de nós e conexões do melhor genoma
+e o tempo de processamento da geração.
+
+A partir dessas informações, o módulo de análise permite gerar gráficos
+referentes à evolução do \textit{fitness}, à complexidade estrutural do melhor
+genoma e à quantidade de espécies ao longo das gerações. Esses gráficos são
+utilizados posteriormente na comparação e interpretação dos experimentos
+realizados.
+
+Por fim, o protótipo permite executar novamente o melhor genoma armazenado em
+um experimento. Nessa modalidade, a rede neural recorrente correspondente é
+reconstruída e o agente é executado com visualização gráfica do ambiente,
+possibilitando complementar a análise quantitativa com a observação qualitativa
+do comportamento desenvolvido durante o processo evolutivo.

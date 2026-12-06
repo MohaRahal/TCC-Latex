@@ -1,0 +1,578 @@
+% !TeX encoding = UTF-8
+
+%\chapter{Materiais e métodos}\label{ch:materiais-metodos}
+%Após a revisão bibliográfica de outros estudos e os fundamentos teóricos necessários ....
+
+%Este capítulo apresenta os materiais e métodos utilizados ...
+
+
+%\section{Tecnologias e ferramentas}\label{sec: tec-ferramenta}
+%Tecnologias e ferramentas para a implementação de \textit{scripts} e utilização dos algoritmos.
+
+%% Bibliotecas Python
+%\subsection{Bibliotecas da Linguagem Python}\label{sec:bib_python}
+%Um dos grandes diferenciais da linguagem Python é o seu enorme conjunto de bibliotecas para soluções de diversos problemas.
+
+
+%%% sub: NumPy
+%\subsubsection{\textit{Biblioteca NumPy}}
+%\textit{NumPy} é o pacote fundamental para computação científica em Python. É o acrônico para \textit{Numerical Python}. Esta biblioteca provê:
+
+
+
+%%% sub: pandas
+%\subsubsection{Biblioteca \textit{pandas}}\label{pandas}
+%A biblioteca \textit{pandas} ... \cite{python-analysis}:
+
+%Uma simples \textit{Series} é formado por uma única matriz de dados, conforme a \autoref{pandas-series}.
+
+%\begin{figure}[ht]
+%	\centering
+%	\fbox{\includegraphics[width=.5\textwidth]{pandas-series}}
+%	\caption{Exemplo de uma \textit{Series}}
+%	\fonte{\citeonline{python-analysis}}
+%	\label{pandas-series}
+%\end{figure}
+
+%\textit{DataFrame} representa uma tabela...
+
+
+% Twitter
+%\subsection{Rede Social \textit{Twitter}}
+%Para definir o que seria ...
+
+
+
+
+%\subsubsection{API do \textit{Twitter}}\label{api-twitter}
+%\textit{Twitter} é caracterizado como um serviço ...
+
+
+
+% Bibliotecas Twitter
+%\subsubsection{Bibliotecas Para o Consumo de Dados da API do \textit{Twitter}}
+%O acesso a API acontece através da criação ....
+
+%O \autoref{cod:exemplo-api-a} exemplifica o consumo da API segundo \citeonline{tweepy}.
+
+
+%\codigoPython
+%\lstinputlisting[label=cod:exemplo-api-a, caption=Acesso à API do \textit{Twitter}, firstnumber=45]{src/acesso.py}
+
+%\codigoC
+%\lstset{
+%	label=cod:exemplo-api-b,
+%	caption=Scheduler,
+%	firstnumber=1
+%}
+%\begin{lstlisting}
+%#include <stdio.h>
+%#define N 10
+%/* Block
+%* comment */
+
+%int main()
+%{
+%	int i;
+
+%	// Line comment.
+%	puts("Hello world!");
+
+%	for (i = 0; i < N; i++)
+%	{
+%		puts("LaTeX is also great for programmers!");
+%	}
+
+%	return 0;
+% }
+% \end{lstlisting}
+
+% \codigoCPP
+% \lstset{
+% 	label=cod:exemplo-api-c,
+% 	caption=Scheduler em C++,
+% 	firstnumber=5
+% }
+% \begin{lstlisting}
+% #include <stdio.h>
+% #define N 10
+% /* Block
+% * comment */
+
+% int main() {
+% 	int i;
+
+% 	// Line comment.
+% 	puts("Hello world!");
+
+% 	for (i = 0; i < N; i++) {
+% 		puts("LaTeX is also great for programmers!");
+% 	}
+
+% 	return 0;
+% }
+% \end{lstlisting}
+
+% \codigoJava
+% \lstset{
+% 	label=cod:exemplo-api-d,
+% 	caption=Scheduler em Java,
+% 	firstnumber=1
+% }
+% \begin{lstlisting}
+% /* Block
+% * comment */
+% public class Class {
+% 	public static void main(String args[]) {
+% 		int i;
+
+% 		// Line comment.
+% 		System.out.println("Hello world!");
+
+% 		for (i = 0; i < 10; i++)
+% 		{
+% 			System.out.println("LaTeX is also great for programmers!");
+% 		}
+% 	}
+% }
+% \end{lstlisting}
+
+% Exemplo de algoritmo:
+% No \autoref{alg:kNNTSP} é apresentado o pseudocódigo, em alto nível, do algoritmo, onde:
+% \begin{itemize}
+% 	\item $Z$ representa a ST utilizada;
+% 	\item $w$ representa o tamanho da janela para busca das sequências;
+% 	\item $M_s$ representa a medida de similaridade utilizada;
+% 	\item $C_k$ representa o critério utilizado para a seleção dos vizinhos próximos;
+% 	\item $k$ representa a quantidade de vizinhos mais próximos; e
+% 	\item $f$ representa a função de previsão utilizada para o cálculo do valor futuro.
+% \end{itemize}
+
+% \begin{algorithm}[hbtp]
+% 	\caption{\textit{$k$-NNTSP}.} \label{alg:kNNTSP}
+% 	\Entrada{$Z$, $w$, $M_s$, $C_k$, $k$, $f$}
+% 	\Saida{$\hat{z}_{n+1};$}
+% 	\Inicio{
+% 		// Construção do conjunto de séries de treinamento $S$ a partir da série temporal $Z$
+
+% 		// e tamanho de janela $w$
+
+% 		$S \leftarrow series\_de\_treinamento(Z, w);$
+
+% 		// Definição da sequência de referência $U$
+
+% 		$U \leftarrow (z_n);$
+
+% 		// Obtenção das $k$ sequências mais próximas a $U$ contidas em $S$, considerando a
+
+% 		// medida de similaridade $M_s$ e o critério de seleção de vizinhos próximos $C_k$
+
+% 		$S' \leftarrow vizinhos\_proximos(S, U, M_s, C_k, k);$
+
+% 		// Cálculo do valor futuro da sequências de referências, utilizando $f(S')$
+
+% 		$\hat{z}_{n+1} \leftarrow f(S');$
+
+% 		\Retorna{$\hat{z}_{n+1}$}
+% 	}
+% \end{algorithm}
+
+% \begin{algorithm}
+% 	\caption{Como escrever algoritmos  em \LaTeX2e\label{meualgoritmo}}
+% 	\Entrada{$ \Delta i $, S}
+% 	\Saida{N}
+% 	\Inicio{
+% 		\While{$ \Delta i  > N $}{
+% 			imprima()\;
+% 			$ \Delta i \leftarrow N^2 $ \;
+% 			\eIf{$ V_f  \neq  S_i $}{
+% 				atualizaOsValores\;
+% 				$ N \leftarrow V_f $ + 2\;
+% 			}{
+% 				$ N \leftarrow S_i $ - 7\;
+% 			}
+
+% 			$ N \leftarrow N + 1 $ \;
+% 		}
+% 		\Retorna{N}
+% 	}
+% \end{algorithm}
+
+% Referenciando-o no texto \autoref{meualgoritmo}.
+
+% Exemplo de tabela que ocupa mais de uma página (long tables):
+
+% {
+% \tablecaption{Características das ST disponíveis pela \textit{NNGC I}.}
+% \tablefirsthead{\hline
+% 	\hline
+% 	\multicolumn{1}{c}{{ \textbf{Id}}} & \multicolumn{1}{c}{{ \textbf{Base de Dados}}} & \multicolumn{1}{c}{{ \textbf{Aquisição}}} & \multicolumn{1}{c}{ {\textbf{Tamanho}}} & \multicolumn{1}{c}{{ \textbf{Início }}} & \multicolumn{1}{c}{{ \textbf{Término}}} \\
+% 	\hline}
+% \tablehead{\multicolumn{6}{c}
+% 	{{\tablename\ \thetable{ -- Características das ST disponíveis pela \textit{NNGC I}.}}} \\
+% 	\hline
+% 	\hline
+% 	\multicolumn{6}{r}
+% 	{ Continuação da página anterior.}\\
+% 	\hline
+% 	\multicolumn{1}{c}{{ \textbf{Id}}} & \multicolumn{1}{c}{{ \textbf{Base de Dados}}} & \multicolumn{1}{c}{{ \textbf{Aquisição}}} & \multicolumn{1}{c}{ {\textbf{Tamanho}}} & \multicolumn{1}{c}{{ \textbf{Início }}} & \multicolumn{1}{c}{{ \textbf{Término}}}\\}
+% \tabletail{\hline
+% 	\multicolumn{6}{r}
+% 	{ Continua na página seguinte.}\\
+% }
+% \tablelasttail{\hline \hline}
+% \xentrystretch{-0.15}
+% \begin{center}
+% 	\begin{xtabular}{cccccc}
+% 		{ 1.B-001} & { 1.B}   & { Quaternal} & { 40}   & { jan-1993} & { abr-2002} \\ \hline
+% 		{ 1.B-002} & { 1.B}   & { Quaternal} & { 31}   & { jan-1990} & { mar-1997} \\ \hline
+% 		{ 1.B-003} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003}\\ \hline
+% 		{ 1.B-004} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-005} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-006} & { 1.B}   & { Quaternal} & { 108}   & { jan-1977} & { abr-2003} \\ \hline
+% 		{ 1.B-007} & { 1.B}   & { Quaternal} & { 108}   & { jan-1977} & { abr-2003} \\ \hline
+% 		{ 1.B-008} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-009} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-010} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.B-011} & { 1.B}   & { Quaternal} & { 148}   & { jan-1967} & { abr-2003} \\ \hline
+% 		{ 1.C-001} & { 1.C}   & { Mensal} & { 48 }   & { jan-1999} & { dez-2002} \\ \hline
+% 		{ 1.C-002} & { 1.C}   & { Mensal} & { 48 }   & { jan-1999} & { dez-2002} \\ \hline
+% 		{ 1.C-003} & { 1.C}   & { Mensal} & { 198}   & { set-1987} & { fev-2004} \\ \hline
+% 		{ 1.C-004} & { 1.C}   & { Mensal} & { 172}   & { jan-1990} & { abr-2004} \\ \hline
+% 		{ 1.C-005} & { 1.C}   & { Mensal} & { 118}   & { out-1993} & { jul-2003} \\ \hline
+% 		{ 1.C-006} & { 1.C}   & { Mensal} & { 118}   & { out-1993} & { jul-2003} \\ \hline
+% 		{ 1.C-007} & { 1.C}   & { Mensal} & { 118}   & { out-1993} & { jul-2003} \\ \hline
+% 		{ 1.C-008} & { 1.C}   & { Mensal} & { 57 }   & { abr-1998} & { dez-2002} \\ \hline
+% 		{ 1.C-009} & { 1.C}   & { Mensal} & { 227}   & { jan-1983} & { nov-2001} \\ \hline
+% 		{ 1.C-010} & { 1.C}   & { Mensal} & { 132}   & { abr-1993} & { mar-2004} \\ \hline
+% 		{ 1.C-011} & { 1.C}   & { Mensal} & { 228}   & { mar-1986} & { fev-2005} \\ \hline
+% 		{ 1.D-001} & { 1.D}   & { Semanal} & { 527 }  & { jan-1995} & { jan-2005} \\ \hline
+% 		{ 1.D-003} & { 1.D}   & { Semanal} & { 437 }  & { jan-1997} & { mai-2005} \\ \hline
+% 		{ 1.D-004} & { 1.D}   & { Semanal} & { 549 }  & { nov-1994} & { mai-2005} \\ \hline
+% 		{ 1.D-005} & { 1.D}   & { Semanal} & { 437 }  & { jan-1997} & { mai-2005} \\ \hline
+% 		{ 1.D-006} & { 1.D}   & { Semanal} & { 618 }  & { jul-1993} & { mai-2005} \\ \hline
+% 		{ 1.D-007} & { 1.D}   & { Semanal} & { 618 }  & { jul-1993} & { mai-2005} \\ \hline
+% 		{ 1.D-008} & { 1.D}   & { Semanal} & { 548 }  & { nov-1994} & { mai-2005} \\ \hline
+% 		{ 1.D-009} & { 1.D}   & { Semanal} & { 548 }  & { nov-1994} & { mai-2005} \\ \hline
+% 		{ 1.D-010} & { 1.D}   & { Semanal} & { 593 }  & { jan-1994} & { mai-2005} \\ \hline
+% 		{ 1.D-011} & { 1.D}   & { Semanal} & { 594 }  & { jan-1994} & { mai-2005} \\ \hline
+% 		{ 1.E-001} & { 1.E}   & { Diária} & { 377}   & { jan-2005} & { jan-2006} \\ \hline
+% 		{ 1.E-002} & { 1.E}   & { Diária} & { 377}   & { jan-2005} & { jan-2006} \\ \hline
+% 		{ 1.E-004} & { 1.E}   & { Diária} & { 466}   & { fev-2003} & { mai-2004} \\ \hline
+% 		{ 1.E-005} & { 1.E}   & { Diária} & { 716}   & { jan-2002} & { dez-2003} \\ \hline
+% 		{ 1.E-006} & { 1.E}   & { Diária} & { 502}   & { jan-2002} & { mai-2003} \\ \hline
+% 		{ 1.E-007} & { 1.E}   & { Diária} & { 502}   & { jan-2002} & { mai-2003} \\ \hline
+% 		{ 1.E-008} & { 1.E}   & { Diária} & { 747}   & { nov-2003} & { nov-2005} \\ \hline
+% 		{ 1.E-009} & { 1.E}   & { Diária} & { 747}   & { nov-2003} & { nov-2005} \\ \hline
+% 		{ 1.E-010} & { 1.E}   & { Diária} & { 654}   & { jul-2003} & { abr-2005} \\ \hline
+% 		{ 1.E-011} & { 1.E}   & { Diária} & { 654}   & { jul-2003} & { abr-2005} \\ \hline
+% 		{ 1.F-003} & { 1.F}   & { Horária} & { 1742}  & { jan-2005} & { mar-2005} \\ \hline
+% 		{ 1.F-004} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\ \hline
+% 		{ 1.F-005} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\ \hline
+% 		{ 1.F-006} & { 1.F}   & { Horária} & { 1742}  & { jan-2005} & { mar-2005} \\ \hline
+% 		{ 1.F-007} & { 1.F}   & { Horária} & { 1742}  & { jan-2005} & { mar-2005} \\ \hline
+% 		{ 1.F-008} & { 1.F}   & { Horária} & { 1742}  & { jan-2005} & { mar-2005} \\ \hline
+% 		{ 1.F-009} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\ \hline
+% 		{ 1.F-010} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\ \hline
+% 		{ 1.F-011} & { 1.F}   & { Horária} & { 902 }  & { set-2005} & { out-2005} \\
+% 	\end{xtabular}
+% \end{center}
+% }
+
+% Exemplo de Equação não numerada: $3 \times \sum_{i=0}^{j}\Delta$.
+
+% A Equação~\ref{eq:segundoGrau} é um exemplo de uma equação numerada:
+% \begin{equation}
+% x = \dfrac{-b \pm \sqrt{ \Delta}}{2 \times a}
+% \label{eq:segundoGrau}
+% \end{equation}
+
+
+
+
+
+% Modelo de chamada de figura.
+
+% \begin{figure}%[htb]
+% 	\centering
+% 	\includegraphics[width=0.4\textwidth]{tux_laplace.png} % <- formatos PNG, JPG e PDF
+% 	\caption[Texto que vai aparecer na lista de fig.]{Texto que vai aparecer embaixo da imagem.}
+% 	\fonte{\cite{oge1999}}%citaç\~ao do livro onde pegou a figura
+% 	\label{fig:tux_laplace}
+% \end{figure}
+
+
+% Modelo de chamada de figura com sub-figuras.
+
+% \begin{figure}%[h]
+% 	\hspace{\stretch{2}}
+% 	\subfloat[] [Texto que vai aparecer embaixo da imagem.] {\label{sfg:tux_laplace} \includegraphics[width=.4\linewidth]{tux_laplace.png}}%
+% 	\hspace{\stretch{1}}
+% 	\subfloat[] [Etapas do processo de KDD] {\label{sfg:kdd-fig} \includegraphics[width=.4\linewidth]{kdd2}}%
+% 	\hspace{\stretch{2}}
+
+% 	\caption{Figura com sub-figuras}
+% 	\label{fig:tux_kdd}
+% 	\fonte{Adaptado de \citeonline{han} e \cite{oge1999}}
+% \end{figure}
+
+\chapter{MATERIAIS E MÉTODOS}
+
+Este capítulo apresenta os procedimentos metodológicos adotados para o desenvolvimento, treinamento e avaliação do agente autônomo proposto neste trabalho. São descritos a classificação da pesquisa, o ambiente de simulação utilizado, o objeto de estudo, os mecanismos empregados para coleta dos dados experimentais e os procedimentos utilizados para análise dos resultados produzidos durante o processo de neuroevolução.
+
+O agente desenvolvido utiliza Redes Neurais Artificiais evoluídas por meio do algoritmo \textit{NeuroEvolution of Augmenting Topologies} (NEAT). Dessa forma, o processo de treinamento é baseado em neuroevolução, na qual diferentes redes neurais são avaliadas no ambiente de simulação e recebem valores de aptidão (\textit{fitness}) de acordo com seu desempenho, orientando a formação das gerações subsequentes (STANLEY; MIIKKULAINEN, 2002).
+
+
+\section{Tipologia e Abordagem da Pesquisa}
+\label{sec:tipologia_pesquisa}
+
+Este trabalho caracteriza-se como uma pesquisa aplicada, uma vez que está direcionado ao desenvolvimento e à avaliação de uma solução computacional para um problema específico. Conforme a perspectiva metodológica adotada para pesquisas em Ciência da Computação, esse tipo de estudo envolve a construção e a avaliação de um artefato destinado à resolução de uma situação prática (WAZLAWICK, 2020). Neste estudo, essa característica está presente no desenvolvimento de um agente autônomo capaz de controlar um personagem em um ambiente de jogo digital.
+
+Sob a perspectiva da Ciência da Computação, a pesquisa apresenta caráter experimental e de desenvolvimento tecnológico, pois envolve a construção de um artefato computacional e sua avaliação por meio de experimentos controlados. Trabalhos dessa natureza utilizam a implementação e a experimentação como mecanismos para investigar o comportamento de sistemas, algoritmos e soluções computacionais (WAZLAWICK, 2020).
+
+O artefato desenvolvido consiste em um agente autônomo implementado em Python e integrado ao ambiente de simulação do jogo \textit{Super Mario Bros.}. Durante os experimentos, populações de Redes Neurais Artificiais foram submetidas ao processo de neuroevolução utilizando o algoritmo NEAT. Cada indivíduo foi avaliado de acordo com seu desempenho no ambiente, e os resultados dessas avaliações foram utilizados para orientar o processo evolutivo ao longo das gerações.
+
+Quanto à abordagem dos dados, a pesquisa caracteriza-se predominantemente como quantitativa. A abordagem quantitativa fundamenta-se na coleta e análise de dados numéricos para descrição e avaliação dos fenômenos investigados (SAMPIERI; COLLADO; LUCIO, 2013). Neste trabalho, o processo experimental produziu métricas numéricas registradas automaticamente durante o treinamento e a avaliação dos agentes.
+
+Entre as métricas analisadas encontram-se o melhor valor de \textit{fitness} por geração, o \textit{fitness} médio da população, o desvio padrão dos valores de aptidão, a quantidade de espécies, a quantidade de nós e conexões do melhor genoma, o tempo de processamento das gerações e o progresso alcançado pelo agente no ambiente. Além dessas medidas, foi registrada a ocorrência de conclusão da fase, utilizada como critério objetivo para identificar um agente capaz de cumprir integralmente a tarefa proposta.
+
+A análise dos resultados foi realizada por meio da comparação das métricas produzidas durante os experimentos e da observação do comportamento dos melhores agentes obtidos. Dessa forma, a avaliação concentrou-se no processo evolutivo e no desempenho computacional dos agentes.
+
+\section{Cenário e Escolha do Caso}
+\label{sec:cenario}
+
+O ambiente experimental utilizado nesta pesquisa consiste em uma simulação computacional do jogo \textit{Super Mario Bros.}, empregada para o treinamento e a avaliação do agente autônomo. A utilização de um ambiente virtual permite executar experimentos de maneira controlada e registrar automaticamente informações relacionadas ao comportamento do agente e ao processo evolutivo.
+
+A implementação do protótipo foi realizada na linguagem de programação \textit{Python}, utilizando bibliotecas voltadas à simulação de ambientes e à implementação de algoritmos de Inteligência Artificial. Para disponibilizar o jogo como ambiente programável, foi utilizada a biblioteca \textit{gym-super-mario-bros}, que fornece uma interface compatível com Gymnasium para interação com diferentes cenários de \textit{Super Mario Bros.} (KAUTEN, 2018).
+
+O ambiente permite que o agente receba informações referentes ao estado da simulação e envie ações para controlar o personagem. Além disso, a biblioteca possibilita a utilização de fases individuais como cenários experimentais, permitindo que o treinamento seja realizado sobre uma tarefa específica e reproduzível.
+
+Para este trabalho, \textit{Super Mario Bros.} foi escolhido por apresentar uma tarefa de navegação com objetivo claramente definido, na qual o personagem deve progredir horizontalmente pelo cenário, superar obstáculos e inimigos e alcançar o final da fase. Essas características permitem avaliar objetivamente o desempenho do agente por meio de medidas como progresso no cenário, valor de \textit{fitness} e conclusão da fase.
+
+O espaço de ações disponibilizado pelo ambiente foi restringido por meio do \textit{wrapper} \texttt{JoypadSpace}, utilizando um conjunto discreto de comandos do personagem. A biblioteca \textit{gym-super-mario-bros} disponibiliza diferentes conjuntos de ações, entre eles o \texttt{SIMPLE\_MOVEMENT}, permitindo reduzir o espaço completo de comandos do controle do NES para um conjunto mais adequado à tarefa experimental (KAUTEN, 2018).
+
+
+\subsection{Configuração do Ambiente Experimental}
+\label{subsec:configuracao_ambiente_experimental}
+
+Os experimentos foram realizados em um computador equipado com processador AMD Ryzen 5 5600X, 16 GB de memória RAM e sistema operacional Windows 11. Essa configuração foi utilizada para executar o ambiente do jogo, realizar o treinamento das populações e registrar as métricas produzidas durante o processo evolutivo.
+
+Como cenário experimental, foi utilizada a primeira fase do primeiro mundo de \textit{Super Mario Bros.}, conhecida como Mundo 1-1. A escolha desse cenário ocorreu por apresentar um objetivo de conclusão claramente definido, além de conter elementos relevantes para a avaliação do agente, como deslocamento horizontal, obstáculos, buracos, inimigos e necessidade de selecionar ações ao longo da progressão.
+
+
+\section{Objeto de Estudo: o Agente Autônomo}
+\label{sec:objeto_estudo}
+
+O principal objeto de estudo desta pesquisa é o agente autônomo responsável pelo controle do personagem no ambiente de \textit{Super Mario Bros.}. O agente é composto por um sistema de percepção, uma Rede Neural Artificial responsável pela tomada de decisão e um processo de neuroevolução baseado no algoritmo NEAT.
+
+Durante cada avaliação, o agente recebe informações provenientes do ambiente, processa essas informações por meio da rede neural e produz uma saída correspondente a uma ação disponível no espaço de controle do personagem. O resultado dessa interação é utilizado para calcular o valor de aptidão (\textit{fitness}) do indivíduo.
+
+A população de redes neurais é evoluída ao longo das gerações utilizando o algoritmo NEAT. Nesse processo, cada rede corresponde a um genoma que contém informações relacionadas aos seus nós, conexões e respectivos parâmetros. Os indivíduos são avaliados no ambiente e seus valores de \textit{fitness} são utilizados pelo processo evolutivo para orientar a seleção, a reprodução e as mutações das gerações subsequentes (STANLEY; MIIKKULAINEN, 2002).
+
+A avaliação do agente é realizada por meio de métricas quantitativas produzidas durante os experimentos, incluindo o melhor \textit{fitness} por geração, o \textit{fitness} médio da população, o desvio padrão dos valores de aptidão, a quantidade de espécies, a complexidade estrutural das redes e o progresso alcançado no cenário.
+
+Além das métricas evolutivas, o desempenho final do agente é verificado diretamente no ambiente por meio da execução dos melhores indivíduos obtidos durante o treinamento. A conclusão da fase é utilizada como critério objetivo de sucesso para a tarefa proposta.
+
+Dessa forma, o estudo concentra-se na análise do processo evolutivo e na capacidade do agente de desenvolver uma política de controle capaz de promover sua progressão e concluir o cenário experimental, não sendo realizada comparação de desempenho com jogadores humanos.
+
+\section{Instrumentos de Coleta de Dados}
+\label{sec:coleta_dados}
+
+A coleta de dados desta pesquisa foi realizada de forma automatizada durante a interação entre o agente e o ambiente de simulação. O jogo foi disponibilizado ao protótipo por meio da biblioteca \textit{gym-super-mario-bros}, que fornece uma interface programável para execução de ações e obtenção de informações sobre o estado do ambiente (KAUTEN, 2018).
+
+Diferentemente de abordagens baseadas exclusivamente no processamento dos quadros visuais do jogo, o protótipo utiliza informações provenientes do estado interno do ambiente para construir a representação sensorial utilizada pelo agente. A biblioteca disponibiliza informações relacionadas ao estado da partida, incluindo posição do personagem, progresso no cenário, condição de morte e conclusão da fase, que podem ser utilizadas pelo sistema de avaliação e pelos mecanismos de percepção implementados no protótipo (KAUTEN, 2018).
+
+A percepção fornecida à Rede Neural Artificial é construída por meio de uma representação espacial do ambiente baseada em \textit{tiles}. Essa representação identifica elementos relevantes próximos ao personagem, como estruturas sólidas do cenário e inimigos, permitindo que a rede receba uma descrição simplificada do espaço ao redor do agente sem utilizar diretamente os pixels da imagem.
+
+Além dos dados utilizados como entrada da rede, o sistema registra informações referentes ao desempenho dos indivíduos durante o processo evolutivo. Entre os principais dados coletados encontram-se:
+
+\begin{itemize}
+	
+	\item \textbf{Representação sensorial do ambiente:} informações espaciais referentes aos elementos do cenário e aos inimigos utilizados pelo agente durante o processo de tomada de decisão;
+	
+	\item \textbf{Progresso horizontal:} posição máxima alcançada pelo agente ao longo da fase, utilizada como indicador de avanço no ambiente;
+	
+	\item \textbf{Condição de término do episódio:} identificação de eventos como morte, estagnação ou conclusão da fase;
+	
+	\item \textbf{Valor de \textit{fitness}:} medida atribuída a cada genoma de acordo com seu desempenho durante a avaliação, utilizada pelo algoritmo NEAT para orientar o processo evolutivo;
+	
+	\item \textbf{Ação selecionada:} comando discreto produzido pela rede neural e enviado ao ambiente por meio do espaço de ações definido para o agente.
+	
+\end{itemize}
+
+O espaço de ações foi delimitado por meio do \texttt{JoypadSpace}, disponibilizado pela biblioteca \textit{nes-py}, em conjunto com o conjunto de comandos \texttt{SIMPLE\_MOVEMENT} fornecido pelo \textit{gym-super-mario-bros}. Essa configuração reduz o espaço completo de comandos do controle do NES para um conjunto discreto de ações aplicáveis ao problema estudado (KAUTEN, 2018).
+
+A utilização de uma representação sensorial estruturada reduz a dimensionalidade dos dados processados pela rede em comparação com abordagens que utilizam diretamente imagens completas do jogo. Dessa forma, o experimento concentra-se na relação entre percepção espacial, tomada de decisão e evolução das Redes Neurais Artificiais.
+
+\section{Procedimentos de Análise dos Dados}
+\label{sec:analise_dados}
+
+A análise dos resultados foi realizada predominantemente de forma quantitativa, com foco no desempenho do agente e no comportamento do processo evolutivo ao longo das gerações de treinamento. Para permitir o acompanhamento sistemático dos experimentos, o protótipo registrou automaticamente as métricas produzidas durante o processo de neuroevolução em arquivos estruturados no formato CSV.
+
+Para cada geração, foram registrados o melhor valor de \textit{fitness}, o \textit{fitness} médio da população, o desvio padrão dos valores de aptidão, a quantidade de espécies, a quantidade de nós e conexões presentes no melhor genoma e o tempo necessário para processamento da geração. Essas informações permitiram construir gráficos de evolução do desempenho, diversidade das espécies e complexidade estrutural das redes.
+
+A quantidade de espécies foi utilizada para acompanhar o mecanismo de especiação do NEAT, enquanto o número de nós e conexões do melhor genoma permitiu observar alterações estruturais ocorridas durante o processo evolutivo. Esses mecanismos são características fundamentais do algoritmo NEAT, que utiliza especiação para proteger inovações estruturais e permite a complexificação progressiva das redes ao longo das gerações (STANLEY; MIIKKULAINEN, 2002).
+
+Além das métricas registradas durante o treinamento, os melhores genomas obtidos nos experimentos foram executados posteriormente no ambiente com renderização gráfica. Essa etapa permitiu observar o comportamento produzido pelas redes neurais e verificar situações como progressão pelo cenário, interação com obstáculos e inimigos, estagnação, morte e conclusão da fase.
+
+A análise do desempenho no ambiente considerou métricas comuns entre os experimentos, principalmente o progresso máximo alcançado pelo agente e a ocorrência de conclusão da fase. A utilização dessas medidas permitiu comparar experimentos mesmo nos casos em que diferentes formulações de \textit{fitness} foram empregadas durante o desenvolvimento.
+
+Nesse contexto, os valores absolutos de \textit{fitness} obtidos em experimentos que utilizaram funções de aptidão distintas não foram considerados diretamente comparáveis. Nessas situações, a análise priorizou indicadores independentes da formulação específica da função de \textit{fitness}, como o progresso alcançado no cenário, a ocorrência de morte e a conclusão da fase.
+
+A interpretação final dos resultados foi realizada por meio da análise conjunta das métricas quantitativas e da observação do comportamento dos melhores agentes. Dessa forma, a avaliação não foi baseada exclusivamente no maior valor de \textit{fitness}, mas também na evolução da população, na diversidade de espécies, na complexidade estrutural das redes e na capacidade do agente de cumprir a tarefa proposta.
+
+\subsection{Uso de Inteligência Artificial como Ferramenta de Apoio
+Metodológico}
+
+Em conformidade com as diretrizes institucionais aplicáveis à integridade
+acadêmica e à transparência no uso de Inteligência Artificial Generativa
+(IAG), este trabalho utilizou o ChatGPT,
+desenvolvido pela OpenAI, como ferramenta de apoio durante a elaboração do
+texto, sem substituição da autoria e da responsabilidade do pesquisador.
+O ChatGPT foi utilizado para apoiar a organização de ideias, a revisão
+linguística, o esclarecimento conceitual, o aperfeiçoamento da redação e a
+elaboração de sugestões de quadros, listas e perguntas para preparação da
+defesa.
+
+\begin{sidewaystable}[htpb]
+	\centering
+	\caption{Delineamento metodológico}
+	\label{tab:delineamento}
+	
+	\vspace{0.2cm}
+	\scriptsize
+	\renewcommand{\arraystretch}{1.15}
+	
+	\begin{tabular}{|p{2.2cm}|p{4.2cm}|p{4.3cm}|p{3.4cm}|p{3.9cm}|p{4.5cm}|}
+		\hline
+		
+		\textbf{ } &
+		\textbf{Objetivo} &
+		\textbf{Como foi realizado?} &
+		\textbf{Onde estão os dados?} &
+		\textbf{Técnicas de coleta} &
+		\textbf{Técnicas de análise} \\
+		
+		\hline
+		
+		Objetivo Geral &
+		
+		Desenvolver e avaliar um agente autônomo baseado em uma rede neural recorrente, utilizando o algoritmo \textit{NeuroEvolution of Augmenting Topologies} (NEAT) para evoluir seus pesos e sua topologia, com o objetivo de navegar pelo ambiente do jogo \textit{Super Mario Bros.} e concluir a fase experimental.
+		
+		&
+		
+		Foi desenvolvido um agente em Python integrado ao ambiente \textit{Super Mario Bros.}, utilizando o NEAT para evoluir redes neurais avaliadas por uma função de \textit{fitness}.
+		
+		&
+		
+		Nos arquivos dos experimentos, incluindo métricas, \textit{checkpoints}, configurações e genomas.
+		
+		&
+		
+		Coleta automatizada das informações geradas durante o treinamento e a interação com o ambiente.
+		
+		&
+		
+		Análise quantitativa das métricas evolutivas e do desempenho do melhor agente.
+		
+		\\
+		\hline
+		
+		Objetivo específico 1 &
+		
+		Integrar o ambiente do jogo \textit{Super Mario Bros.} ao protótipo, permitindo a obtenção das informações do cenário e a execução das ações do agente.
+		
+		&
+		
+		A biblioteca \textit{gym-super-mario-bros} foi integrada ao protótipo para possibilitar a leitura do ambiente e o envio de ações ao personagem.
+		
+		&
+		
+		No ambiente de simulação e nos módulos responsáveis pela integração com o jogo.
+		
+		&
+		
+		Captura automatizada das informações fornecidas pelo ambiente.
+		
+		&
+		
+		Verificação do funcionamento do ciclo percepção--decisão--ação.
+		
+		\\
+		\hline
+		
+		Objetivo específico 2 &
+		
+		Desenvolver um sistema de percepção capaz de representar elementos do cenário e inimigos como entradas para a Rede Neural Artificial.
+		
+		&
+		
+		Foi implementada uma representação espacial baseada em \textit{tiles}, utilizada como entrada da rede neural.
+		
+		&
+		
+		Nos módulos de percepção e nos estados internos obtidos do ambiente.
+		
+		&
+		
+		Captura e transformação automatizada das informações do cenário em dados sensoriais.
+		
+		&
+		
+		Análise do funcionamento da percepção e de sua utilização pelo agente durante a navegação.
+		
+		\\
+		\hline
+		
+		Objetivo específico 3 &
+		
+		Implementar o processo de neuroevolução com NEAT, permitindo a evolução dos pesos e da topologia das Redes Neurais Artificiais.
+		
+		&
+		
+		O NEAT foi utilizado para avaliar, selecionar, reproduzir e modificar os genomas de acordo com seus valores de \textit{fitness}.
+		
+		&
+		
+		Nos arquivos de configuração, \textit{checkpoints}, genomas e métricas dos experimentos.
+		
+		&
+		
+		Registro automatizado de \textit{fitness}, espécies, nós, conexões e tempo de processamento.
+		
+		&
+		
+		Análise das curvas de \textit{fitness}, diversidade de espécies e complexidade das redes.
+		
+		\\
+		\hline
+		
+		Objetivo específico 4 &
+		
+		Avaliar o processo evolutivo e verificar se o melhor agente obtido é capaz de concluir a fase utilizada no experimento.
+		
+		&
+		
+		Foram comparadas diferentes configurações experimentais e os melhores genomas foram executados com renderização gráfica.
+		
+		&
+		
+		Nos arquivos CSV, \textit{checkpoints}, gráficos e resultados das avaliações dos agentes.
+		
+		&
+		
+		Registro automatizado das métricas de treinamento e desempenho no ambiente.
+		
+		&
+		
+		Análise estatística descritiva das métricas e observação do comportamento dos melhores agentes.
+		
+		\\
+		\hline
+		
+	\end{tabular}
+	
+	\vspace{0.1cm}
+\end{sidewaystable}
+
+

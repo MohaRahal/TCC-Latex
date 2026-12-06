@@ -1,0 +1,87 @@
+\changetocdepth {4}
+\babel@toc {brazil}{}\relax 
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{Introdução}}{13}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Justificativa}{14}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Objetivos}{15}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Objetivo geral}{15}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Objetivos específicos}{15}{subsection.1.2.2}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Fundamentação teórica}}{17}{chapter.2}%
+\contentsline {section}{\numberline {2.1}O Jogo como Elemento Cultural}{17}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}O Gênero de Jogos de Plataforma}{18}{subsection.2.1.1}%
+\contentsline {section}{\numberline {2.2}Agentes Autônomos em Jogos Digitais}{18}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Abordagens Determinísticas e Baseadas em Regras}{20}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}A Transição para o Aprendizado de Máquina}{20}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Agência e Comportamento em Jogos Digitais}{21}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Redes Neurais Artificiais}{22}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Perceptron e Redes Multicamadas}{23}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Redes Neurais Recorrentes}{24}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Neuroevolução e o Algoritmo NEAT}{25}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Métricas de Avaliação do Processo Evolutivo e do Desempenho do Agente}{26}{section.2.7}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{MATERIAIS E MÉTODOS}}{29}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Tipologia e Abordagem da Pesquisa}{29}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Cenário e Escolha do Caso}{30}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Configuração do Ambiente Experimental}{31}{subsection.3.2.1}%
+\contentsline {section}{\numberline {3.3}Objeto de Estudo: o Agente Autônomo}{31}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Instrumentos de Coleta de Dados}{32}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Procedimentos de Análise dos Dados}{33}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Uso de Inteligência Artificial como Ferramenta de Apoio Metodológico}{34}{subsection.3.5.1}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{DESENVOLVIMENTO DO PROTÓTIPO}}{36}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Visão Geral do Sistema}{36}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Especificação de Requisitos do Sistema}{38}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Requisitos Funcionais (RF)}{38}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Requisitos Não Funcionais (RNF)}{39}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Regras do Processo de Treinamento e Avaliação}{40}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Função de Fitness}{41}{subsection.4.2.4}%
+\contentsline {section}{\numberline {4.3}Arquitetura e Modelagem do Sistema}{42}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Diagrama de Atividades}{43}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Diagrama de Classes}{45}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Diagrama de Sequência}{47}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Implementação do Sistema}{49}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Tecnologias Utilizadas}{49}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Arquitetura de Software}{50}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Estrutura dos Módulos}{52}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Funcionalidades Implementadas}{53}{subsection.4.4.4}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{ANÁLISE DOS RESULTADOS}}{56}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Métricas de Avaliação}{56}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Estratégia Experimental}{57}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Visão Geral dos Experimentos}{58}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Evolução Experimental}{61}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Percepção do Ambiente e Superação de Obstáculos}{61}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Especiação e Diversidade Evolutiva}{66}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Estagnação e Interação com Inimigos}{70}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Configuração Final e Conclusão da Fase}{80}{subsection.5.4.4}%
+\contentsline {section}{\numberline {5.5}Síntese dos Resultados}{88}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Validação dos Objetivos Propostos}{91}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Validação do Objetivo Geral}{91}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Validação dos Objetivos Específicos}{92}{subsection.5.6.2}%
+\contentsline {subsubsection}{\numberline {5.6.2.1}Integração do ambiente de jogo ao protótipo}{92}{subsubsection.5.6.2.1}%
+\contentsline {subsubsection}{\numberline {5.6.2.2}Desenvolvimento do sistema de percepção do ambiente}{92}{subsubsection.5.6.2.2}%
+\contentsline {subsubsection}{\numberline {5.6.2.3}Implementação da neuroevolução com NEAT}{93}{subsubsection.5.6.2.3}%
+\contentsline {subsubsection}{\numberline {5.6.2.4}Avaliação do desempenho evolutivo e da conclusão da fase}{93}{subsubsection.5.6.2.4}%
+\contentsline {subsection}{\numberline {5.6.3}Síntese da Validação}{94}{subsection.5.6.3}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {6}\MakeTextUppercase []{CONCLUSÕES E TRABALHOS FUTUROS}}{95}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Conclusões}{95}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Limitações e Trabalhos Futuros}{97}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Limitações do Agente e da Avaliação}{97}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Trabalhos Futuros}{98}{subsection.6.2.2}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {chapter}{REFERÊNCIAS}{100}{chapter*.47}%
+\renewcommand *{\cftappendixname }{AP\^ENDICE \space }
+\setlength {\cftpartindent }{\cftlastnumwidth } \setlength {\cftpartnumwidth }{2em}
+\cftinsert {A}
+\contentsline {part}{\uppercase {AP{\^E}NDICES}}{102}{section*.48}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\cftinsert {A}
+\contentsline {appendix}{\chapternumberline {A}\MakeTextUppercase []{Repositório do código-fonte}}{103}{appendix.A}%

@@ -1,0 +1,307 @@
+    % !TeX encoding = UTF-8
+
+\chapter{Fundamentação teórica}\label{ch:fundaments-teorico}
+Este capítulo apresenta os conceitos fundamentais, as bases históricas e as arquiteturas computacionais que sustentam o desenvolvimento de agentes autônomos em jogos digitais. Inicialmente, discute-se o papel dos jogos como ambientes de aplicação e experimentação em Inteligência Artificial, bem como a utilização de agentes autônomos capazes de perceber o ambiente e selecionar ações de acordo com objetivos previamente estabelecidos (YANNAKAKIS; TOGELIUS, 2018).
+
+Em seguida, são apresentados os principais fundamentos das Redes Neurais Artificiais, incluindo o modelo Perceptron, proposto por Rosenblatt (1958), e os conceitos associados às arquiteturas neurais multicamadas. Esses fundamentos permitem compreender o funcionamento dos neurônios artificiais, dos pesos sinápticos, das funções de ativação e das conexões que compõem uma Rede Neural Artificial.
+
+Também são abordadas as Redes Neurais Recorrentes, caracterizadas pela utilização de conexões que permitem que informações provenientes de estados anteriores influenciem o processamento atual da rede. Essa característica torna esse tipo de arquitetura relevante para problemas sequenciais, nos quais uma decisão tomada em determinado instante pode depender de informações processadas anteriormente (ELMAN, 1990).
+
+Posteriormente, apresenta-se o conceito de neuroevolução, abordagem na qual algoritmos evolutivos são empregados para otimizar Redes Neurais Artificiais, podendo atuar sobre seus parâmetros e, dependendo do método utilizado, também sobre sua arquitetura (GALVÁN; MOONEY, 2021). Nesse contexto, é apresentado o algoritmo \textit{NeuroEvolution of Augmenting Topologies} (NEAT), que realiza a evolução dos pesos das conexões e da topologia das redes neurais, empregando mecanismos como especiação, rastreamento histórico de inovações e crescimento estrutural incremental (STANLEY; MIIKKULAINEN, 2002).
+
+Por fim, são discutidas as métricas utilizadas para avaliar o desempenho de agentes neurais ao longo de processos evolutivos, fornecendo o embasamento necessário para a análise dos experimentos apresentados nos capítulos posteriores. Dessa forma, este capítulo estabelece os fundamentos teóricos necessários para compreender a arquitetura do agente, seu processo de neuroevolução e os critérios utilizados para avaliar seu desempenho no ambiente experimental.
+
+
+%%
+% KDD
+\section{O Jogo como Elemento Cultural}\label{sec:jogo_elemento_cultural}
+
+Os jogos digitais consolidaram-se como uma importante forma de expressão cultural e entretenimento na sociedade contemporânea, acompanhando a crescente presença das tecnologias digitais no cotidiano (NEWZOO, 2023). Em uma perspectiva histórica e cultural, Huizinga (2007) destaca que o ato de jogar antecede diversas manifestações formais da cultura humana e ocorre dentro de limites próprios de tempo e espaço, sendo orientado por regras aceitas pelos participantes.
+
+Essa organização estabelece um espaço próprio de interação no qual os participantes aceitam temporariamente as regras e os desafios definidos pelo jogo. Segundo Adams (2014), jogos podem ser compreendidos como sistemas estruturados por regras, objetivos e mecanismos de interação capazes de produzir experiências significativas para o jogador. Dessa forma, além de constituírem produtos de entretenimento, os jogos também podem ser analisados como sistemas computacionais nos quais decisões, regras e comportamentos interagem de maneira estruturada (YANNAKAKIS; TOGELIUS, 2018).
+
+\subsection{O Gênero de Jogos de Plataforma}\label{subsec:jogos_plataforma}
+
+Dentro da diversidade de gêneros existentes, os jogos de plataforma caracterizam-se principalmente pela navegação do personagem em cenários compostos por terrenos, plataformas, obstáculos e outros elementos que exigem coordenação entre deslocamento e salto. Nesse gênero, o controle do personagem e a interação com as regras físicas do ambiente possuem papel central na progressão do jogador (ADAMS, 2014).
+
+Em jogos desse tipo, o jogador deve interpretar elementos como posicionamento, velocidade, obstáculos e colisões para selecionar ações adequadas ao longo da progressão. Títulos como \textit{Super Mario Bros.} consolidaram mecânicas nas quais o tempo de execução das ações e a percepção espacial exercem papel importante na superação dos desafios apresentados pelo cenário.
+
+Segundo Adams (2014), a resposta aos comandos e a clareza das regras do ambiente são elementos importantes para que o jogador compreenda a relação entre suas ações e os resultados produzidos no jogo. Além disso, os desafios apresentados ao longo de uma fase exigem adaptação contínua às mudanças do cenário.
+
+Essas características tornam os jogos de plataforma adequados para experimentos envolvendo agentes autônomos, pois o agente precisa receber informações sobre o estado do ambiente, processá-las e selecionar ações capazes de promover sua progressão. Dessa forma, o gênero oferece um cenário controlado para investigar o ciclo de percepção, decisão e ação utilizado em sistemas de Inteligência Artificial aplicados a jogos (YANNAKAKIS; TOGELIUS, 2018).
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\textwidth]{Imagens/SuperMarioJumping.jpg}
+	\caption{Cena de \textit{Super Mario Bros.} ilustrando a interação do personagem com elementos do cenário e um inimigo.}
+	\fonte{Elaborado pelo autor (2026).}
+	\label{fig:mario-plataforma}
+\end{figure}
+
+
+
+\section{Agentes Autônomos em Jogos Digitais}\label{sec:agentes_autonomos}
+
+A Inteligência Artificial aplicada a jogos digitais abrange diferentes tipos de problemas, incluindo o controle de personagens, a criação de agentes capazes de jogar, a geração de conteúdo e a modelagem do comportamento de jogadores. Nesse contexto, agentes computacionais podem receber informações sobre o estado de um ambiente e selecionar ações com o objetivo de atingir determinadas metas dentro das regras estabelecidas pelo jogo (YANNAKAKIS; TOGELIUS, 2018).
+
+Entre as aplicações tradicionais de Inteligência Artificial em jogos encontra-se o controle de Personagens Não Jogáveis (NPCs -- \textit{Non-Player Characters}). Esses personagens podem utilizar diferentes técnicas computacionais para selecionar comportamentos em resposta às condições do ambiente, desde estruturas determinísticas baseadas em regras até métodos mais complexos de tomada de decisão (RABIN, 2015).
+
+Entretanto, agentes autônomos utilizados para jogar não precisam necessariamente assumir o papel de um NPC. Também é possível desenvolver sistemas capazes de controlar diretamente o personagem normalmente operado pelo jogador humano. Nesse caso, o agente recebe informações provenientes do ambiente, processa essas informações e seleciona ações que modificam o estado do jogo, formando um ciclo contínuo de percepção, decisão e ação (YANNAKAKIS; TOGELIUS, 2018).
+
+Essa perspectiva é particularmente relevante para este trabalho, no qual o personagem controlável de \textit{Super Mario Bros.} é comandado por um agente autônomo. O agente recebe uma representação do estado do ambiente e utiliza uma Rede Neural Artificial para determinar as ações executadas no jogo. Dessa forma, o problema investigado não consiste na programação direta de um conjunto fixo de comportamentos, mas na obtenção de uma política de controle capaz de emergir a partir do processo de treinamento e avaliação do agente.
+
+A utilização de métodos adaptativos permite investigar estratégias de controle que não precisam ser explicitamente programadas como sequências de comandos. Em vez disso, o comportamento pode ser determinado pelo processo de aprendizado ou otimização empregado, sendo o desempenho do agente utilizado como critério para avaliar a qualidade das soluções encontradas. Nos capítulos seguintes, essa abordagem é apresentada por meio do uso de Redes Neurais Artificiais e neuroevolução.
+
+\subsection{Abordagens Determinísticas e Baseadas em Regras}
+\label{subsec:ia_deterministica}
+
+Durante grande parte da evolução da Inteligência Artificial aplicada a jogos digitais, o comportamento de personagens foi desenvolvido por meio de técnicas baseadas em regras definidas previamente pelos desenvolvedores. Nessas abordagens, as ações disponíveis e as condições que determinam sua execução são especificadas durante o desenvolvimento do sistema, permitindo construir comportamentos previsíveis e controláveis (YANNAKAKIS; TOGELIUS, 2018).
+
+Entre as técnicas tradicionalmente empregadas para esse propósito encontram-se as Máquinas de Estados Finitos (FSM -- \textit{Finite State Machines}). Uma FSM representa o comportamento do agente por meio de um conjunto de estados discretos e de transições entre esses estados. Cada estado pode representar um determinado comportamento, como patrulhar, perseguir ou atacar, enquanto as transições são ativadas quando determinadas condições são satisfeitas (RABIN, 2015).
+
+Em uma Máquina de Estados Finitos, apenas um estado encontra-se ativo em determinado instante, e a mudança para outro estado ocorre quando as condições associadas a uma transição são atendidas. Essa estrutura apresenta como vantagens a simplicidade conceitual, o baixo custo de implementação e a facilidade de visualização e depuração do comportamento do agente, características que contribuíram para sua ampla utilização em sistemas de Inteligência Artificial para jogos (RABIN, 2015).
+
+Entretanto, o comportamento produzido por uma FSM está limitado aos estados, às transições e às condições previamente especificadas pelo desenvolvedor. Dessa forma, embora o agente possa reagir dinamicamente às alterações observadas no ambiente, sua lógica de decisão permanece restrita às possibilidades representadas explicitamente na estrutura da máquina de estados (YANNAKAKIS; TOGELIUS, 2018).
+
+Essa característica diferencia abordagens baseadas em regras dos métodos de aprendizado utilizados neste trabalho. Enquanto uma FSM depende da definição manual das condições que determinam cada comportamento, técnicas de aprendizado e otimização permitem que uma política de controle seja obtida a partir da interação e da avaliação do desempenho do agente. Essa transição entre comportamentos previamente especificados e métodos capazes de adaptar seus parâmetros constitui parte importante da evolução das técnicas de Inteligência Artificial aplicadas a jogos.
+
+\subsection{A Transição para o Aprendizado de Máquina}
+\label{subsec:aprendizado_maquina}
+
+A utilização de técnicas de aprendizado de máquina em jogos possui antecedentes históricos importantes. Um dos trabalhos pioneiros foi desenvolvido por Arthur Samuel utilizando o jogo de Damas. Em seu estudo publicado em 1959, Samuel investigou mecanismos capazes de permitir que um programa melhorasse seu desempenho a partir da experiência, utilizando procedimentos de busca e funções de avaliação para orientar a escolha das jogadas (SAMUEL, 1959).
+
+Esse tipo de abordagem representou uma mudança importante em relação aos sistemas cujo comportamento era inteiramente determinado por regras e decisões previamente especificadas pelo desenvolvedor. Em métodos de aprendizado de máquina, parte do comportamento do agente pode ser obtida ou aprimorada a partir de dados, experiência ou da avaliação de seu desempenho, permitindo investigar soluções que não precisam ser definidas manualmente para cada situação possível.
+
+No contexto dos jogos digitais, diferentes paradigmas de aprendizado passaram a ser utilizados para desenvolver agentes capazes de tomar decisões a partir da interação com ambientes virtuais. Entre essas abordagens encontra-se o Aprendizado por Reforço (\textit{Reinforcement Learning}), no qual um agente interage com um ambiente e busca aprender uma política de decisão capaz de maximizar uma medida acumulada de recompensa (SUTTON; BARTO, 2018).
+
+O desenvolvimento das Redes Neurais Artificiais ampliou as possibilidades de representação e tomada de decisão desses agentes, permitindo que diferentes informações do ambiente fossem utilizadas como entradas para a produção de ações. Em aplicações recentes, a combinação entre Redes Neurais Artificiais e Aprendizado por Reforço Profundo demonstrou resultados expressivos em jogos complexos. Um exemplo é o sistema \textit{Gran Turismo Sophy}, desenvolvido utilizando técnicas de \textit{Deep Reinforcement Learning} e capaz de competir e vencer jogadores de alto nível do jogo \textit{Gran Turismo Sport} (WURMAN et al., 2022).
+
+O Aprendizado por Reforço, entretanto, representa apenas uma das abordagens possíveis para o desenvolvimento de agentes adaptativos. Redes Neurais Artificiais também podem ser otimizadas por meio de métodos evolutivos, abordagem denominada neuroevolução. Nesse caso, o desempenho dos indivíduos pode ser utilizado como critério de seleção ao longo de sucessivas gerações, permitindo a evolução de parâmetros e, dependendo do método empregado, da própria estrutura da rede neural.
+
+Dessa forma, a evolução da Inteligência Artificial aplicada a jogos não corresponde à substituição de uma única técnica por outra, mas à ampliação do conjunto de métodos disponíveis para construção de agentes capazes de aprender, adaptar seus parâmetros e buscar soluções para problemas de tomada de decisão. Neste trabalho, essa investigação é realizada por meio da neuroevolução de Redes Neurais Artificiais, cuja fundamentação será apresentada nas seções seguintes.
+
+\subsection{Agência e Comportamento em Jogos Digitais}
+\label{subsec:agencia_comportamento}
+
+Em jogos digitais, a percepção de comportamento inteligente não depende exclusivamente da complexidade interna do algoritmo utilizado, mas também da capacidade do agente de produzir ações coerentes com as condições e os objetivos estabelecidos pelo ambiente. Sistemas de Inteligência Artificial aplicados a jogos podem utilizar diferentes métodos para selecionar ações, desde regras previamente programadas até técnicas de aprendizado e otimização (YANNAKAKIS; TOGELIUS, 2018).
+
+Nesse contexto, o conceito de agência está relacionado à capacidade de uma entidade atuar no ambiente de maneira orientada a objetivos, produzindo ações que alteram o estado do jogo. Para o desenvolvimento de agentes autônomos, essa relação pode ser representada por um ciclo no qual informações do ambiente são percebidas, processadas pelo sistema de decisão e convertidas em ações executadas no ambiente.
+
+Embora aspectos relacionados à experiência e à percepção dos jogadores sejam relevantes para o estudo da Inteligência Artificial em jogos, este trabalho não realiza uma avaliação da experiência do usuário. O foco da pesquisa está no desempenho computacional do agente autônomo, analisado por meio de métricas quantitativas produzidas durante o processo de treinamento e pela capacidade do agente de progredir e concluir o cenário experimental.
+
+\section{Redes Neurais Artificiais}
+\label{sec:redes_neurais}
+
+As Redes Neurais Artificiais (RNAs) são modelos computacionais inspirados, de forma abstrata, na organização de sistemas neurais biológicos. Elas são compostas por unidades de processamento interconectadas, denominadas neurônios artificiais, que recebem valores de entrada, realizam operações matemáticas ponderadas e produzem valores de saída.
+
+De maneira geral, uma Rede Neural Artificial pode ser organizada em diferentes camadas, dependendo da arquitetura utilizada. Em redes do tipo \textit{feed-forward}, a informação é propagada a partir das entradas em direção às saídas, sem que existam conexões que retornem a estados anteriores da própria rede.
+
+Uma arquitetura multicamada pode ser composta pelos seguintes elementos:
+
+\begin{enumerate}
+	
+	\item \textbf{Camada de Entrada (\textit{Input Layer}):} responsável por receber os dados fornecidos ao modelo. No contexto de um agente autônomo, essas entradas podem representar informações obtidas a partir dos sensores ou do estado do ambiente.
+	
+	\item \textbf{Camadas Ocultas (\textit{Hidden Layers}):} formadas por neurônios intermediários responsáveis por transformar as informações recebidas através da combinação ponderada das entradas e da aplicação de funções de ativação.
+	
+	\item \textbf{Camada de Saída (\textit{Output Layer}):} responsável por produzir os valores finais da rede. Em um sistema de controle, esses valores podem ser utilizados para determinar a ação selecionada pelo agente.
+	
+\end{enumerate}
+
+A Figura~\ref{fig:camadas-rede} apresenta um exemplo simplificado de uma Rede Neural Artificial multicamada do tipo \textit{feed-forward}, contendo uma camada de entrada, camadas ocultas e uma camada de saída.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\textwidth]{Imagens/camadas-rede.png}
+	\caption{Exemplo de arquitetura de uma Rede Neural Artificial multicamada do tipo \textit{feed-forward}.}
+	\fonte{Adaptado pelo autor.}
+	\label{fig:camadas-rede}
+\end{figure}
+
+A estrutura e a quantidade de neurônios e conexões de uma rede neural podem variar de acordo com o problema e com o método utilizado para sua construção e treinamento. No caso de métodos de neuroevolução, como o NEAT, parte dessa estrutura pode ser modificada ao longo do próprio processo evolutivo (STANLEY; MIIKKULAINEN, 2002).
+
+\section{Perceptron e Redes Multicamadas}
+\label{sec:perceptron_mlp}
+
+O Perceptron foi proposto por Frank Rosenblatt como um modelo computacional capaz de associar padrões de entrada a respostas por meio de conexões ponderadas. O modelo constitui um dos trabalhos históricos mais importantes para o desenvolvimento das Redes Neurais Artificiais e dos métodos conexionistas de aprendizado (ROSENBLATT, 1958).
+
+Em sua representação matemática simplificada, um neurônio artificial recebe um conjunto de valores de entrada, associa um peso a cada entrada, calcula uma combinação ponderada desses valores e aplica uma função de ativação ao resultado:
+
+\begin{equation}
+	y = f\left(\sum_{i=1}^{n} w_i x_i + b\right)
+\end{equation}
+
+onde:
+
+\begin{itemize}
+	
+	\item \textbf{Entradas ($x_i$):} correspondem aos valores fornecidos ao neurônio, provenientes do ambiente ou de outros neurônios da rede;
+	
+	\item \textbf{Pesos ($w_i$):} representam os parâmetros associados às conexões entre os neurônios, determinando a influência de cada entrada sobre o resultado produzido;
+	
+	\item \textbf{Somatório ($\sum$):} representa a combinação ponderada entre as entradas e seus respectivos pesos;
+	
+	\item \textbf{Viés ($b$):} corresponde a um parâmetro adicional utilizado no cálculo da ativação do neurônio;
+	
+	\item \textbf{Função de Ativação ($f$):} transforma o valor calculado pelo neurônio e determina sua resposta;
+	
+	\item \textbf{Saída ($y$):} representa o valor produzido pelo neurônio após a aplicação da função de ativação.
+	
+\end{itemize}
+
+Um Perceptron simples apresenta capacidade limitada para representar problemas que não sejam linearmente separáveis. Redes neurais multicamadas ampliam essa capacidade ao introduzir neurônios intermediários organizados em uma ou mais camadas ocultas.
+
+As redes conhecidas como \textit{Multilayer Perceptrons} (MLPs) são arquiteturas do tipo \textit{feed-forward}, nas quais os dados são propagados da camada de entrada para as camadas ocultas e, posteriormente, para a camada de saída. A utilização de camadas ocultas permite que essas redes representem relações mais complexas entre as variáveis de entrada e os valores de saída.
+
+Historicamente, métodos como a retropropagação do erro (\textit{backpropagation}) possibilitaram o treinamento eficiente de redes multicamadas por meio do ajuste iterativo de seus pesos (RUMELHART; HINTON; WILLIAMS, 1986). Entretanto, o método de otimização empregado neste trabalho não corresponde ao treinamento convencional de uma MLP por retropropagação. A otimização das redes é realizada por meio de neuroevolução, utilizando o algoritmo NEAT, que modifica os pesos das conexões e pode também alterar a topologia das redes ao longo das gerações (STANLEY; MIIKKULAINEN, 2002).
+
+\section{Redes Neurais Recorrentes}
+\label{sec:redes_recorrentes}
+
+As Redes Neurais Recorrentes (RNNs -- \textit{Recurrent Neural Networks}) são arquiteturas neurais desenvolvidas para processar informações em sequências. Diferentemente de uma rede do tipo \textit{feed-forward}, na qual o processamento de uma entrada depende apenas dos valores recebidos no instante atual, uma rede recorrente mantém um estado interno que pode carregar informações provenientes de instantes anteriores. Essa característica permite que a decisão atual seja influenciada pelo histórico recente de observações e ações do sistema (ELMAN, 1990).
+
+De forma simplificada, o estado interno de uma rede recorrente pode ser representado por:
+
+\begin{equation}
+ h_t = f(W_x x_t + W_h h_{t-1} + b)
+\end{equation}
+
+em que $x_t$ representa a entrada recebida no instante atual, $h_{t-1}$ corresponde ao estado interno anterior, $W_x$ e $W_h$ são matrizes de pesos, $b$ é o viés e $f$ é a função de ativação. O estado $h_t$ produzido no instante atual é utilizado no processamento subsequente, permitindo que a rede mantenha uma forma de memória sobre a sequência de informações recebidas.
+
+No contexto de um agente autônomo, essa propriedade pode ser útil quando a decisão de uma ação depende não apenas da disposição atual do cenário, mas também da evolução recente do ambiente. Em um jogo de plataforma, por exemplo, informações processadas anteriormente podem contribuir para a tomada de decisões relacionadas ao movimento do personagem, à aproximação de obstáculos e à temporização das ações.
+
+Neste trabalho, a rede utilizada pelo agente é recorrente, e seus pesos e sua topologia são evoluídos pelo algoritmo NEAT. Assim, a recorrência não é treinada por retropropagação convencional, mas faz parte da estrutura da rede avaliada e modificada durante o processo de neuroevolução. A configuração específica da rede e o ciclo de utilização do estado recorrente são apresentados no capítulo de desenvolvimento do protótipo.
+
+\section{Neuroevolução e o Algoritmo NEAT}
+\label{sec:neat}
+
+A neuroevolução corresponde à aplicação de algoritmos evolutivos na otimização de Redes Neurais Artificiais. Dependendo do método empregado, o processo evolutivo pode modificar parâmetros da rede, como os pesos das conexões, e também aspectos relacionados à sua própria arquitetura. Dessa forma, diferentes redes são avaliadas de acordo com seu desempenho em determinada tarefa, permitindo que características dos indivíduos mais aptos sejam propagadas ao longo das gerações (GALVÁN; MOONEY, 2021).
+
+Entre os métodos de neuroevolução encontra-se o \textit{NeuroEvolution of Augmenting Topologies} (NEAT), proposto por Kenneth O. Stanley e Risto Miikkulainen em 2002. O algoritmo foi desenvolvido com o objetivo de evoluir simultaneamente os pesos das conexões e a topologia de Redes Neurais Artificiais, permitindo que a complexidade estrutural das redes seja modificada ao longo do processo evolutivo (STANLEY; MIIKKULAINEN, 2002).
+
+O NEAT inicia o processo evolutivo a partir de estruturas relativamente simples e utiliza operações associadas a algoritmos genéticos, como seleção, mutação e cruzamento (\textit{crossover}), para produzir novas gerações de indivíduos. Cada indivíduo corresponde a um genoma que representa características da rede neural, incluindo seus nós, conexões e respectivos parâmetros. O desempenho de cada rede é mensurado por meio de uma função de aptidão (\textit{fitness}), utilizada como critério durante o processo evolutivo (STANLEY; MIIKKULAINEN, 2002).
+
+Três mecanismos são fundamentais para o funcionamento do NEAT:
+
+\begin{itemize}
+	
+	\item \textbf{Rastreamento Histórico das Inovações:} cada novo gene estrutural criado durante o processo evolutivo recebe um identificador histórico, denominado número de inovação. Esses identificadores permitem estabelecer correspondências entre genes de genomas com diferentes topologias durante o cruzamento, possibilitando a recombinação de estruturas distintas de maneira organizada (STANLEY; MIIKKULAINEN, 2002).
+	
+	\item \textbf{Especiação:} os indivíduos são agrupados em espécies de acordo com a similaridade entre seus genomas. Esse mecanismo permite que novas estruturas concorram inicialmente com indivíduos geneticamente semelhantes, protegendo inovações estruturais que ainda necessitam de gerações adicionais para que seus parâmetros sejam otimizados (STANLEY; MIIKKULAINEN, 2002).
+	
+	\item \textbf{Complexificação Incremental:} o processo evolutivo parte de estruturas simples e permite o surgimento de novas conexões e nós por meio de mutações estruturais. Dessa forma, a complexidade das redes pode aumentar progressivamente durante a evolução, em vez de exigir que uma arquitetura complexa seja definida previamente pelo desenvolvedor (STANLEY; MIIKKULAINEN, 2002).
+	
+\end{itemize}
+
+A combinação desses mecanismos permite que o NEAT realize simultaneamente a otimização dos parâmetros das redes e a exploração de diferentes topologias. Essa característica o diferencia de abordagens nas quais a estrutura da rede permanece fixa durante todo o treinamento, tornando possível investigar diferentes configurações estruturais ao longo das gerações (STANLEY; MIIKKULAINEN, 2002).
+
+No contexto deste trabalho, o NEAT é utilizado como mecanismo de neuroevolução do agente autônomo. Cada rede neural é avaliada por sua capacidade de controlar o personagem no ambiente de \textit{Super Mario Bros.}, e o desempenho obtido no cenário é convertido em um valor de \textit{fitness}. Esse valor orienta o processo evolutivo, permitindo que características de indivíduos com melhor desempenho contribuam para a formação das gerações seguintes.
+
+\section{Métricas de Avaliação do Processo Evolutivo e do Desempenho do Agente}
+\label{sec:metricas_avaliacao_teoria}
+
+A avaliação de agentes autônomos em jogos digitais pode considerar tanto o desempenho obtido no ambiente quanto o comportamento do processo de otimização utilizado durante o treinamento. Em métodos de neuroevolução, a função de aptidão (\textit{fitness}) exerce papel central, pois atribui um valor ao desempenho de cada indivíduo e fornece o critério utilizado pelo processo evolutivo para favorecer soluções mais adequadas ao problema (STANLEY; MIIKKULAINEN, 2002).
+
+Além do valor de \textit{fitness} individual, o acompanhamento das métricas ao longo das gerações permite analisar a evolução da população e identificar alterações no desempenho dos indivíduos. No caso do NEAT, também é relevante observar características associadas à especiação e à complexificação das redes, uma vez que o algoritmo organiza indivíduos geneticamente semelhantes em espécies e permite a inclusão de novos nós e conexões durante o processo evolutivo (STANLEY; MIIKKULAINEN, 2002).
+
+Em ambientes baseados em jogos de plataforma, métricas relacionadas à progressão no cenário também podem ser utilizadas para avaliar controladores. Na \textit{Mario AI Competition}, por exemplo, o progresso realizado pelo agente no ambiente e a conclusão dos níveis foram utilizados entre os critérios de avaliação dos controladores participantes (TOGELIUS; KARAKOVSKIY; BAUMGARTEN, 2010).
+
+Neste trabalho, o processo evolutivo e o desempenho dos agentes são analisados por meio das seguintes métricas:
+
+\begin{itemize}
+	
+	\item \textbf{Melhor \textit{fitness} da geração:} corresponde ao maior valor de aptidão obtido entre os indivíduos avaliados em determinada geração, permitindo acompanhar o desempenho da melhor solução encontrada ao longo do processo evolutivo.
+	
+	\item \textbf{\textit{Fitness} médio e desvio padrão:} representam, respectivamente, o desempenho médio da população e a dispersão dos valores de aptidão entre seus indivíduos. Essas medidas permitem analisar se melhorias observadas estão restritas a poucos indivíduos ou se também ocorrem na população de maneira mais ampla.
+	
+	\item \textbf{Quantidade de espécies:} representa o número de grupos formados pelo mecanismo de especiação do NEAT em cada geração. Essa informação permite acompanhar a organização da população em conjuntos de indivíduos geneticamente semelhantes durante o processo evolutivo (STANLEY; MIIKKULAINEN, 2002).
+	
+	\item \textbf{Complexidade estrutural da rede:} analisada por meio da quantidade de nós e conexões presentes no melhor genoma de cada geração. Essa métrica permite observar alterações estruturais decorrentes do processo de complexificação característico do NEAT (STANLEY; MIIKKULAINEN, 2002).
+	
+	\item \textbf{Progresso no ambiente:} corresponde ao avanço alcançado pelo agente ao longo da fase, permitindo comparar o desempenho dos indivíduos em relação ao objetivo de navegação estabelecido.
+	
+	\item \textbf{Conclusão da fase:} representa o atendimento do objetivo final do cenário experimental, sendo utilizada para identificar indivíduos capazes de completar integralmente a fase avaliada.
+	
+	\item \textbf{Tempo de processamento por geração:} corresponde ao tempo necessário para avaliar uma geração completa de indivíduos, permitindo acompanhar o custo computacional associado ao treinamento.
+	
+\end{itemize}
+
+A análise conjunta dessas métricas permite avaliar diferentes aspectos do processo experimental. Enquanto os valores de \textit{fitness} representam o desempenho utilizado pelo algoritmo evolutivo durante a seleção, as métricas de espécies, nós e conexões permitem observar características da evolução estrutural da população. Por sua vez, o progresso no ambiente e a conclusão da fase fornecem medidas diretamente relacionadas à tarefa executada pelo agente. Dessa forma, os resultados podem ser analisados sem depender exclusivamente de um único valor de \textit{fitness}.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \begin{figure}[h]
+% 	\centering
+% 	\includegraphics[width=.5\textwidth]{kdd2}
+% 	\caption{Etapas do processo de KDD}
+% 	\fonte{Adaptado de \citeonline{han}}
+% 	\label{kdd-fig}
+% \end{figure}
+
+
+% \begin{enumerate}
+% 	\item \textit{Data cleaning} (Limpeza de dados);
+% 	\item \textit{Data integration} (Integração de dados);
+% 	\item \textit{Data selection} (Seleção de dados);
+% 	\item \textit{Data transformation} (Transformação de dados);
+% 	\item \textit{Data mining} (Mineração de dados);
+% 	\item \textit{Pattern evaluation} (Avaliação de padrões);
+% 	\item \textit{Knowledge presentation} (Apresentação de conhecimento).
+% \end{enumerate}
+
+% A norma prevê a utilização de listas como alíneas, mas uma lista pode ser configurada para utilizar números arábicos da seguinte forma. Importante que a lista seja colocada entre chaves, para não alterar a configuração do restante do documento.
+
+% {
+% \setlist[enumerate,1]{label=\textbf{\arabic*)}}
+% \begin{enumerate}
+%     \item \textit{Data cleaning} (Limpeza de dados);
+%     \item \textit{Data integration} (Integração de dados);
+%     \item \textit{Data selection} (Seleção de dados);
+%     \item \textit{Data transformation} (Transformação de dados);
+%     \item \textit{Data mining} (Mineração de dados);
+%     \item \textit{Pattern evaluation} (Avaliação de padrões);
+%     \item \textit{Knowledge presentation} (Apresentação de conhecimento).
+% \end{enumerate}
+% }
+
+% É importante notar que algum dos processos acontecem na mesma etapa: Limpeza e integração; Seleção e transformação; Avaliação e apresentação.
+
+% De acordo com \apudonline{brachman}{fayyad2}, as etapas são interativas ....
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ---

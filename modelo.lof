@@ -1,0 +1,26 @@
+\babel@toc {brazil}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Cena de \textit {Super Mario Bros.} ilustrando a interação do personagem com elementos do cenário e um inimigo.}}{19}{figure.caption.12}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Exemplo de arquitetura de uma Rede Neural Artificial multicamada do tipo \textit {feed-forward}.}}{23}{figure.caption.13}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Diagrama de atividades do processo de treinamento neuroevolutivo do agente.}}{45}{figure.caption.15}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Diagrama de classes dos componentes de percepção e registro de métricas do protótipo.}}{47}{figure.caption.16}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Diagrama de sequência da avaliação de um genoma durante o treinamento.}}{48}{figure.caption.17}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Agente do EXP-001 bloqueado diante de um obstáculo no cenário.}}{61}{figure.caption.21}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Execução do agente e representação espacial utilizada no EXP-003.}}{62}{figure.caption.22}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Evolução do \textit {fitness} durante o EXP-003.}}{63}{figure.caption.23}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Evolução do \textit {fitness} durante o EXP-003-PROLONGADO-150.}}{64}{figure.caption.24}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Evolução da quantidade de espécies durante o EXP-004.}}{67}{figure.caption.26}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Evolução da quantidade de espécies durante o EXP-005.}}{68}{figure.caption.27}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Evolução do \textit {fitness} durante o EXP-005.}}{69}{figure.caption.28}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Agentes dos EXP-003 e EXP-005 bloqueados pelo mesmo obstáculo.}}{70}{figure.caption.29}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Evolução do \textit {fitness} durante o EXP-006.}}{72}{figure.caption.30}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Evolução do \textit {fitness} durante o EXP-006-PROLONGADO-150.}}{73}{figure.caption.31}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Evolução do \textit {fitness} durante o EXP-007.}}{74}{figure.caption.32}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Evolução do \textit {fitness} durante o EXP-007-PROLONGADO-150.}}{75}{figure.caption.33}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Causa da eliminação do agente no treinamento EXP-007-PROLONGADO.}}{75}{figure.caption.34}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Evolução do \textit {fitness} durante o EXP-008.}}{77}{figure.caption.35}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Evolução do \textit {fitness} durante o EXP-008-PROLONGADO.}}{77}{figure.caption.36}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Comparação entre as representações espaciais de $5 \times 5$ e $13 \times 13$ posições.}}{81}{figure.caption.38}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Correspondência entre a visualização do ambiente e a representação numérica fornecida ao agente.}}{82}{figure.caption.39}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Evolução do \textit {fitness} no trecho final do EXP-012.}}{84}{figure.caption.40}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Evolução da quantidade de espécies no trecho final do EXP-012.}}{85}{figure.caption.41}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Complexidade estrutural dos melhores genomas no trecho final do EXP-012.}}{86}{figure.caption.42}%

@@ -1,0 +1,43 @@
+LINKS PARA DOWNLOAD DAS REFERÊNCIAS
+
+Referências incluídas ou utilizadas na fundamentação teórica
+
+1. RUMELHART, David E.; HINTON, Geoffrey E.; WILLIAMS, Ronald J. Learning representations by back-propagating errors. Nature, 1986.
+PDF público:
+https://sabiod.lis-lab.fr/pub/Hinton_etal_inNature1986_backprop.pdf
+Página oficial/DOI:
+https://www.nature.com/articles/323533a0
+
+2. TOGELIUS, Julian; KARAKOVSKIY, Sergey; BAUMGARTEN, Robin. The 2009 Mario AI Competition. IEEE Congress on Evolutionary Computation, 2010.
+PDF público:
+http://julian.togelius.com/mariocompetition2009/GIC2009Competition.pdf
+DOI e registro bibliográfico:
+https://doi.org/10.1109/CEC.2010.5586133
+
+3. STANLEY, Kenneth O.; MIIKKULAINEN, Risto. Evolving Neural Networks through Augmenting Topologies. Evolutionary Computation, 2002.
+PDF público:
+https://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf
+
+4. ELMAN, Jeffrey L. Finding Structure in Time. Cognitive Science, 1990.
+Página oficial/DOI:
+https://doi.org/10.1207/s15516709cog1402_1
+
+5. GALVÁN, Edgar; MOONEY, Peter. Neuroevolution in Deep Neural Networks: Current Trends and Future Challenges. IEEE Transactions on Artificial Intelligence, 2021.
+PDF público em repositório aberto:
+https://arxiv.org/pdf/2006.05483
+DOI:
+https://doi.org/10.1109/TAI.2021.3067574
+
+6. SUTTON, Richard S.; BARTO, Andrew G. Reinforcement Learning: An Introduction. 2. ed., 2018.
+Página pública dos autores:
+http://incompleteideas.net/book/the-book-2nd.html
+
+7. Documentação da implementação NEAT-Python utilizada como apoio técnico.
+Documentação pública:
+https://neat-python.readthedocs.io/en/stable/
+
+Observações:
+- As obras de Wazlawick (2020) e Sampieri, Collado e Lucio (2013) foram incluídas como referências metodológicas, mas não foi localizado um PDF público e legal de acesso aberto para elas.
+- A referência de Kauten (2018) corresponde ao repositório público do ambiente gym-super-mario-bros:
+https://github.com/Kautenja/gym-super-mario-bros
+- Confirmar com a instituição se há acesso institucional às obras protegidas por direitos autorais antes de anexá-las ao trabalho.

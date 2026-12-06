@@ -1,0 +1,2509 @@
+\chapter{ANÁLISE DOS RESULTADOS}
+\label{cap:analise_resultados}
+
+Este capítulo apresenta e discute os resultados obtidos durante os
+experimentos realizados com o agente autônomo desenvolvido. A análise
+considera tanto os dados quantitativos registrados durante o processo de
+neuroevolução quanto o comportamento observado durante a execução dos
+melhores genomas obtidos.
+
+O desenvolvimento experimental ocorreu de forma incremental. A partir de
+uma configuração inicial, as limitações identificadas no comportamento dos
+agentes orientaram as alterações realizadas nos experimentos posteriores.
+Foram investigadas modificações relacionadas à percepção do ambiente, aos
+parâmetros do algoritmo NEAT, à função de \textit{fitness} e à arquitetura
+utilizada para o controle do personagem.
+
+Dessa forma, os resultados não são analisados apenas de maneira isolada,
+mas também considerando a evolução das soluções ao longo da sequência
+experimental. Como diferentes estratégias de recompensa foram avaliadas
+durante o desenvolvimento, os valores absolutos de \textit{fitness}
+obtidos em configurações distintas nem sempre são diretamente comparáveis.
+Por esse motivo, a interpretação considera também indicadores comuns entre
+os experimentos, como o progresso horizontal alcançado, a capacidade de
+superar obstáculos e a conclusão da fase, além do comportamento observado
+durante a execução dos agentes.
+
+\section{Métricas de Avaliação}
+\label{sec:metricas_avaliacao}
+
+Para acompanhar o processo de neuroevolução, foi implementado um mecanismo
+de coleta automática de métricas ao final de cada geração. Os dados foram
+armazenados em arquivos estruturados, permitindo acompanhar a evolução das
+populações ao longo do treinamento e posteriormente gerar representações
+gráficas dos experimentos.
+
+As métricas registradas automaticamente foram:
+
+\begin{itemize}
+	
+	\item \textbf{Melhor \textit{fitness}:} corresponde ao maior valor de
+	aptidão obtido por um indivíduo em determinada geração. Essa métrica
+	permite acompanhar o desempenho da melhor solução encontrada naquela
+	geração;
+	
+	\item \textbf{\textit{Fitness} médio:} representa a média dos valores
+	de aptidão dos indivíduos avaliados em uma geração. Diferentemente do
+	melhor \textit{fitness}, essa métrica permite observar o desempenho da
+	população como um todo;
+	
+	\item \textbf{Desvio padrão do \textit{fitness}:} representa a dispersão
+	dos valores de aptidão da população em determinada geração, permitindo
+	observar o grau de variação de desempenho entre os indivíduos;
+	
+	\item \textbf{Quantidade de espécies:} representa o número de grupos de
+	genomas geneticamente semelhantes mantidos pelo mecanismo de especiação
+	do NEAT em determinada geração;
+	
+	\item \textbf{Quantidade de nós do melhor genoma:} corresponde à
+	quantidade de nós armazenados na estrutura do genoma com maior
+	\textit{fitness} da geração;
+	
+	\item \textbf{Quantidade de conexões do melhor genoma:} corresponde ao
+	número de conexões existentes na estrutura do genoma com maior
+	\textit{fitness} da geração;
+	
+	\item \textbf{Tempo de geração:} corresponde ao tempo necessário para
+	avaliar os indivíduos e realizar o processamento associado a uma
+	geração do algoritmo evolutivo.
+	
+\end{itemize}
+
+As métricas de nós e conexões foram registradas a partir do melhor genoma
+de cada geração. Portanto, os valores apresentados nos gráficos não
+representam necessariamente a evolução de uma única rede neural ao longo
+do treinamento, pois o melhor indivíduo pode mudar de uma geração para
+outra.
+
+No caso da quantidade de nós, o valor registrado corresponde aos nós
+representados internamente pelo genoma do NEAT. Dessa forma, os 169 valores
+de entrada utilizados na configuração final não são somados diretamente a
+essa métrica e, por isso, o gráfico de complexidade pode apresentar uma
+quantidade de nós inferior a 169.
+
+Embora diversas métricas tenham sido armazenadas durante os experimentos,
+a análise apresentada neste capítulo concentra-se principalmente no melhor
+\textit{fitness}, no \textit{fitness} médio, na quantidade de espécies e
+na quantidade de nós e conexões dos melhores genomas.
+
+Também foram consideradas informações relacionadas ao desempenho do agente
+durante a execução, como a maior posição horizontal alcançada, a ocorrência
+de morte, situações de estagnação e a conclusão da fase.
+
+Além da análise numérica, os melhores genomas de cada experimento foram
+executados com renderização gráfica. Essa etapa permitiu observar
+comportamentos que não são facilmente identificados apenas pelas métricas,
+como colisões com inimigos, dificuldade para superar obstáculos, períodos
+sem avanço e repetição de determinadas ações.
+
+
+\section{Estratégia Experimental}
+\label{sec:estrategia_experimental}
+
+Os experimentos foram conduzidos de maneira incremental. Inicialmente foi
+estabelecida uma configuração de referência, utilizada como linha de base
+para identificação das primeiras limitações do agente. A partir dos
+comportamentos observados, novas configurações foram avaliadas alterando
+aspectos específicos do sistema.
+
+Sempre que possível, os demais componentes foram mantidos constantes entre
+experimentos consecutivos, permitindo avaliar de forma mais isolada o efeito
+da alteração introduzida.
+
+As modificações investigadas durante o desenvolvimento podem ser agrupadas
+em cinco categorias principais:
+
+\begin{itemize}
+	
+	\item melhoria da percepção espacial do ambiente;
+	
+	\item ajuste do mecanismo de especiação do algoritmo NEAT;
+	
+	\item identificação e penalização de situações de estagnação;
+	
+	\item fornecimento de informações adicionais relacionadas à interação
+	com inimigos e ao histórico de ações;
+	
+	\item modificação da função de \textit{fitness} e da arquitetura utilizada
+	pelo agente.
+	
+\end{itemize}
+
+Em determinados experimentos, o treinamento também foi prolongado a partir
+de um \textit{checkpoint} previamente salvo. Nesses casos, a população e seu
+estado evolutivo foram preservados, permitindo avaliar se um maior número de
+gerações seria suficiente para superar a limitação observada, sem introduzir
+uma nova modificação na configuração.
+
+A sequência experimental possui caráter exploratório e incremental. Portanto,
+nem todas as configurações constituem comparações controladas entre uma única
+variável. Essa característica torna-se especialmente relevante na
+configuração final, na qual diferentes componentes foram modificados
+simultaneamente.
+
+
+\section{Visão Geral dos Experimentos}
+\label{sec:visao_geral_experimentos}
+
+As Tabelas~\ref{tab:experimentos_parte1} e
+\ref{tab:experimentos_parte2} apresentam uma síntese da sequência experimental
+realizada durante o desenvolvimento do agente. Cada configuração foi definida
+a partir das limitações ou comportamentos identificados nos experimentos
+anteriores.
+
+
+\begin{table}[H]
+	\centering
+	\caption{Síntese dos experimentos realizados -- parte 1.}
+	\label{tab:experimentos_parte1}
+	
+	\begin{tabular}{|p{2.5cm}|p{4cm}|p{6.5cm}|}
+		\hline
+		\textbf{Experimento} &
+		\textbf{Principal alteração} &
+		\textbf{Resultado observado} \\
+		\hline
+		
+		EXP-001 &
+		Configuração inicial &
+		O agente apresentou progressão básica, porém permaneceu bloqueado
+		diante de um cano. \\
+		\hline
+		
+		EXP-002 &
+		Avaliação paralela &
+		A avaliação dos genomas passou a ser realizada paralelamente,
+		mantendo a limitação relacionada à percepção dos obstáculos. \\
+		\hline
+		
+		EXP-003 &
+		Percepção espacial $5 \times 5$ &
+		A representação espacial permitiu ao agente superar os canos e
+		alcançar regiões anteriormente não atingidas. \\
+		\hline
+		
+		EXP-003-PROLONGADO-150 &
+		Continuação do treinamento &
+		Após 150 gerações adicionais, o agente superou canos e buracos,
+		alcançando uma região próxima ao final da fase. \\
+		\hline
+		
+		EXP-004 &
+		Ajuste do limiar de especiação &
+		A redução do \textit{compatibility threshold} para 2,5 não foi
+		suficiente para produzir múltiplas espécies. \\
+		\hline
+		
+		EXP-005 &
+		Redução do \textit{compatibility threshold} para 1,5 &
+		A configuração permitiu a coexistência de múltiplas espécies,
+		aumentando a diversidade evolutiva da população. \\
+		\hline
+		
+		EXP-005-PROLONGADO-150 &
+		Continuação do EXP-005 &
+		O treinamento prolongado aumentou o melhor \textit{fitness}, porém
+		o agente voltou a apresentar bloqueio próximo às estruturas elevadas. \\
+		\hline
+		
+	\end{tabular}
+	
+	\fonte{Elaborado pelo autor.}
+\end{table}
+
+
+\begin{table}[H]
+	\centering
+	\caption{Síntese dos experimentos realizados -- parte 2.}
+	\label{tab:experimentos_parte2}
+	
+	\begin{tabular}{|p{2.5cm}|p{4cm}|p{6.5cm}|}
+		\hline
+		\textbf{Experimento} &
+		\textbf{Principal alteração} &
+		\textbf{Resultado observado} \\
+		\hline
+		
+		EXP-006 &
+		Inclusão de informação de estagnação &
+		Foi adicionada uma informação indicando o tempo sem novo progresso
+		horizontal, porém o problema de estagnação não foi completamente
+		eliminado. \\
+		\hline
+		
+		EXP-006-PROLONGADO-150 &
+		Continuação do EXP-006 &
+		O treinamento prolongado aumentou o melhor \textit{fitness}, porém o
+		agente voltou a apresentar estagnação na região das estruturas. \\
+		\hline
+		
+		EXP-007 &
+		Penalização de estagnação &
+		Foi introduzida uma penalização após períodos prolongados sem
+		progresso, aumentando a pressão seletiva contra comportamentos
+		estagnados. \\
+		\hline
+		
+		EXP-007-PROLONGADO-150 &
+		Continuação do EXP-007 &
+		O bloqueio característico das estruturas não foi reproduzido na
+		avaliação realizada, porém permaneceram falhas de temporização diante
+		de inimigos. \\
+		\hline
+		
+		EXP-008 &
+		Informações de aproximação de inimigos &
+		O agente apresentou algumas evasões corretas, porém o comportamento
+		permaneceu inconsistente em determinadas interações. \\
+		\hline
+		
+		EXP-008-PROLONGADO-150 &
+		Continuação do EXP-008 &
+		O melhor \textit{fitness} aumentou, porém o agente voltou a ficar
+		bloqueado na região das estruturas elevadas. \\
+		\hline
+		
+		EXP-009 &
+		Alteração da recompensa de progresso &
+		O treinamento apresentou evolução inicial seguida por um platô, e o
+		melhor indivíduo realizou um salto antecipado antes de cair em um
+		buraco. \\
+		\hline
+		
+		EXP-010 &
+		Função de \textit{fitness} híbrida &
+		A função combinou progresso máximo, progresso incremental e
+		penalização por estagnação. O agente alcançou regiões mais avançadas,
+		porém não concluiu a fase. \\
+		\hline
+		
+		EXP-011 &
+		Informação sobre a ação anterior &
+		Foi investigada a utilização da ação anteriormente executada como
+		entrada adicional da rede, mas o agente ainda não concluiu a fase. \\
+		\hline
+		
+		EXP-012 &
+		Nova representação espacial e arquitetura neural &
+		A nova configuração produziu um agente capaz de concluir a fase
+		utilizada como cenário experimental. \\
+		\hline
+		
+	\end{tabular}
+	
+	\fonte{Elaborado pelo autor.}
+\end{table}
+
+
+\section{Evolução Experimental}
+\label{sec:evolucao_experimental}
+
+
+\subsection{Percepção do Ambiente e Superação de Obstáculos}
+\label{subsec:percepcao_obstaculos}
+
+Os primeiros experimentos foram utilizados para identificar as limitações
+iniciais do agente e verificar quais informações seriam necessárias para que
+o processo neuroevolutivo produzisse comportamentos capazes de avançar pelo
+cenário.
+
+No EXP-001 foi utilizada a configuração inicial do agente. Durante a
+avaliação visual, observou-se que o personagem conseguia realizar progressão
+horizontal, porém permanecia bloqueado diante de um cano. Esse comportamento
+indicou que as informações fornecidas à rede eram suficientes para produzir
+movimentação básica, mas ainda não permitiam uma percepção adequada da
+geometria dos obstáculos presentes no cenário.
+
+A Figura~\ref{fig:exp001_bloqueio} apresenta o ponto do cenário no qual o
+melhor agente do EXP-001 permaneceu bloqueado durante a execução.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Imagens/exp1.png}
+	\caption{Agente do EXP-001 bloqueado diante de um obstáculo no cenário.}
+	\label{fig:exp001_bloqueio}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+No EXP-002 foi introduzida a avaliação paralela dos genomas. Essa alteração
+teve como finalidade principal reduzir o custo computacional do processo de
+treinamento, permitindo que diferentes indivíduos fossem avaliados
+simultaneamente.
+
+Como nenhuma nova informação relacionada à percepção do cenário foi
+introduzida, a limitação comportamental permaneceu. O melhor indivíduo
+atingiu valor de \textit{fitness} igual a 760 e alcançou a posição horizontal
+$X=900$, mas continuou apresentando dificuldade para superar os obstáculos
+estáticos existentes no percurso.
+
+A partir desse resultado, passou-se a investigar a hipótese de que o agente
+necessitava de uma representação espacial explícita da região localizada ao
+seu redor. No EXP-003 foi, portanto, introduzida uma matriz espacial de
+$5 \times 5$ posições.
+
+A Figura~\ref{fig:exp003_percepcao} apresenta um exemplo da execução do
+agente no EXP-003 e a representação espacial utilizada para fornecer
+informações sobre os elementos localizados ao seu redor.
+
+\begin{figure}[H]
+	\centering
+	
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Imagens/exp3.png}
+		\caption{Agente durante a execução do EXP-003.}
+		\label{fig:exp3_agente}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Imagens/matriz-5.png}
+		\caption{Representação espacial de $5 \times 5$ posições.}
+		\label{fig:exp3_matriz5}
+	\end{subfigure}
+	
+	\caption{Execução do agente e representação espacial utilizada no EXP-003.}
+	\label{fig:exp003_percepcao}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Essa matriz acrescentou 25 valores às entradas da rede neural, aumentando a
+quantidade total de entradas de 37 para 62. A nova representação permitiu
+informar à rede a presença ou ausência de elementos sólidos nas proximidades
+do personagem.
+
+A alteração produziu uma mudança significativa no comportamento observado.
+O melhor indivíduo do EXP-003 atingiu valor de \textit{fitness} igual a
+1293 e alcançou a posição horizontal $X=1433$. Em comparação com o EXP-002,
+que havia alcançado $X=900$, ocorreu um avanço de 533 unidades de posição
+horizontal, correspondente a aproximadamente 59,2\%.
+
+Além do aumento quantitativo, ocorreu uma mudança no tipo de obstáculo que
+limitava o agente. Os canos deixaram de representar o principal ponto de
+bloqueio, e o melhor indivíduo passou a realizar saltos capazes de superar
+essas estruturas.
+
+Durante a avaliação visual, o agente conseguiu avançar significativamente
+além da região atingida nos experimentos anteriores, porém posteriormente
+caiu em um buraco. Dessa forma, a principal limitação deixou de ser a
+incapacidade de superar canos e passou a estar relacionada à navegação em
+regiões com ausência de solo.
+
+A Figura~\ref{fig:fitness_exp003} apresenta a evolução do
+\textit{fitness} durante as 50 gerações do EXP-003.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp003/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} durante o EXP-003.}
+	\label{fig:fitness_exp003}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Observa-se que o melhor \textit{fitness} permaneceu próximo de 860 durante
+grande parte das primeiras gerações, apresentando apenas pequenas melhorias
+nesse período. Próximo da geração 18, o melhor indivíduo apresentou uma
+pequena evolução, permanecendo novamente em um período prolongado de
+estabilidade.
+
+A mudança mais expressiva ocorreu próximo da geração 41, quando o melhor
+\textit{fitness} apresentou um salto para aproximadamente 1280. Nas
+gerações finais ocorreu uma nova melhoria, fazendo com que o experimento
+terminasse com melhor \textit{fitness} igual a 1293.
+
+A curva correspondente ao \textit{fitness} médio apresenta comportamento
+diferente. Embora exista uma tendência de aumento em relação às primeiras
+gerações, os valores apresentam oscilações durante todo o treinamento,
+permanecendo significativamente abaixo do melhor indivíduo encontrado.
+
+Essa diferença indica que o surgimento de um genoma de maior desempenho
+não provocou uma melhoria equivalente e imediata em toda a população.
+Enquanto determinados indivíduos desenvolveram estratégias capazes de
+avançar significativamente mais pelo cenário, grande parte da população
+continuou apresentando resultados inferiores.
+
+A análise quantitativa também deve ser considerada juntamente com a
+avaliação visual. O melhor agente do EXP-003 conseguiu superar os canos
+que haviam limitado os experimentos anteriores e alcançou a posição
+horizontal $X=1433$, porém posteriormente caiu em um buraco. Assim, a
+melhoria observada no \textit{fitness} esteve associada a uma mudança
+efetiva na capacidade do agente de navegar pelo cenário.
+
+Como a matriz espacial já representava a presença e a ausência de solo,
+optou-se por não adicionar imediatamente um sensor específico para buracos.
+Em vez disso, foi investigado se um maior número de gerações permitiria ao
+processo evolutivo desenvolver estratégias capazes de utilizar melhor as
+informações já disponíveis.
+
+Para isso, o treinamento foi retomado a partir do \textit{checkpoint} final
+do EXP-003. A população não foi reiniciada, sendo preservados os genomas,
+o estado evolutivo e os demais parâmetros utilizados anteriormente.
+
+Foram executadas 150 gerações adicionais, fazendo com que o experimento
+atingisse um total de 200 gerações.
+
+A Figura~\ref{fig:fitness_exp003_prolongado} apresenta a evolução do
+\textit{fitness} durante essa continuação do treinamento.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp003-prolongado/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} durante o
+		EXP-003-PROLONGADO-150.}
+	\label{fig:fitness_exp003_prolongado}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+No início do treinamento prolongado, o melhor \textit{fitness} permaneceu
+praticamente estável em aproximadamente 1293 durante dezenas de gerações.
+Esse comportamento caracteriza um período de platô evolutivo, no qual os
+novos indivíduos produzidos não conseguiam superar o melhor desempenho já
+obtido.
+
+Por volta das gerações 105 e 110 surgiram novos indivíduos capazes de
+superar esse valor, elevando o melhor \textit{fitness} para aproximadamente
+1380.
+
+Poucas gerações depois ocorreu uma melhoria mais expressiva, com o melhor
+valor aumentando para aproximadamente 1800. Após uma pequena evolução
+adicional, o processo apresentou um novo salto próximo da geração 130,
+quando o melhor \textit{fitness} atingiu 2186.
+
+A partir desse ponto, o melhor valor permaneceu estável até o encerramento
+da geração 200.
+
+A curva do \textit{fitness} médio também apresentou uma evolução ao longo
+do treinamento. Nas primeiras gerações da continuação, a média da população
+permaneceu predominantemente entre aproximadamente 350 e 450 pontos. Em
+gerações posteriores, passou a oscilar com maior frequência entre
+aproximadamente 500 e 700 pontos.
+
+O resultado final do treinamento prolongado foi um melhor \textit{fitness}
+igual a 2186. Em relação ao valor de 1293 obtido após as primeiras 50
+gerações, ocorreu um aumento de 893 pontos, equivalente a aproximadamente
+69,1\%.
+
+A avaliação visual mostrou que o novo agente conseguiu superar não apenas os
+canos, mas também o buraco que havia limitado o EXP-003 original. O personagem
+avançou até uma região próxima ao final da fase.
+
+Esse resultado é particularmente relevante porque nenhuma nova informação
+sensorial foi adicionada entre o EXP-003 e seu treinamento prolongado. A
+função de \textit{fitness}, as ações disponíveis e a representação espacial
+foram mantidas, sendo alterado apenas o orçamento evolutivo.
+
+Dessa forma, o experimento mostra que um platô temporário não implica
+necessariamente que a população tenha esgotado sua capacidade de exploração.
+Mesmo após dezenas de gerações sem melhoria do melhor indivíduo, novas
+variações genéticas foram capazes de produzir soluções superiores.
+
+Apesar do avanço, um novo padrão de falha foi identificado próximo às
+estruturas elevadas da região final do cenário. Após determinadas
+aterrissagens, o agente podia permanecer em uma posição desfavorável e
+continuar executando ações sem conseguir aumentar sua posição horizontal.
+
+A Tabela~\ref{tab:evolucao_percepcao} resume os principais resultados dessa
+primeira etapa experimental.
+
+\begin{table}[H]
+	\centering
+	\caption{Evolução dos experimentos iniciais de percepção.}
+	\label{tab:evolucao_percepcao}
+	
+	\begin{tabular}{|p{4cm}|p{2cm}|p{2.5cm}|p{5cm}|}
+		\hline
+		\textbf{Experimento} &
+		\textbf{Inputs} &
+		\textbf{Melhor fitness} &
+		\textbf{Resultado observado} \\
+		\hline
+		
+		EXP-002 &
+		37 &
+		760 &
+		Avançou até $X=900$, permanecendo limitado pelos obstáculos
+		estáticos do cenário. \\
+		\hline
+		
+		EXP-003 &
+		62 &
+		1293 &
+		A representação espacial permitiu superar os canos, porém o agente
+		posteriormente caiu em um buraco. \\
+		\hline
+		
+		EXP-003-PROLONGADO-150 &
+		62 &
+		2186 &
+		Com o aumento do número de gerações, o agente superou canos e
+		buracos e alcançou uma região próxima ao final da fase. \\
+		\hline
+		
+	\end{tabular}
+	
+	\fonte{Elaborado pelo autor.}
+\end{table}
+
+Os resultados dessa primeira etapa indicam que a representação sensorial
+possui influência direta sobre os comportamentos que podem surgir durante
+o processo neuroevolutivo. A introdução da matriz espacial permitiu ao
+agente interpretar melhor a geometria do cenário e desenvolver estratégias
+que não haviam surgido com a representação anterior.
+
+Também foi observado que o aumento do número de gerações pode permitir a
+superação de determinadas limitações sem que seja necessário modificar
+imediatamente os sensores ou a arquitetura do agente. Entretanto, o novo
+comportamento de estagnação identificado próximo às estruturas elevadas
+indicou que outras características do processo evolutivo deveriam ser
+investigadas nas etapas seguintes.
+
+
+\subsection{Especiação e Diversidade Evolutiva}
+\label{subsec:especiacao_diversidade}
+
+Após os experimentos relacionados à percepção espacial, passou-se a
+investigar a influência do mecanismo de especiação do NEAT sobre o processo
+evolutivo. Até esse momento, apesar das mutações e alterações estruturais
+produzidas nos genomas, a população permanecia concentrada em uma única
+espécie.
+
+A especiação é utilizada pelo NEAT para agrupar indivíduos geneticamente
+semelhantes. Esse mecanismo permite que diferentes estruturas evoluam em
+paralelo, reduzindo a competição direta entre genomas estruturalmente
+distintos durante seus estágios iniciais de evolução.
+
+Um dos principais parâmetros responsáveis por esse agrupamento é o
+\textit{compatibility threshold}. Esse valor estabelece o limite utilizado
+para determinar se dois genomas são suficientemente semelhantes para
+pertencer à mesma espécie.
+
+No EXP-004 foi realizada uma primeira tentativa de aumentar a diversidade
+da população. O valor do \textit{compatibility threshold}, anteriormente
+igual a 3,0, foi reduzido para 2,5. A hipótese era de que um limiar menor
+tornaria o processo de agrupamento mais sensível às diferenças existentes
+entre os genomas, favorecendo a formação de novas espécies.
+
+\begin{lstlisting}[
+	style=codigo,
+	caption={Configuração do limiar de compatibilidade genética para especiação no algoritmo NEAT modificada para 2.5},
+		label={cod:configuracao_threshold_25}
+	]
+	[DefaultSpeciesSet]
+	
+	compatibility_threshold = 2.5
+	
+\end{lstlisting}
+
+
+Entretanto, conforme apresentado na
+Figura~\ref{fig:species_exp004}, a alteração não foi suficiente para
+produzir o efeito esperado.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp004/species_evolution.png}
+	\caption{Evolução da quantidade de espécies durante o EXP-004.}
+	\label{fig:species_exp004}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Observa-se que a quantidade de espécies permaneceu constante e igual a
+uma durante todas as 50 gerações do experimento. Dessa forma, apesar da
+redução do limiar de compatibilidade, todos os indivíduos continuaram
+sendo considerados suficientemente semelhantes para permanecer no mesmo
+grupo evolutivo.
+
+O EXP-004 atingiu melhor \textit{fitness} igual a 1293, mas não cumpriu o
+objetivo principal dessa etapa, que era aumentar a diversidade de espécies
+da população. Esse resultado indicou que uma redução adicional do limiar
+de compatibilidade deveria ser investigada.
+
+No EXP-005, portanto, o \textit{compatibility threshold} foi reduzido de
+2,5 para 1,5, enquanto os demais componentes principais da configuração
+foram mantidos. O valor de \textit{species elitism} foi mantido em 1.
+
+\begin{lstlisting}[
+	style=codigo,
+	caption={Configuração do limiar de compatibilidade genética para especiação no algoritmo NEAT modificada para 1.5},
+		label={cod:configuracao_threshold_15}
+	]
+[DefaultSpeciesSet]
+
+compatibility_threshold = 1.5
+
+\end{lstlisting}
+
+
+A redução tornou o critério de compatibilidade mais restritivo, fazendo
+com que indivíduos geneticamente mais distantes fossem separados em
+espécies distintas.
+
+O efeito dessa modificação pode ser observado na
+Figura~\ref{fig:species_exp005}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp005/species_evolution.png}
+	\caption{Evolução da quantidade de espécies durante o EXP-005.}
+	\label{fig:species_exp005}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+No registro gráfico utilizado nesta análise, a população inicia com uma
+única espécie e rapidamente passa a apresentar diferentes grupos
+evolutivos. Durante as primeiras gerações, a quantidade aumenta para três
+espécies e posteriormente atinge quatro espécies simultâneas.
+
+Ao longo do treinamento, a quantidade de espécies variou principalmente
+entre três e quatro. Em determinados períodos uma das linhagens deixou de
+estar presente, reduzindo temporariamente a quantidade de espécies, enquanto
+posteriormente a população voltou a apresentar quatro grupos distintos. Ao
+término das 50 gerações, três espécies permaneciam na população.
+
+Essa variação demonstra que as espécies não são estruturas necessariamente
+permanentes. Durante o processo evolutivo, determinadas linhagens podem
+desaparecer, enquanto diferenças genéticas existentes na população podem
+levar à formação ou manutenção de outros grupos.
+
+É importante destacar que uma quantidade maior de espécies não significa
+automaticamente melhor desempenho. A principal função da especiação é
+preservar diversidade genética e permitir que diferentes soluções sejam
+exploradas simultaneamente. Por esse motivo, o gráfico de espécies deve
+ser interpretado em conjunto com as métricas de desempenho.
+
+A Figura~\ref{fig:fitness_exp005} apresenta a evolução do
+\textit{fitness} durante o mesmo experimento.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp005/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} durante o EXP-005.}
+	\label{fig:fitness_exp005}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+O treinamento iniciou com melhor \textit{fitness} igual a 858. Nas
+primeiras gerações foram observadas melhorias relativamente pequenas,
+até que o melhor valor alcançou aproximadamente 988 na geração 12 e
+989 na geração 15.
+
+Uma mudança mais expressiva ocorreu na geração 17, quando um novo indivíduo
+atingiu \textit{fitness} igual a 1381. Esse valor permaneceu praticamente
+estável durante várias gerações, sendo seguido por uma pequena melhoria
+para 1384 e, posteriormente, por um novo salto para 1661 na geração 30.
+
+O melhor resultado do experimento surgiu próximo ao final do treinamento,
+na geração 48, quando o \textit{fitness} atingiu 1815.
+
+A curva de \textit{fitness} médio também apresentou crescimento ao longo
+das gerações. Embora tenham ocorrido oscilações, observa-se que a média da
+população aumentou quando comparada às primeiras gerações. Ainda assim,
+permaneceu consideravelmente abaixo dos melhores indivíduos encontrados.
+
+Como a função de \textit{fitness} e os principais componentes da
+configuração foram mantidos entre os EXP-004 e EXP-005, a comparação entre
+essas duas execuções é mais direta. Após 50 gerações, o melhor
+\textit{fitness} passou de 1293 para 1815, correspondendo a uma diferença
+de 522 pontos, ou aproximadamente 40,4\%.
+
+Além da diferença quantitativa, a avaliação visual do melhor indivíduo do
+EXP-005 apresentou progressão mais consistente que a observada no EXP-004.
+O agente conseguiu avançar pelo cenário e reagir aos obstáculos utilizando
+a representação espacial disponível, embora ainda não tenha concluído a
+fase.
+
+Os resultados fornecem evidência de que a redução do
+\textit{compatibility threshold} para 1,5 alterou efetivamente a dinâmica
+de especiação da população. Diferentes linhagens passaram a coexistir e
+indivíduos pertencentes a diferentes espécies permaneceram competitivos ao
+longo do treinamento.
+
+Entretanto, os resultados de uma única execução não permitem afirmar que
+o valor 1,5 seja universalmente superior. O processo evolutivo possui
+componentes estocásticos e o resultado observado corresponde às condições
+experimentais utilizadas neste trabalho.
+
+Considerando o resultado obtido após 50 gerações, o EXP-005 foi então
+prolongado por mais 150 gerações, preservando a população existente e a
+configuração de especiação utilizada.
+
+Ao final das 200 gerações totais, o melhor \textit{fitness} aumentou de
+1815 para 2186. Entretanto, durante a avaliação visual, o melhor indivíduo
+voltou a apresentar o padrão de bloqueio por estagnação próximo às estruturas 
+elevadas observado anteriormente no EXP-003-PROLONGADO-150.
+
+\begin{figure}[H]
+	\centering
+	
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Imagens/mario-entre-escadas.png}
+		\caption{Agente do EXP-003.}
+		\label{fig:exp3_agente_estagnado_escadas}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Imagens/mario-entre-escadas.png}
+		\caption{Agente do EXP-003}
+		\label{fig:exp5_agente_estagnado_escadas}
+	\end{subfigure}
+	
+	\caption{Agentes dos EXP-003 e EXP-005 bloqueados pelo mesmo obstáculo.}
+	\label{fig:exp003_exp005_estagnacao}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Assim, nesta execução, a maior diversidade evolutiva coexistiu com uma
+evolução inicial mais favorável, mas não foi suficiente, isoladamente,
+para eliminar o principal gargalo comportamental observado nas regiões
+finais da fase.
+
+Os experimentos de especiação indicaram, portanto, que a configuração dos
+parâmetros do NEAT influencia a diversidade da população e a exploração de
+diferentes soluções. A repetição do mesmo padrão de falha após o treinamento
+prolongado, contudo, sugeriu que a limitação existente não estava relacionada
+apenas à diversidade genética, motivando a investigação de outros fatores nos
+experimentos seguintes.
+
+
+\subsection{Estagnação e Interação com Inimigos}
+\label{subsec:estagnacao_inimigos}
+
+Após os experimentos relacionados à percepção espacial e à especiação,
+o agente passou a alcançar regiões mais avançadas da fase. Entretanto,
+a avaliação visual dos melhores indivíduos revelou uma limitação recorrente:
+em determinadas situações, principalmente nas proximidades de estruturas
+elevadas, o personagem continuava executando ações sem conseguir aumentar
+sua posição horizontal.
+
+Esse comportamento foi caracterizado como estagnação, pois o agente
+permanecia interagindo com o ambiente sem superar a maior posição horizontal
+anteriormente alcançada. Embora a matriz espacial de $5 \times 5$ fornecesse
+informações sobre a geometria do cenário, a rede neural não recebia uma
+indicação explícita sobre o período transcorrido sem novo progresso.
+
+Diante dessa limitação, o EXP-006 investigou a hipótese de que essa
+informação poderia auxiliar o processo neuroevolutivo. Para isso, foi
+introduzida uma entrada adicional denominada \textit{stagnation\_ratio},
+responsável por representar, de forma normalizada, a duração de um período
+sem avanço em relação à maior posição horizontal já atingida pelo agente.
+
+O cálculo desse indicador foi implementado por meio de um método que
+acompanha a maior coordenada horizontal registrada e contabiliza os passos
+consecutivos nos quais ela não é superada. O
+Código~\ref{cod:stagnation_ratio} apresenta a implementação utilizada.
+
+\begin{lstlisting}[
+	style=codigo,
+	caption={Cálculo do indicador normalizado de estagnação do agente},
+	label={cod:stagnation_ratio}
+	]
+	def _stagnation_ratio(self, info: dict, mario_x: int) -> float:
+	current_x = int(info.get("x_pos", mario_x))
+	if self.max_x_seen is None or current_x > self.max_x_seen:
+	self.max_x_seen = current_x
+	self.steps_without_progress = 0
+	else:
+	self.steps_without_progress += 1
+	return float(
+	np.clip(self.steps_without_progress / MAX_STAGNATION_STEPS, 0.0, 1.0)
+	)
+\end{lstlisting}
+
+Inicialmente, o método obtém a posição horizontal atual do personagem por
+meio da informação \texttt{x\_pos}, utilizando \texttt{mario\_x} como valor
+alternativo caso essa informação não esteja disponível. Em seguida, compara
+a coordenada obtida com a maior posição já registrada em
+\texttt{max\_x\_seen}. Quando uma nova posição máxima é alcançada, essa
+referência é atualizada e o contador \texttt{steps\_without\_progress} é
+reiniciado. Caso contrário, o contador é incrementado.
+
+Portanto, o indicador não mede a ausência absoluta de movimento, mas a
+ausência de progresso em relação à maior coordenada horizontal previamente
+atingida. Assim, deslocamentos para trás ou movimentos que não ultrapassem
+a posição máxima anterior também são contabilizados como passos sem novo
+progresso.
+
+Para tornar o valor adequado à utilização como entrada da rede neural, o
+contador é dividido pela constante \texttt{MAX\_STAGNATION\_STEPS} e
+limitado ao intervalo de 0 a 1 pela função \texttt{np.clip()}. Dessa forma,
+o valor 0 corresponde ao instante em que uma nova posição máxima é atingida,
+enquanto valores crescentes indicam períodos mais longos sem progresso.
+Quando o número de passos alcança ou ultrapassa o limite definido, o
+indicador assume o valor máximo de 1.
+
+A inclusão do \textit{stagnation\_ratio} elevou a quantidade de entradas
+da rede neural de 62 para 63, mantendo-se a matriz espacial de
+$5 \times 5$, as ações disponíveis e os demais componentes principais da
+configuração. É importante destacar que essa entrada não determina qual
+ação deve ser executada nem altera diretamente a função de
+\textit{fitness}: ela apenas disponibiliza à rede uma informação adicional
+sobre o histórico de progresso do agente.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp006/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} durante o EXP-006.}
+	\label{fig:fitness_exp006}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Nas primeiras 50 gerações do EXP-006, o melhor indivíduo atingiu
+\textit{fitness} igual a 1816. A avaliação visual demonstrou boa progressão
+pelo cenário, porém a execução terminou após uma interação inadequada com
+um inimigo.
+
+Como a nova informação ainda poderia exigir um período maior de evolução
+para ser utilizada adequadamente, o treinamento foi prolongado por mais
+150 gerações, totalizando 200 gerações. 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp006-prolongado/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} durante o EXP-006-PROLONGADO-150.}
+	\label{fig:fitness_exp006-prolongado}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+
+No EXP-006-PROLONGADO-150, o melhor
+\textit{fitness} aumentou de 1816 para 2188. Apesar da melhoria
+quantitativa, a avaliação visual mostrou novamente um comportamento de
+estagnação em uma região semelhante àquela observada anteriormente.
+
+Esse resultado evidenciou uma distinção importante: fornecer à rede uma
+informação sobre a estagnação não garante que o processo evolutivo
+desenvolva uma estratégia capaz de evitá-la. Embora o agente passasse a
+receber um indicador de ausência de progresso, ainda não existia uma
+penalização específica na função de avaliação para desfavorecer períodos
+prolongados de estagnação.
+
+A partir dessa observação, o EXP-007 manteve a configuração sensorial de
+63 entradas, incluindo o \textit{stagnation\_ratio}, e passou a considerar
+explicitamente a condição de estagnação na função de \textit{fitness}. O
+sensor \textit{stagnation\_ratio} fornecia à rede uma informação normalizada
+sobre a quantidade de passos transcorridos sem superar a maior posição
+horizontal alcançada.
+
+A estagnação era identificada pelo contador
+\texttt{stagnation\_frames}. Sempre que o personagem alcançava uma nova
+posição horizontal máxima, esse contador era reiniciado. Caso contrário, seu
+valor era incrementado. Quando o contador atingia o limite definido por
+\texttt{MAX\_STAGNATION\_FRAMES}, o indivíduo era classificado como
+\texttt{stuck} e o episódio era encerrado:
+
+\begin{lstlisting}[style=codigo]
+	stuck = (
+	stagnation_frames
+	>= MAX_STAGNATION_FRAMES
+	)
+\end{lstlisting}
+
+Após a avaliação do indivíduo, a função
+\texttt{calculate\_fitness} aplicava uma penalização fixa de 100 pontos
+quando a condição \texttt{stuck} era verdadeira. Essa penalização era
+definida pela constante \texttt{STUCK\_PENALTY}:
+
+\begin{lstlisting}[style=codigo]
+	STUCK_PENALTY = 100.0
+	
+	if stuck:
+	fitness -= STUCK_PENALTY
+\end{lstlisting}
+
+Dessa forma, o \textit{stagnation\_ratio} e a penalização por estagnação
+representavam mecanismos distintos. O primeiro correspondia a uma entrada
+sensorial normalizada disponibilizada à rede neural, enquanto o segundo
+modificava diretamente o valor final de \textit{fitness}. Na configuração
+descrita, quando o contador de estagnação atingia o limite de 180 frames, o
+episódio era encerrado e uma redução fixa de 100 pontos era aplicada ao valor
+de \textit{fitness}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp-007/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} durante o EXP-007.}
+	\label{fig:fitness_exp007}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+
+O EXP-007 atingiu melhor \textit{fitness} igual a 1818 após 50 gerações.
+Embora o valor fosse numericamente próximo ao obtido no EXP-006, a
+modificação na função de avaliação impede que essa proximidade seja
+interpretada, isoladamente, como equivalência de desempenho. Por esse
+motivo, a análise também considerou os comportamentos observados durante
+a execução dos melhores indivíduos.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp007-prolongado/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} durante o EXP-007-PROLONGADO-150.}
+	\label{fig:fitness_exp007_prolongado}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+O treinamento foi prolongado por mais 150 gerações. No
+EXP-007-PROLONGADO-150, o melhor \textit{fitness} atingiu 1883,55. O
+aumento em relação às primeiras 50 gerações foi relativamente pequeno.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Imagens/mario-goomba.png}
+	\caption{Causa da eliminação do agente no treinamento EXP-007-PROLONGADO.}
+	\label{fig:fitness_exp007-prolongado}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+A principal limitação observada passou a estar relacionada à interação com
+inimigos. Em determinado trecho, o agente realizou uma transição para uma
+região mais baixa do cenário e, ao atingir o solo, um Goomba já se
+encontrava tão próximo que uma nova ação de salto não foi executada
+a tempo. Como consequência, ocorreu uma colisão e o personagem
+morreu.
+
+Esse comportamento indicou que, embora a penalização por estagnação
+modificasse a pressão seletiva, a temporização das ações diante de ameaças
+móveis ainda apresentava limitações.
+
+Diante disso, o EXP-008 investigou a hipótese de que a rede neural poderia
+se beneficiar de informações mais explícitas sobre o risco de aproximação
+dos inimigos. Para isso, foi acrescentada uma variável denominada
+\textit{approach\_risk} ao vetor de características de cada inimigo
+observado.
+
+O valor foi calculado a partir da distância horizontal entre o personagem e
+o inimigo, bem como da velocidade relativa entre ambos. Quando não era
+identificada uma aproximação, o risco recebia o valor zero. Nos casos em que
+o movimento relativo indicava uma possível aproximação, era estimado o tempo
+necessário para que a distância horizontal fosse percorrida. Esse valor era
+normalizado considerando um horizonte de 60 unidades e limitado ao intervalo
+de 0 a 1:
+
+\begin{lstlisting}[style=codigo]
+	relative_velocity = enemy_vx - mario_vx
+	
+	if dx * relative_velocity >= 0:
+	return 0.0
+	
+	estimated_time = abs(dx) / abs(relative_velocity)
+	
+	return np.clip(
+	1.0 - estimated_time / APPROACH_HORIZON,
+	0.0,
+	1.0,
+	)
+\end{lstlisting}
+
+Assim, valores próximos de 0 representavam situações sem aproximação
+identificada, enquanto valores próximos de 1 indicavam uma aproximação
+potencialmente mais perigosa. Essa medida não correspondia a um tempo físico
+exato até uma colisão, mas funcionava como uma heurística normalizada para
+fornecer à rede uma informação adicional sobre a relação entre o personagem
+e os inimigos presentes no cenário.
+
+A inclusão dessa informação aumentou de 63 para 68 o número de entradas da
+rede neural, pois cada inimigo passou a ser representado por sete valores
+em vez de seis.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp008/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} durante o EXP-008.}
+	\label{fig:fitness_exp008}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Após 50 gerações, o EXP-008 atingiu melhor \textit{fitness} igual a
+1635,50. Durante a avaliação visual, foram observadas situações nas quais
+o agente realizou saltos adequados e conseguiu evitar alguns inimigos.
+Entretanto, esse comportamento não ocorreu de forma consistente ao longo
+de toda a execução. Em outro momento, o agente continuou avançando em
+direção a um inimigo e acabou colidindo com ele.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp008-prolongado/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} durante o EXP-008-PROLONGADO.}
+	\label{fig:fitness_exp008-prolongado}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Por esse motivo, a população foi novamente submetida a um treinamento
+prolongado, com 150 gerações adicionais. No EXP-008-PROLONGADO-150, o
+melhor \textit{fitness} aumentou de 1635,50 para 2086,65. Apesar do
+crescimento quantitativo, a avaliação visual revelou que o agente
+permaneceu bloqueado no início da região das estruturas e escadas.
+
+Esse resultado reforçou uma conclusão importante da sequência
+experimental: um aumento no valor de \textit{fitness} não representa
+necessariamente uma melhoria equivalente na qualidade do comportamento
+observado. Da mesma forma, a inclusão progressiva de informações
+sensoriais não garantiu, isoladamente, o desenvolvimento de uma estratégia
+mais robusta. A configuração passou de 62 entradas no EXP-005 para 63 no
+EXP-006 e, posteriormente, para 68 no EXP-008, mas ainda foram observados
+comportamentos limitantes.
+
+A Tabela~\ref{tab:estagnacao_inimigos} sintetiza os resultados dos três
+experimentos e de suas respectivas continuações, considerando 50 e 200
+gerações de treinamento.
+
+\begin{table}[H]
+	\centering
+	\caption{Síntese dos experimentos de estagnação e interação com inimigos.}
+	\label{tab:estagnacao_inimigos}
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{2.3cm}|p{1.8cm}|p{3.8cm}|p{6.1cm}|}
+		\hline
+		\textbf{Experimento} &
+		\textbf{Entradas} &
+		\textbf{Melhor \textit{fitness} (50 / 200 gerações)} &
+		\textbf{Resultado observado} \\
+		\hline
+		EXP-006 & 63 & 1816 / 2188 &
+		O indicador informou a ausência de progresso, mas não impediu a
+		recorrência da estagnação. \\
+		\hline
+		EXP-007 & 63 & 1818 / 1883,55 &
+		O bloqueio nas estruturas não foi reproduzido na avaliação
+		prolongada; persistiram falhas diante de inimigos. \\
+		\hline
+		EXP-008 & 68 & 1635,50 / 2086,65 &
+		Houve evasões pontuais, mas o comportamento permaneceu
+		inconsistente e a estagnação voltou a ocorrer. \\
+		\hline
+\end{tabular}
+	\fonte{Elaborado pelo autor.}
+\end{table}
+
+A sequência formada pelos EXP-006, EXP-007 e EXP-008 apresentou avanços
+importantes na investigação das limitações comportamentais do agente.
+Embora nenhum desses experimentos tenha produzido uma política
+completamente robusta, os treinamentos permitiram alcançar regiões mais
+avançadas do cenário e contribuíram para a identificação mais precisa dos
+problemas ainda existentes.
+
+Inicialmente, o EXP-006 avaliou a inclusão do sensor
+\textit{stagnation\_ratio}, que fornecia à rede uma informação explícita
+sobre a ausência de progresso horizontal. Apesar de o agente passar a
+receber essa informação, a estagnação continuou sendo observada em
+determinados trechos. Esse resultado indicou que a disponibilização de um
+novo sensor, isoladamente, não garantia que a rede desenvolvesse uma
+estratégia adequada de recuperação.
+
+Em seguida, o EXP-007 investigou a aplicação de uma penalização por
+estagnação na função de \textit{fitness}. Essa alteração diferenciou a
+informação fornecida à rede da pressão seletiva utilizada durante a
+evolução. O treinamento apresentou desempenho semelhante ao EXP-006 em
+termos de \textit{fitness}, e a avaliação do melhor indivíduo prolongado
+não reproduziu exatamente o bloqueio observado anteriormente. Entretanto,
+permaneceram limitações relacionadas à temporização das ações, especialmente
+nas interações com inimigos.
+
+Por fim, o EXP-008 acrescentou a variável \textit{approach\_risk}, que
+fornecia uma estimativa heurística do risco de aproximação dos inimigos.
+Foram observadas algumas decisões adequadas de evasão, indicando que a
+informação adicional poderia ser utilizada pelo agente. Contudo, esse
+comportamento não se manteve de forma consistente ao longo da execução, e
+o agente ainda apresentou dificuldades de progressão em determinados
+trechos do cenário.
+
+A análise conjunta desses experimentos permitiu identificar uma nova
+limitação. Embora os agentes recebessem informações sobre os inimigos,
+essas informações eram obtidas dentro de uma representação espacial
+relativamente restrita. Dessa forma, o personagem podia identificar
+ameaças próximas, mas possuía uma capacidade limitada de antecipar
+obstáculos e inimigos localizados a uma distância maior.
+
+A partir dessa observação, formulou-se a hipótese de que a ampliação da
+matriz de percepção poderia fornecer um contexto espacial mais abrangente
+para a tomada de decisões. Em vez de apenas acrescentar sensores
+individuais, passou-se a investigar se uma região maior do cenário permitiria
+à rede neural antecipar situações de risco e planejar suas ações com maior
+antecedência.
+
+Assim, os EXP-006, EXP-007 e EXP-008 foram relevantes não apenas pelos
+resultados obtidos, mas também por evidenciarem progressivamente que o
+problema não estava relacionado somente à ausência de um sensor específico.
+Os experimentos seguintes passaram, portanto, a investigar uma representação
+espacial mais ampla, com o objetivo de melhorar a percepção dos inimigos,
+dos obstáculos e das regiões do cenário localizadas à frente do agente.
+
+
+Os EXP-009, EXP-010 e EXP-011 foram conduzidos como experimentos
+exploratórios adicionais. Embora tenham produzido alterações no comportamento
+do agente, nenhum deles resultou na conclusão da fase experimental. O EXP-009
+apresentou evolução inicial seguida por um platô, e o melhor indivíduo avaliado
+realizou um salto antecipado antes de cair em um buraco. O EXP-010, baseado em
+uma função de \textit{fitness} híbrida, permitiu alcançar regiões mais
+avançadas, mas também não produziu um agente capaz de concluir a fase. No
+EXP-011, investigou-se a inclusão da ação anteriormente executada como
+informação adicional, porém o resultado permaneceu insuficiente para atingir o
+objetivo final. Dessa forma, esses experimentos contribuíram para eliminar
+alternativas e orientar a definição da configuração consolidada do EXP-012,
+mas não foram selecionados como soluções finais.
+
+
+
+
+\subsection{Configuração Final e Conclusão da Fase}
+\label{subsec:configuracao_final}
+
+Ao longo do desenvolvimento experimental, foram investigadas
+diferentes estratégias para aprimorar o desempenho do agente,
+incluindo modificações na percepção espacial, nos parâmetros
+de especiação, na identificação de situações de estagnação
+e na interação com inimigos.
+
+Os resultados obtidos permitiram identificar limitações
+recorrentes no comportamento do personagem. Embora
+determinadas modificações tenham proporcionado avanços
+significativos, os agentes ainda apresentavam dificuldades
+para superar regiões específicas do cenário, impedindo
+a conclusão da fase.
+
+Diante dessas observações, optou-se por consolidar os
+conhecimentos adquiridos durante os experimentos
+anteriores em uma configuração final, denominada EXP-012.
+
+Diferentemente das etapas anteriores, nas quais eram
+investigadas alterações pontuais, essa configuração
+foi estruturada considerando conjuntamente as principais
+limitações identificadas ao longo do desenvolvimento.
+
+Uma das modificações mais relevantes consistiu na
+ampliação da percepção espacial do agente, buscando
+fornecer informações mais abrangentes sobre a
+distribuição dos obstáculos e inimigos presentes
+no ambiente.
+
+Além disso, os treinamentos prolongados realizados
+anteriormente demonstraram que períodos de estabilidade
+evolutiva não representavam necessariamente o esgotamento
+das possibilidades de melhoria da população.
+
+Com base nessas observações, decidiu-se destinar um
+orçamento evolutivo significativamente maior à
+configuração final, permitindo que o processo de
+neuroevolução explorasse novas soluções durante
+um número mais elevado de gerações.
+
+O objetivo do EXP-012 foi, portanto, avaliar se
+a combinação dos aprimoramentos desenvolvidos,
+associada a um treinamento mais extenso, seria
+capaz de produzir um agente que superasse as
+limitações observadas e concluísse a fase
+utilizada como cenário experimental.
+
+Uma das principais decisões foi ampliar a região do cenário representada
+nas entradas do agente. A Figura~\ref{fig:exp0012_percepcao} apresenta a
+comparação entre a matriz espacial empregada nos experimentos anteriores
+e a representação adotada no EXP-012.
+
+\begin{figure}[H]
+	\centering
+	
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Imagens/matriz-5.png}
+		\caption{Representação espacial de $5 \times 5$ posições.}
+		\label{fig:exp12_matriz5}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Imagens/matriz-13.png}
+		\caption{Representação espacial de $13 \times 13$ posições.}
+		\label{fig:exp12_matriz13}
+	\end{subfigure}
+	
+	\caption{Comparação entre as representações espaciais de $5 \times 5$ e $13 \times 13$ posições.}
+	\label{fig:exp0012_percepcao}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+A representação espacial anteriormente baseada em uma matriz de
+$5 \times 5$ posições foi ampliada para $13 \times 13$ posições. Com essa
+mudança, cada observação passou a reunir informações de uma região maior
+do cenário ao redor do personagem. O objetivo foi oferecer ao agente mais
+contexto sobre a distribuição dos obstáculos e a localização dos inimigos,
+especialmente em situações nas quais decisões tomadas com pouca antecedência
+haviam resultado em saltos inadequados, colisões ou quedas.
+
+Além da diferença de dimensão, a representação do EXP-012 passou a integrar
+os principais elementos do ambiente em uma mesma matriz. A
+Figura~\ref{fig:exp0012_dados_visao} relaciona a visualização do cenário
+com os dados espaciais fornecidos ao agente.
+
+\begin{figure}[H]
+	\centering
+	
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Imagens/visao-dados.png}
+		\caption{Representação visual do ambiente.}
+		\label{fig:exp12_visao}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Imagens/matriz-dados.png}
+		\caption{Representação espacial do ambiente.}
+		\label{fig:exp12_dados}
+	\end{subfigure}
+	
+	\caption{Correspondência entre a visualização do ambiente e a representação numérica fornecida ao agente.}
+	\label{fig:exp0012_dados_visao}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Na configuração final, elementos sólidos, espaços vazios e inimigos foram
+codificados em uma única representação espacial. Cada posição da matriz
+assume um valor discreto: $-1$ para inimigos, identificados em vermelho na
+visualização; $0$ para espaços vazios, apresentados em marrom-escuro; e $1$
+para elementos sólidos, apresentados em amarelo. A visualização permite
+relacionar os elementos do cenário aos valores numéricos efetivamente
+utilizados pelo agente.
+
+A matriz de $13 \times 13$ posições é convertida em um vetor de 169 valores,
+fornecido à rede neural como representação do estado observado. Dessa forma,
+a configuração final não correspondeu simplesmente à adição sucessiva de
+novos sensores à versão anterior: a percepção foi reorganizada para reunir
+as informações espaciais em uma única estrutura de entrada.
+
+A configuração utilizada no EXP-012 manteve sete saídas possíveis para a
+seleção das ações. Após uma decisão, a ação escolhida poderia ser mantida
+por até cinco quadros consecutivos antes de uma nova observação e inferência.
+A população também foi ampliada para 300 indivíduos, aumentando a quantidade
+de soluções candidatas avaliadas a cada geração.
+
+Outro aspecto central foi a definição de um orçamento evolutivo mais amplo.
+Nos experimentos iniciais, os treinamentos eram frequentemente avaliados
+após 50 gerações; em algumas configurações, foram realizadas continuações
+até 200 gerações, e o EXP-011 chegou a 300 gerações. Esses testes mostraram
+que períodos sem melhoria do melhor \textit{fitness} não significavam,
+necessariamente, que a população havia esgotado suas possibilidades de
+evolução. No EXP-003-PROLONGADO-150, por exemplo, a continuidade do
+treinamento permitiu superar limitações observadas nas primeiras 50 gerações,
+sem que novos sensores fossem acrescentados.
+
+Por esse motivo, decidiu-se permitir que a configuração consolidada do
+EXP-012 fosse treinada por um período substancialmente maior, em vez de
+encerrar sua avaliação após o mesmo número inicial de gerações utilizado
+nos primeiros testes. Essa decisão buscou ampliar as oportunidades para
+que novas combinações genéticas surgissem e fossem avaliadas, inclusive
+após eventuais platôs evolutivos. O treinamento prosseguiu até
+aproximadamente a geração 900, quando foi identificado um indivíduo capaz
+de concluir a fase.
+
+É importante distinguir o aumento do número de gerações do tempo disponível
+para cada execução individual: o orçamento maior correspondeu à continuidade
+do processo evolutivo, com avaliação de sucessivas populações, e não,
+necessariamente, à ampliação do tempo permitido para cada personagem
+percorrer a fase. Além disso, a opção por prolongar o treinamento não
+pressupunha que mais gerações garantiriam o sucesso; tratava-se de uma
+escolha experimental apoiada no comportamento observado nas etapas anteriores.
+
+Assim, o EXP-012 reuniu uma representação sensorial mais abrangente,
+modificações na configuração de execução e uma população maior, associadas
+a um treinamento prolongado. Como essas condições foram utilizadas em
+conjunto, o resultado deve ser interpretado como desempenho da configuração
+combinada, sem atribuir antecipadamente a conclusão da fase a um componente
+isolado.
+
+Os dados do EXP-012 foram registrados em etapas: a execução inicial contém
+as gerações iniciais até aproximadamente a geração 363, e a continuação foi
+retomada a partir da geração 360, prosseguindo até a geração 893. O gráfico
+apresentado a seguir concentra-se no trecho final da continuação, entre
+aproximadamente as gerações 360 e 900, por ser o intervalo em que ocorreu o
+salto final para o indivíduo capaz de concluir a fase. Essa escolha não
+indica ausência dos registros iniciais, mas delimita o recorte utilizado na
+figura para facilitar a visualização da evolução final.
+
+A Figura~\ref{fig:fitness_exp012} apresenta a evolução do
+\textit{fitness} nesse trecho do treinamento.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp012/fitness_evolution.png}
+	\caption{Evolução do \textit{fitness} no trecho final do EXP-012.}
+	\label{fig:fitness_exp012}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+No início do intervalo representado no gráfico, o melhor
+\textit{fitness} encontrava-se próximo de 2300. Durante várias gerações,
+esse valor permaneceu praticamente estável.
+
+Próximo da geração 500 ocorreu uma nova melhoria, elevando o melhor
+\textit{fitness} para aproximadamente 2800. Após esse avanço, observa-se
+um extenso período de estabilidade, durante o qual nenhum novo indivíduo
+foi capaz de superar significativamente o melhor desempenho já encontrado.
+
+Esse comportamento produziu um platô que permaneceu durante várias centenas
+de gerações.
+
+Entretanto, próximo ao final do intervalo representado, por volta da
+geração 900, ocorreu uma mudança expressiva. O melhor \textit{fitness}
+apresentou um salto para 13.121, correspondente ao indivíduo que concluiu a
+fase utilizada como cenário experimental.
+
+A diferença abrupta observada no gráfico está relacionada à conclusão da
+fase e ao bônus associado a essa condição na função de \textit{fitness}.
+Diferentemente das melhorias anteriores, que representavam principalmente
+maior progressão horizontal, esse salto corresponde à satisfação do
+principal objetivo definido para o agente.
+
+A execução visual do indivíduo foi utilizada como verificação qualitativa do
+resultado quantitativo. Nessa execução, o personagem percorreu a fase,
+superou os obstáculos encontrados durante o trajeto e alcançou a bandeira ao
+final do cenário. Essa observação não constitui, por si só, uma estimativa
+estatística da taxa de sucesso do agente em execuções independentes.
+
+Esse resultado representa uma diferença qualitativa em relação aos
+experimentos anteriores. Até então, os melhores agentes alcançavam regiões
+avançadas da fase, mas ainda apresentavam algum padrão de falha antes da
+conclusão.
+
+No EXP-012, o processo neuroevolutivo produziu pela primeira vez, dentro da
+sequência experimental apresentada neste trabalho, um indivíduo capaz de
+completar o objetivo definido para o cenário de treinamento.
+
+A curva de \textit{fitness} médio apresenta comportamento diferente do
+melhor indivíduo. Durante o intervalo observado, a média permaneceu
+predominantemente abaixo de 1000 pontos, apresentando oscilações ao longo
+das gerações.
+
+Mesmo na geração em que surgiu o indivíduo capaz de concluir a fase, não
+ocorreu aumento equivalente no valor médio da população. Isso mostra que a
+solução de alto desempenho surgiu como um indivíduo excepcional, sem que
+toda a população apresentasse imediatamente desempenho equivalente.
+
+Além do desempenho, foi analisada a quantidade de espécies mantidas pelo
+NEAT durante essa etapa. A Figura~\ref{fig:species_exp012} apresenta essa
+evolução.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp012/species_evolution.png}
+	\caption{Evolução da quantidade de espécies no trecho final do EXP-012.}
+	\label{fig:species_exp012}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+Ao contrário dos primeiros experimentos, nos quais a população chegou a
+permanecer concentrada em poucas espécies, o trecho analisado do EXP-012
+apresentou elevada diversidade evolutiva.
+
+A quantidade de espécies variou aproximadamente entre 13 e 31 ao longo das
+gerações representadas no gráfico. Na maior parte do período, a população
+permaneceu distribuída em mais de 20 espécies simultaneamente.
+
+As oscilações observadas representam a dinâmica do mecanismo de especiação
+do NEAT. Algumas linhagens podem deixar de permanecer competitivas, enquanto
+novas diferenças entre os genomas podem resultar na formação ou manutenção
+de outros grupos.
+
+Não existe uma relação direta segundo a qual uma quantidade maior de espécies
+necessariamente produza maior \textit{fitness}. Entretanto, a manutenção de
+diferentes linhagens permite que distintas regiões do espaço de soluções
+continuem sendo exploradas simultaneamente.
+
+Esse aspecto é relevante considerando o longo período de platô observado no
+gráfico de \textit{fitness}. Mesmo sem melhoria do melhor indivíduo durante
+centenas de gerações, a população manteve diversidade evolutiva e,
+posteriormente, surgiu um indivíduo capaz de concluir a fase.
+
+Também foi analisada a complexidade estrutural dos melhores genomas de cada
+geração. A Figura~\ref{fig:complexity_exp012} apresenta a quantidade de nós
+e conexões registrada para esses indivíduos.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]
+	{Graficos/exp012/network_complexity.png}
+	\caption{Complexidade estrutural dos melhores genomas no trecho final do EXP-012.}
+	\label{fig:complexity_exp012}
+	\fonte{Elaborado pelo autor.}
+\end{figure}
+
+A quantidade de nós e conexões permaneceu relativamente estável durante a
+maior parte do intervalo analisado. Foram observadas pequenas alterações
+estruturais, mas não ocorreu crescimento contínuo da complexidade registrada
+para os melhores genomas.
+
+A quantidade de conexões permaneceu próxima de 1200 no início do intervalo
+e apresentou pequenas reduções ao longo das gerações. A quantidade de nós
+também apresentou variações discretas.
+
+É importante observar que essas métricas são obtidas a partir do
+melhor genoma de cada geração. Portanto, o gráfico não representa
+necessariamente a evolução contínua de uma única rede neural ao longo de
+todo o treinamento.
+
+Além disso, a quantidade de nós apresentada corresponde à contagem registrada
+na estrutura do genoma pelo mecanismo de métricas. Ela não corresponde à
+quantidade de valores existentes no vetor de entrada e, portanto, não deve
+ser comparada diretamente aos 169 valores da representação sensorial.
+
+O melhor indivíduo de uma determinada geração pode pertencer a uma linhagem
+diferente daquela que produziu o melhor indivíduo da geração seguinte.
+Consequentemente, reduções na quantidade de nós ou conexões não significam
+necessariamente redução da capacidade comportamental do agente.
+
+Os resultados mostram que o aumento do desempenho não esteve associado a um
+crescimento contínuo da quantidade de elementos estruturais registrados no
+melhor genoma. O processo evolutivo também modifica pesos, conexões e
+topologias, podendo selecionar diferentes estruturas de acordo com o
+desempenho obtido no ambiente.
+
+A Tabela~\ref{tab:configuracao_final} sintetiza as principais características
+da configuração final.
+
+\begin{table}[H]
+	\centering
+	\caption{Principais características da configuração final do agente.}
+	\label{tab:configuracao_final}
+	
+	\begin{tabular}{|p{5cm}|p{8.5cm}|}
+		\hline
+		\textbf{Característica} &
+		\textbf{Configuração} \\
+		\hline
+		
+		Representação espacial &
+		Matriz $13 \times 13$, contendo informações sobre elementos sólidos,
+		espaços vazios e inimigos. \\
+		\hline
+		
+		Quantidade de entradas &
+		169 valores. \\
+		\hline
+		
+		Arquitetura neural &
+		Rede neural recorrente evoluída pelo NEAT. \\
+		\hline
+		
+		Quantidade de saídas &
+		7 ações disponíveis. \\
+		\hline
+		
+		População &
+		300 indivíduos. \\
+		\hline
+		
+		Execução da ação &
+		Uma mesma decisão pode ser mantida por até cinco quadros
+		consecutivos. \\
+		\hline
+		
+		Resultado final &
+		O agente conseguiu alcançar a bandeira e concluir a fase utilizada
+		como cenário experimental. \\
+		\hline
+		
+	\end{tabular}
+	
+	\fonte{Elaborado pelo autor.}
+\end{table}
+
+A comparação com os experimentos anteriores evidencia que a configuração
+final foi construída a partir de uma sequência de observações e ajustes.
+Nos primeiros testes, a limitação mais evidente estava associada à
+identificação e à superação dos obstáculos; posteriormente, foram
+investigadas questões de diversidade evolutiva, estagnação, interação com
+inimigos e definição de recompensas. No EXP-012, os conhecimentos obtidos
+nessas etapas orientaram uma reformulação mais ampla da percepção e das
+condições de treinamento.
+
+O resultado também reforça a importância de considerar o orçamento
+evolutivo na interpretação de um experimento com NEAT. Após várias centenas
+de gerações com períodos prolongados de estabilidade do melhor
+\textit{fitness}, surgiu um indivíduo capaz de cumprir o objetivo da fase.
+Essa observação é coerente com os resultados dos treinamentos prolongados
+anteriores, mas não significa que a simples continuidade do treinamento
+sempre produzirá uma solução.
+
+Também não é possível determinar qual característica específica foi
+responsável pelo sucesso. A representação espacial, a configuração de
+execução, o tamanho da população e outros componentes do agente foram
+utilizados em conjunto, juntamente com um número maior de gerações. Sem
+experimentos adicionais que isolem essas variáveis, a conclusão sustentada
+pelos resultados é que a combinação avaliada no EXP-012 produziu um agente
+capaz de alcançar a bandeira e concluir a fase utilizada neste trabalho.
+
+Por fim, o resultado demonstra a resolução do cenário experimental utilizado,
+mas não comprova que a estratégia obtida seja igualmente eficaz em outras
+fases do jogo ou sob condições não avaliadas. Essa distinção delimita o
+alcance da conclusão e preserva o caráter exploratório da investigação.
+
+
+\section{Síntese dos Resultados}
+\label{sec:sintese_resultados}
+
+A sequência experimental realizada permitiu acompanhar a evolução
+do agente autônomo desde uma configuração inicial, que apresentava
+dificuldades para superar obstáculos básicos, até a obtenção de
+um indivíduo capaz de concluir a fase utilizada como cenário
+experimental.
+
+Ao longo do desenvolvimento, diferentes limitações foram
+identificadas por meio da análise das métricas de treinamento
+e da observação visual dos melhores indivíduos. Essas
+observações orientaram as modificações realizadas,
+permitindo investigar aspectos relacionados à percepção
+espacial, à diversidade evolutiva, à estagnação e à
+interação com os elementos do ambiente.
+
+Uma das primeiras contribuições observadas foi a importância
+da representação espacial fornecida à rede neural. Nos
+experimentos iniciais, o agente conseguia executar ações de
+movimentação, porém apresentava dificuldades para interpretar
+adequadamente a disposição dos obstáculos.
+
+A introdução da matriz espacial de $5 \times 5$ posições
+no EXP-003 representou uma melhoria importante nesse
+aspecto. A nova representação permitiu que o processo
+neuroevolutivo produzisse indivíduos capazes de superar
+os canos que anteriormente impediam a progressão,
+possibilitando o avanço até regiões mais distantes da fase.
+
+Outro resultado relevante foi observado durante os
+treinamentos prolongados. No EXP-003-PROLONGADO-150,
+a continuidade do processo evolutivo permitiu que o
+agente superasse obstáculos que ainda limitavam a
+configuração original, mesmo sem modificações nos
+sensores, nas ações disponíveis ou na função de
+\textit{fitness}.
+
+Essa observação demonstrou que períodos de estabilidade
+do melhor desempenho não significavam necessariamente
+o esgotamento das possibilidades evolutivas da população.
+Em determinadas situações, novas combinações genéticas
+produziram melhorias após várias gerações sem avanços
+significativos.
+
+Os experimentos relacionados à especiação também
+contribuíram para a compreensão do processo evolutivo.
+A redução do parâmetro \textit{compatibility threshold}
+para 1,5 permitiu a formação e a manutenção de múltiplas
+espécies, favorecendo a coexistência de diferentes
+linhagens durante o treinamento.
+
+Entretanto, embora essa modificação tenha alterado
+a organização da população, a maior quantidade de
+espécies não foi suficiente, isoladamente, para
+eliminar os comportamentos limitantes observados
+nas regiões mais avançadas do cenário.
+
+Posteriormente, os experimentos relacionados à
+estagnação e à interação com inimigos investigaram
+a inclusão de informações adicionais e modificações
+nos critérios de avaliação dos indivíduos.
+
+O indicador \textit{stagnation\_ratio} passou a fornecer
+à rede neural informações sobre períodos sem novo
+progresso horizontal, enquanto a penalização por
+estagnação buscou desfavorecer indivíduos que
+permanecessem bloqueados durante a execução.
+
+Também foram investigadas informações relacionadas
+à aproximação dos inimigos, buscando auxiliar
+a identificação de situações potencialmente perigosas.
+
+Embora essas alterações tenham contribuído para
+a investigação das limitações comportamentais,
+nenhuma das configurações avaliadas nessa etapa
+foi capaz de concluir a fase.
+
+Os resultados indicaram que a inclusão sucessiva
+de informações sensoriais ou a modificação isolada
+de parâmetros não garantia, necessariamente,
+a obtenção de uma estratégia de navegação
+consistente ao longo de todo o cenário.
+
+Diante das observações acumuladas, o EXP-012 foi
+desenvolvido como uma etapa de consolidação dos
+conhecimentos adquiridos durante o processo experimental.
+
+A configuração final passou a utilizar uma
+representação espacial de $13 \times 13$ posições,
+integrando informações sobre elementos sólidos,
+espaços vazios e inimigos em uma matriz composta
+por 169 valores de entrada.
+
+A ampliação da região observada buscou oferecer
+ao agente uma representação mais abrangente do
+ambiente, especialmente em situações que exigiam
+a antecipação de obstáculos e ameaças presentes
+no percurso.
+
+Além da reorganização da percepção espacial,
+a população foi ampliada para 300 indivíduos
+e foi adotado um orçamento evolutivo
+consideravelmente maior.
+
+Essa decisão foi fundamentada nos resultados
+dos experimentos prolongados anteriores,
+nos quais períodos sem melhoria do melhor
+\textit{fitness} foram posteriormente
+superados pelo surgimento de indivíduos
+com desempenho superior.
+
+Dessa forma, a configuração final foi submetida
+a um treinamento mais extenso, permitindo
+que o processo evolutivo continuasse explorando
+novas soluções mesmo após períodos prolongados
+de estabilidade.
+
+Durante o trecho final do EXP-012, foi observado
+um extenso platô evolutivo, no qual o melhor
+\textit{fitness} permaneceu praticamente
+constante durante várias centenas de gerações.
+
+Entretanto, próximo da geração 900, surgiu
+um indivíduo com \textit{fitness} igual a
+13.121, cujo comportamento foi posteriormente
+examinado por meio de uma execução visual.
+
+O agente conseguiu percorrer o cenário,
+superar os obstáculos encontrados e alcançar
+a bandeira, concluindo a fase utilizada
+como ambiente experimental.
+
+Esse resultado representou a principal
+conquista do desenvolvimento, pois demonstrou
+que a configuração consolidada foi capaz
+de produzir, por meio do algoritmo NEAT,
+uma solução para o objetivo estabelecido.
+
+A Tabela~\ref{tab:sintese_etapas} apresenta
+uma síntese das principais etapas discutidas
+e dos resultados observados.
+
+\begin{table}[H]
+	\centering
+	\caption{Síntese das principais etapas da evolução experimental.}
+	\label{tab:sintese_etapas}
+	
+	\small
+	\renewcommand{\arraystretch}{1.3}
+	
+	\begin{tabular}{|p{3cm}|p{3cm}|p{7cm}|}
+		\hline
+		\textbf{Etapa} &
+		\textbf{Experimentos} &
+		\textbf{Resultado observado} \\
+		\hline
+		
+		Percepção espacial &
+		EXP-001 a EXP-003 &
+		A matriz $5 \times 5$ permitiu superar
+		obstáculos que anteriormente
+		limitavam o agente. \\
+		\hline
+		
+		Treinamento prolongado &
+		EXP-003-PROLONGADO-150 &
+		A continuidade da evolução produziu
+		melhorias mesmo sem alterações
+		na configuração. \\
+		\hline
+		
+		Especiação &
+		EXP-004 e EXP-005 &
+		O ajuste do limiar de compatibilidade
+		permitiu a manutenção de múltiplas
+		espécies durante o treinamento. \\
+		\hline
+		
+		Estagnação e inimigos &
+		EXP-006 a EXP-008 &
+		Foram investigados mecanismos
+		adicionais de percepção e
+		penalização, mas permaneceram
+		limitações comportamentais. \\
+		\hline
+		
+		Configuração final &
+		EXP-012 &
+		A consolidação dos aprimoramentos,
+		associada a um treinamento mais
+		extenso, produziu um indivíduo
+		capaz de concluir a fase. \\
+		\hline
+		
+	\end{tabular}
+	
+	\fonte{Elaborado pelo autor.}
+\end{table}
+
+De maneira geral, os resultados demonstraram
+que o desenvolvimento do agente ocorreu por
+meio de um processo incremental, no qual
+diferentes limitações foram identificadas
+e investigadas progressivamente.
+
+A análise também evidenciou a importância
+de considerar conjuntamente os indicadores
+quantitativos e o comportamento observado
+durante a execução dos indivíduos.
+
+Em diferentes momentos, melhorias no valor
+de \textit{fitness} não corresponderam
+necessariamente à obtenção de estratégias
+capazes de superar os obstáculos existentes
+no cenário.
+
+Por outro lado, a avaliação visual permitiu
+identificar mudanças comportamentais
+relevantes, como a superação de canos,
+a navegação sobre buracos e as dificuldades
+de interação com inimigos.
+
+O treinamento prolongado da configuração
+final também reforçou uma observação
+presente nos experimentos anteriores:
+a existência de um platô evolutivo
+não implica necessariamente que novas
+soluções não possam surgir.
+
+Entretanto, o sucesso do EXP-012 não pode
+ser atribuído exclusivamente ao aumento
+do número de gerações ou a uma modificação
+específica da configuração, uma vez que
+diferentes características foram
+utilizadas conjuntamente.
+
+O principal resultado do trabalho foi,
+portanto, a obtenção de um agente
+autônomo capaz de concluir a fase
+selecionada como cenário experimental.
+
+Esse resultado atende ao objetivo
+central do protótipo, demonstrando
+a aplicação do algoritmo NEAT na
+evolução de uma rede neural capaz
+de produzir decisões de navegação
+suficientes para resolver o ambiente
+avaliado.
+
+
+
+\section{Validação dos Objetivos Propostos}
+\label{sec:validacao_objetivos}
+
+Esta seção apresenta a verificação do atendimento aos objetivos estabelecidos
+para o desenvolvimento do protótipo, relacionando as atividades implementadas
+às evidências obtidas durante os experimentos. A avaliação considera tanto o
+funcionamento dos componentes do sistema quanto os resultados quantitativos e
+comportamentais discutidos no capítulo anterior.
+
+A validação foi realizada com base nas execuções do agente no ambiente
+\textit{Super Mario Bros.}, nos registros automáticos do treinamento e na
+observação do comportamento dos melhores genomas. Dessa forma, o atendimento
+aos objetivos é examinado dentro das condições específicas do cenário
+experimental utilizado, sem pressupor que os resultados se estendam a outras
+fases ou configurações do jogo.
+
+\subsection{Validação do Objetivo Geral}
+\label{subsec:validacao_objetivo_geral}
+
+O objetivo geral do trabalho consistiu em desenvolver e avaliar um agente
+autônomo baseado em uma rede neural recorrente, utilizando o algoritmo
+\textit{NeuroEvolution of Augmenting Topologies} (NEAT) para evoluir seus pesos
+e sua topologia, com o objetivo de navegar pelo ambiente do jogo
+\textit{Super Mario Bros.} e concluir a fase experimental.
+
+O desenvolvimento do protótipo permitiu estabelecer um processo completo de
+interação entre o agente e o jogo, envolvendo a obtenção de informações do
+ambiente, sua transformação em entradas numéricas, a seleção de ações por uma
+rede neural e a avaliação dos indivíduos por uma função de \textit{fitness}.
+O algoritmo NEAT foi utilizado para conduzir a evolução das redes ao longo de
+sucessivas gerações, com registro dos resultados e preservação dos estados
+de treinamento para análise posterior.
+
+A sequência experimental demonstrou avanços graduais na capacidade de
+navegação. Nos primeiros experimentos, o agente apresentava dificuldades para
+superar obstáculos estáticos. A inclusão de uma representação espacial e os
+ajustes posteriores permitiram alcançar regiões progressivamente mais
+avançadas, embora ainda fossem observadas situações de estagnação, colisões
+com inimigos e quedas em buracos.
+
+No EXP-012, a configuração consolidada, submetida a um treinamento mais
+extenso, produziu um indivíduo que alcançou a bandeira e concluiu a fase.
+O resultado foi identificado nos registros de \textit{fitness}, que apontaram
+o valor de 13.121, e foi examinado qualitativamente por meio da execução
+visual do indivíduo.
+Assim, considera-se que o objetivo geral foi atendido no âmbito do cenário
+experimental proposto, uma vez que o sistema desenvolvido produziu, sob as
+condições avaliadas, uma solução que realizou a tarefa estabelecida.
+
+Esse atendimento não deve ser interpretado como demonstração de desempenho
+máximo em sentido absoluto nem como garantia de que a mesma política seja
+eficaz em outras fases. A conclusão refere-se ao ambiente utilizado e ao
+melhor indivíduo obtido na sequência experimental.
+
+\subsection{Validação dos Objetivos Específicos}
+\label{subsec:validacao_objetivos_especificos}
+
+\subsubsection{Integração do ambiente de jogo ao protótipo}
+
+O primeiro objetivo específico previa integrar o ambiente do jogo
+\textit{Super Mario Bros.} ao protótipo, permitindo a obtenção de informações
+do cenário e a execução das ações selecionadas pelo agente.
+
+Esse objetivo foi atendido com a implementação do ciclo de interação entre o
+ambiente e o sistema de controle. Durante cada avaliação, o protótipo obtinha
+as informações necessárias sobre o estado do jogo, organizava esses dados
+para a tomada de decisão e encaminhava ao ambiente a ação escolhida pela rede
+neural. A execução repetida desse procedimento possibilitou avaliar os
+indivíduos ao longo das gerações.
+
+O funcionamento da integração foi observado desde os primeiros experimentos,
+nos quais o personagem já conseguia se deslocar, e permaneceu presente nas
+configurações posteriores. A realização de treinamentos prolongados, a coleta
+de métricas e a conclusão da fase no EXP-012 constituem evidências de que o
+fluxo de percepção, decisão e ação operou durante o processo experimental.
+
+\subsubsection{Desenvolvimento do sistema de percepção do ambiente}
+
+O segundo objetivo específico consistiu em desenvolver um mecanismo de
+percepção capaz de representar elementos do cenário e inimigos, fornecendo
+essas informações como entradas para a rede neural responsável pelas decisões
+do agente.
+
+Nos experimentos iniciais, a representação disponível não foi suficiente
+para favorecer a superação de determinados obstáculos. A introdução da matriz
+espacial de $5 \times 5$ posições, no EXP-003, acrescentou informações sobre
+a disposição dos elementos sólidos nas proximidades do personagem. Após essa
+modificação, o melhor indivíduo passou a superar canos que anteriormente
+limitavam a progressão.
+
+A percepção foi posteriormente investigada por meio de informações
+complementares sobre a ausência de progresso horizontal e a aproximação de
+inimigos. Essas alterações contribuíram para identificar limitações da
+representação sensorial, mas não resultaram, isoladamente, na conclusão da
+fase.
+
+Na configuração consolidada do EXP-012, foi utilizada uma matriz de
+$13 \times 13$ posições, convertida em um vetor com 169 entradas. Nessa
+representação, elementos sólidos, espaços vazios e inimigos foram integrados
+por meio de valores discretos. A implementação e a utilização dessa estrutura
+nas execuções do agente demonstram o atendimento ao objetivo de desenvolver
+um sistema de percepção do ambiente.
+
+\subsubsection{Implementação da neuroevolução com NEAT}
+
+O terceiro objetivo específico previa implementar o processo de neuroevolução
+utilizando o algoritmo NEAT, permitindo a evolução dos pesos das conexões e
+da topologia das Redes Neurais Artificiais de acordo com o desempenho obtido
+pelos indivíduos no ambiente.
+
+Esse objetivo foi atendido por meio da avaliação de populações de genomas,
+da atribuição de valores de \textit{fitness} e da aplicação do processo
+evolutivo ao longo das gerações. Os experimentos registraram a formação e a
+manutenção de espécies, bem como diferenças na quantidade de nós e conexões
+dos melhores genomas. Esses registros permitiram acompanhar tanto o
+desempenho quanto aspectos da estrutura das soluções selecionadas.
+
+Os EXP-004 e EXP-005, por exemplo, investigaram o efeito do parâmetro
+\textit{compatibility threshold} sobre a especiação. A redução do limiar
+para 1,5 resultou na coexistência de múltiplas espécies durante o
+experimento, demonstrando o funcionamento do mecanismo de agrupamento
+genético empregado pelo NEAT.
+
+Além disso, a continuidade de treinamentos a partir de \textit{checkpoints}
+e o surgimento de novos melhores indivíduos após períodos prolongados de
+estabilidade forneceram evidências do funcionamento do processo evolutivo.
+O sucesso observado no EXP-012 corresponde ao resultado de uma configuração
+obtida nesse processo, sem que seja possível atribuí-lo exclusivamente a
+uma alteração estrutural específica.
+
+\subsubsection{Avaliação do desempenho evolutivo e da conclusão da fase}
+
+O quarto objetivo específico previa avaliar o desempenho do processo
+evolutivo por meio de métricas quantitativas e verificar se o melhor
+indivíduo obtido seria capaz de concluir a fase utilizada no experimento.
+
+Para essa finalidade, foram registrados indicadores como o melhor
+\textit{fitness}, o \textit{fitness} médio da população, a quantidade de
+espécies, a quantidade de nós e conexões dos melhores genomas e o tempo de
+processamento das gerações. Esses dados possibilitaram construir gráficos e
+examinar tendências de melhoria, oscilações populacionais e períodos de
+estabilidade durante os treinamentos.
+
+A análise numérica foi complementada pela execução visual dos melhores
+indivíduos. Essa avaliação permitiu identificar dificuldades que não eram
+suficientemente evidentes a partir dos valores de \textit{fitness}, como
+saltos antecipados, colisões com inimigos e períodos sem progresso
+horizontal. Também permitiu confirmar comportamentos relevantes, incluindo
+a superação de canos e buracos.
+
+A verificação principal ocorreu no EXP-012, quando o melhor agente alcançou
+o objetivo final do cenário. Portanto, o objetivo de avaliação foi atendido:
+foram produzidos registros quantitativos para acompanhar a neuroevolução e
+foi verificada, por observação da execução, a capacidade do melhor indivíduo
+de concluir a fase. Ressalta-se que essa verificação não corresponde a uma
+estimativa estatística da taxa de sucesso em execuções independentes, que
+não foi estabelecida pelos experimentos apresentados.
+
+\subsection{Síntese da Validação}
+\label{subsec:sintese_validacao}
+
+A Tabela~\ref{tab:validacao_objetivos} relaciona os objetivos específicos às
+principais evidências apresentadas no trabalho.
+
+\begin{table}[H]
+	\centering
+	\caption{Síntese da validação dos objetivos específicos.}
+	\label{tab:validacao_objetivos}
+	\small
+	\setlength{\tabcolsep}{5pt}
+	\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.1cm}p{8.0cm}p{2.0cm}@{}}
+		\toprule
+		\textbf{Objetivo} & \textbf{Principal evidência} & \textbf{Situação} \\
+		\midrule
+		Integração do jogo &
+		Funcionamento do ciclo de percepção, decisão e execução de ações
+		durante os experimentos. & Atendido \\
+		\addlinespace[4pt]
+		Sistema de percepção &
+		Matrizes espaciais $5 \times 5$ e $13 \times 13$, com representação
+		de elementos do cenário e inimigos. & Atendido \\
+		\addlinespace[4pt]
+		Neuroevolução com NEAT &
+		Evolução de populações, especiação, registros de \textit{fitness}
+		e métricas estruturais dos genomas. & Atendido \\
+		\addlinespace[4pt]
+		Avaliação do desempenho &
+		Análise quantitativa e visual, incluindo a confirmação da
+		conclusão da fase no EXP-012. & Atendido \\
+		\bottomrule
+\end{tabular}
+	\fonte{Elaborado pelo autor.}
+\end{table}
+
+Com base nas evidências apresentadas, considera-se que os objetivos
+específicos foram atendidos dentro do escopo experimental definido. A
+integração do ambiente permitiu a execução dos testes; o sistema de percepção
+forneceu informações para a tomada de decisão; o NEAT possibilitou a evolução
+das redes neurais; e os mecanismos de avaliação permitiram acompanhar e
+verificar os resultados obtidos.
+
+O atendimento ao objetivo geral decorre da integração desses componentes e
+da obtenção, no EXP-012, de um agente capaz de concluir a fase. Embora o
+trabalho não demonstre generalização para outros cenários nem superioridade
+estatística de uma configuração sobre todas as demais, os resultados
+sustentam a viabilidade do protótipo para a tarefa investigada e encerram a
+avaliação dos objetivos propostos no âmbito desta pesquisa.
+
+
+\chapter{CONCLUSÕES E TRABALHOS FUTUROS}
+\label{cap:conclusoes_trabalhos_futuros}
+
+\section{Conclusões}
+\label{sec:conclusoes}
+
+O presente trabalho teve como objetivo desenvolver e avaliar
+um agente autônomo baseado em uma rede neural recorrente,
+utilizando o algoritmo \textit{NeuroEvolution of Augmenting
+Topologies} (NEAT) para evoluir seus pesos e sua topologia,
+com o propósito de navegar pelo ambiente do jogo
+\textit{Super Mario Bros.} e concluir a fase experimental.
+A pesquisa buscou investigar se a evolução dos parâmetros
+e da estrutura da rede neural poderia produzir um comportamento
+capaz de superar os obstáculos de um ambiente dinâmico,
+sem a necessidade de programar explicitamente uma sequência
+de ações para a conclusão da fase.
+
+Para alcançar esse objetivo, foi desenvolvido um protótipo
+capaz de interagir com o ambiente do jogo, obter informações
+sobre o cenário, transformá-las em entradas numéricas e
+utilizar redes neurais para selecionar as ações executadas
+pelo personagem. O processo de neuroevolução foi conduzido
+por meio do algoritmo NEAT, responsável pela evolução
+dos genomas de acordo com o desempenho apresentado
+durante as avaliações.
+
+Ao longo do desenvolvimento, foram realizados diferentes
+experimentos com o propósito de investigar limitações
+identificadas no comportamento do agente. Inicialmente,
+as principais dificuldades estavam relacionadas à
+percepção espacial, uma vez que os indivíduos conseguiam
+realizar movimentações básicas, mas não apresentavam
+comportamentos adequados para superar determinados
+obstáculos do cenário.
+
+A introdução de uma matriz espacial de $5 \times 5$
+posições representou um avanço importante, permitindo
+que o agente passasse a superar estruturas que
+anteriormente impediam sua progressão. Posteriormente,
+os experimentos relacionados à especiação, à
+estagnação e à interação com inimigos contribuíram
+para investigar outros fatores que influenciavam
+o processo evolutivo.
+
+Essas etapas demonstraram que o desenvolvimento de
+comportamentos mais adequados não dependia apenas
+da quantidade de informações disponibilizadas à
+rede neural. A forma como o ambiente era representado,
+os parâmetros utilizados pelo algoritmo evolutivo
+e os critérios de avaliação dos indivíduos também
+influenciavam os resultados obtidos.
+
+Outro aspecto relevante foi a observação de períodos
+prolongados de estabilidade durante os treinamentos.
+Em determinados experimentos, o melhor
+\textit{fitness} permaneceu constante durante
+diversas gerações, mas posteriormente surgiram
+indivíduos capazes de alcançar regiões mais
+avançadas do cenário.
+
+Esse comportamento demonstrou que a ausência
+temporária de melhorias não representava,
+necessariamente, o esgotamento das possibilidades
+de evolução da população. Tal observação
+contribuiu para fundamentar a decisão de
+utilizar um orçamento evolutivo maior na
+configuração final.
+
+No EXP-012, os conhecimentos adquiridos ao longo
+da sequência experimental foram considerados na
+estruturação de uma configuração consolidada.
+A representação espacial foi ampliada para
+uma matriz de $13 \times 13$ posições, permitindo
+integrar informações sobre elementos sólidos,
+espaços vazios e inimigos em uma estrutura
+contendo 169 valores de entrada.
+
+Além disso, foram utilizados uma população
+de 300 indivíduos e um período de treinamento
+significativamente maior do que aqueles
+empregados nos experimentos iniciais.
+
+Durante esse treinamento, foram observados
+longos períodos sem melhoria do melhor
+indivíduo. Entretanto, próximo da geração
+900, surgiu um indivíduo que alcançou
+\textit{fitness} igual a 13.121 e concluiu
+a fase utilizada como ambiente experimental.
+
+A execução visual foi utilizada como verificação
+qualitativa do comportamento observado nos
+registros. Nessa execução, o personagem
+percorreu o cenário, superou os obstáculos
+encontrados e alcançou a bandeira ao final da
+fase. Essa observação não permite estimar a
+taxa de sucesso em execuções independentes.
+
+Esse resultado constituiu a principal
+contribuição prática do trabalho, pois
+evidenciou que o processo de neuroevolução
+implementado produziu, nas condições
+experimentais avaliadas, uma rede neural
+com comportamento suficiente para realizar
+o objetivo estabelecido.
+
+Além do resultado final, a pesquisa
+possibilitou observar como diferentes
+configurações influenciaram o desenvolvimento
+do agente. A análise conjunta das métricas
+quantitativas e das execuções visuais
+permitiu identificar limitações que
+não seriam evidentes apenas pelos
+valores de \textit{fitness}.
+
+Dessa forma, a contribuição do trabalho
+não se restringiu à obtenção de um
+indivíduo capaz de concluir a fase,
+abrangendo também a implementação
+de um processo experimental de
+neuroevolução, a análise de seus
+resultados e a identificação de
+fatores relevantes para a navegação
+autônoma em ambientes de plataforma.
+
+Considerando os objetivos estabelecidos
+e os resultados apresentados, conclui-se
+que o protótipo desenvolvido atendeu
+ao propósito central da pesquisa
+dentro das condições experimentais
+definidas.
+
+Entretanto, embora a configuração final
+tenha produzido um indivíduo capaz
+de concluir a fase, esse resultado
+não representa uma garantia de
+desempenho equivalente em outros
+cenários ou condições de execução.
+
+Assim, o trabalho demonstra a
+viabilidade da utilização do
+algoritmo NEAT para evoluir
+estratégias de navegação em
+um ambiente de jogo digital,
+ao mesmo tempo em que evidencia
+limitações e possibilidades
+de aprofundamento da pesquisa.
+
+
+\section{Limitações e Trabalhos Futuros}
+\label{sec:limitacoes_trabalhos_futuros}
+
+Embora os resultados tenham demonstrado
+a capacidade do processo neuroevolutivo
+de produzir um agente capaz de concluir
+a fase, algumas limitações foram
+identificadas durante o desenvolvimento
+e a avaliação do protótipo.
+
+Essas limitações estão relacionadas
+tanto ao comportamento dos indivíduos
+quanto às condições experimentais
+utilizadas na pesquisa. Sua
+identificação permite delimitar
+o alcance das conclusões e
+apontar possibilidades para
+investigações posteriores.
+
+
+\subsection{Limitações do Agente e da Avaliação}
+\label{subsec:limitacoes_agente}
+
+Uma das principais limitações do agente
+está relacionada à sua capacidade de
+generalização. O treinamento e a
+avaliação foram realizados utilizando
+uma fase específica do jogo
+\textit{Super Mario Bros.}.
+
+Embora o melhor indivíduo do EXP-012
+tenha conseguido concluir esse
+cenário, não foram realizados testes
+suficientes para verificar se a
+mesma rede neural seria capaz
+de apresentar desempenho semelhante
+em outras fases, com diferentes
+disposições de obstáculos, inimigos
+e características do ambiente.
+
+Dessa forma, o resultado obtido
+demonstra a capacidade do agente
+de resolver o cenário utilizado
+durante a pesquisa, mas não
+permite afirmar que tenha
+desenvolvido uma estratégia
+de navegação generalizável
+para todas as situações do jogo.
+
+Outra limitação está relacionada
+à consistência do comportamento
+dos indivíduos. Durante os
+experimentos, foram observadas
+situações nas quais agentes
+conseguiam avançar por regiões
+significativas da fase, mas
+posteriormente apresentavam
+ações inadequadas diante
+de obstáculos ou inimigos.
+
+Entre esses comportamentos,
+destacaram-se saltos realizados
+em momentos desfavoráveis,
+colisões com inimigos e
+períodos prolongados sem
+progresso horizontal.
+
+Essas observações indicaram
+que alcançar um valor elevado
+de \textit{fitness} não significava,
+necessariamente, que o agente
+houvesse desenvolvido uma
+estratégia consistente
+para todas as situações
+presentes no cenário.
+
+Uma limitação adicional
+está relacionada à
+configuração consolidada
+do EXP-012.
+
+Diferentes características
+do sistema foram utilizadas
+conjuntamente, incluindo
+a ampliação da representação
+espacial, a modificação
+de parâmetros de execução,
+o aumento da população
+e a utilização de um
+treinamento mais extenso.
+
+Dessa forma, não é possível
+determinar, apenas pelos
+resultados obtidos,
+qual dessas características
+foi individualmente
+responsável pela
+conclusão da fase.
+
+A evidência experimental
+corresponde ao desempenho
+da combinação adotada,
+sendo necessária uma
+investigação mais
+controlada para avaliar
+a contribuição específica
+de cada componente.
+
+Por fim, o custo
+computacional também
+representa uma limitação
+importante.
+
+A utilização de populações
+maiores e de um número
+elevado de gerações
+aumenta a quantidade
+de indivíduos avaliados
+e, consequentemente,
+o processamento necessário
+para o treinamento.
+
+Embora essa estratégia
+tenha permitido ampliar
+a exploração de soluções,
+ela também evidencia
+a necessidade de investigar
+formas de melhorar
+a eficiência computacional
+do processo evolutivo.
+
+Essas limitações não
+invalidam o resultado
+alcançado, mas demonstram
+que a conclusão do
+cenário experimental
+representa uma etapa
+dentro de um problema
+mais amplo de navegação
+autônoma e aprendizagem
+em ambientes dinâmicos.
+
+
+\subsection{Trabalhos Futuros}
+\label{subsec:trabalhos_futuros}
+
+A partir das limitações
+identificadas e dos
+resultados obtidos,
+diferentes possibilidades
+podem ser consideradas
+para a continuidade
+da pesquisa.
+
+Uma das principais
+direções consiste na
+avaliação do agente
+em outras fases do
+jogo \textit{Super Mario Bros.}.
+
+A utilização de cenários
+com diferentes disposições
+de obstáculos e inimigos
+permitiria investigar
+a capacidade de
+generalização das
+estratégias desenvolvidas.
+
+Nesse contexto, uma
+possibilidade seria
+avaliar a rede neural
+obtida no EXP-012 em
+fases que não fizeram
+parte de seu treinamento,
+verificando se o
+comportamento aprendido
+permanece adequado
+diante de novas situações.
+
+Outra possibilidade
+consiste em investigar
+o treinamento utilizando
+múltiplas fases,
+permitindo que os
+indivíduos sejam
+avaliados em ambientes
+com características
+distintas.
+
+Essa abordagem poderia
+contribuir para a
+evolução de estratégias
+menos dependentes
+da disposição específica
+dos obstáculos existentes
+em um único cenário.
+
+Também seria relevante
+realizar experimentos
+com múltiplas execuções
+independentes, utilizando
+diferentes sementes
+de inicialização.
+
+Essa estratégia permitiria
+analisar a variabilidade
+dos resultados obtidos
+e calcular indicadores
+como média, desvio
+padrão e frequência
+de conclusão da fase.
+
+Com isso, seria possível
+comparar configurações
+experimentais de maneira
+mais consistente,
+reduzindo a dependência
+de resultados associados
+a uma única execução.
+
+Outra proposta consiste
+na realização de estudos
+que avaliem separadamente
+as modificações utilizadas
+na configuração final.
+
+Por exemplo, seria possível
+investigar o impacto
+da dimensão da matriz
+espacial, do tamanho
+da população e do
+orçamento evolutivo,
+mantendo os demais
+componentes constantes
+sempre que possível.
+
+Esse tipo de avaliação
+permitiria identificar
+quais características
+contribuem de maneira
+mais significativa
+para a melhoria
+do desempenho do agente.
+
+Também se destaca
+a possibilidade de
+aperfeiçoar o sistema
+de percepção do ambiente.
+
+Embora a matriz
+$13 \times 13$ tenha
+possibilitado representar
+uma região maior do
+cenário, novas pesquisas
+poderiam investigar
+diferentes dimensões
+e formas de codificação
+dos elementos espaciais.
+
+Além disso, poderiam
+ser incorporadas
+informações complementares
+sobre o movimento dos
+inimigos e a trajetória
+do personagem, permitindo
+avaliar se uma representação
+mais detalhada favorece
+decisões relacionadas
+à temporização dos saltos
+e à prevenção de colisões.
+
+Outra direção de pesquisa
+envolve a otimização
+do processo de treinamento.
+
+A avaliação de diferentes
+tamanhos de população,
+estratégias de paralelização
+e critérios de encerramento
+poderia contribuir para
+reduzir o custo computacional
+necessário para obter
+indivíduos de maior
+desempenho.
+
+Também seria possível
+investigar critérios
+de seleção que considerem
+não apenas o valor
+de \textit{fitness},
+mas indicadores adicionais
+de comportamento,
+como a capacidade de
+superar obstáculos
+e a frequência de
+conclusão da fase
+em diferentes execuções.
+
+Por fim, uma possibilidade
+de ampliação do estudo
+consiste na comparação
+entre o algoritmo NEAT
+e outras abordagens
+de aprendizagem e
+otimização aplicadas
+ao mesmo ambiente.
+
+A realização de
+experimentos com
+diferentes métodos,
+utilizando condições
+de avaliação equivalentes,
+permitiria investigar
+vantagens e limitações
+relativas das estratégias
+empregadas.
+
+Dessa forma, os trabalhos
+futuros poderão ampliar
+a avaliação realizada
+nesta pesquisa,
+especialmente quanto
+à generalização,
+à consistência
+comportamental e
+à eficiência do
+processo evolutivo.
+
+O protótipo desenvolvido
+constitui uma base
+para essas investigações,
+permitindo que novas
+configurações sejam
+avaliadas a partir
+da integração entre
+o ambiente de jogo,
+a representação sensorial,
+as Redes Neurais Artificiais
+e o algoritmo NEAT.
+
+
